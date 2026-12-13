@@ -68,6 +68,5 @@ export const STYLE = { euk: ['Eukaliptus', '#6f8f7d'], sto: ['Stodoła', '#c9a97
 export const LAKI = { Bordo: '#842a3b', 'Butelkowa zieleń': '#1d4a3c', 'Stare złoto': '#a07f2e', Granat: '#22335c', Szałwia: '#7f977f', 'Pudrowy róż': '#cf9a9c', Miedź: '#a2613d', 'Perłowa biel': '#e6e0d4', Czerń: '#1e1e1e' }
 export const ZAD = ['Zatańcz z kimś, kogo dziś poznałeś', 'Wznieś toast za teściów', 'Zrób zdjęcie z Panem Młodym', 'Opowiedz Parze Młodej jedną dobrą radę', 'Wygrywasz kieliszek przy stole wiejskim', 'Zaproś babcię na parkiet']
 
-export const MOTYWY = [['', 'Zielony stół'], ['retro', 'Papier i sepia'], ['granat', 'Granat i złoto'], ['roz', 'Róż i szałwia']]
 
 export const zl = n => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł'

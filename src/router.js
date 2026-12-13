@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Start from './views/Start.vue'
+import Zacznij from './views/Zacznij.vue'
 import Zaproszenia from './views/Zaproszenia.vue'
 import Dodatki from './views/Dodatki.vue'
 import Gazetka from './views/Gazetka.vue'
@@ -31,6 +32,7 @@ export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     r('/', Start, ''),
+    r('/zacznij', Zacznij, 'Zacznijcie projekt'),
     r('/zaproszenia', Zaproszenia, 'Zaproszenia'),
     r('/dodatki', Dodatki, 'Dodatki na salę'),
     r('/gazetka', Gazetka, 'Kreator gazetki'),

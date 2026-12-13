@@ -1,21 +1,14 @@
 <script setup>
 import Galeria from '../components/Galeria.vue'
-import { opis } from '../store.js'
-import { ozdobnik } from '../dodatki/ozdobniki.js'
-// Ozdobniki z kreatora; viewBox w proporcjach kartek
-const OZ_H = { zap: ozdobnik('eukaliptus', 100, 140), nak: ozdobnik('wieniec', 70, 70, true), win: ozdobnik('galaz', 90, 56) }
+import Blat from '../components/Blat.vue'
 </script>
 
 <template>
   <section style="padding-top:48px"><div class="w hero">
     <div><h1>Papeteria ślubna, która pasuje do siebie od koperty po butelkę</h1>
     <p>Zaproszenia, dodatki na salę, zdrapki i naklejki. Projektujemy, drukujemy i wykańczamy ręcznie w małej pracowni.</p>
-    <p class="cta"><RouterLink class="btn" to="/zaproszenia">Zobacz swoje imiona na zaproszeniu</RouterLink><RouterLink class="btn o" to="/wycena">Policz zamówienie</RouterLink></p></div>
-    <div class="blat s-euk" aria-hidden="true">
-      <div class="kartka h1k"><svg class="h-oz" viewBox="0 0 100 140" v-html="OZ_H.zap"></svg><span>zapraszamy na ślub</span><div class="im">{{ opis.a }}<br>i<br>{{ opis.b }}</div><span>{{ opis.dk }}</span></div>
-      <div class="kartka h2k"><svg class="h-oz" viewBox="0 0 70 70" v-html="OZ_H.nak"></svg><span>{{ opis.ini }}</span></div>
-      <div class="kartka h3k"><svg class="h-oz" viewBox="0 0 90 56" v-html="OZ_H.win"></svg>Ciocia Basia</div>
-    </div>
+    <p class="cta"><RouterLink class="btn" to="/zacznij">Zacznijcie projekt krok po kroku</RouterLink><RouterLink class="btn o" to="/zaproszenia">Zobaczcie swoje imiona na zaproszeniu</RouterLink></p></div>
+    <Blat />
   </div></section>
   <section style="padding-top:0"><div class="w"><h2>Co robimy</h2><div class="linie">
     <RouterLink to="/zaproszenia"><h3>Papeteria ślubna</h3><p>Zaproszenia z Waszymi danymi, w czterech stylach, z wykończeniem do wyboru.</p></RouterLink>
@@ -32,14 +25,6 @@ const OZ_H = { zap: ozdobnik('eukaliptus', 100, 140), nak: ozdobnik('wieniec', 7
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
-.blat{background-color:var(--mata);background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:40px 40px;border-radius:6px;min-height:460px;position:relative;overflow:hidden}
-.blat .kartka{position:absolute;box-shadow:0 12px 22px #0006}
-.h1k{width:44%;aspect-ratio:5/7;left:7%;top:6%;rotate:-5deg;display:flex;flex-direction:column;justify-content:center;padding:16px;container-type:inline-size}
-.h1k>:not(.h-oz){font-size:7cqw;position:relative}
-.h1k>.im{font:400 13cqw/1.3 var(--kf);margin:8px 0}
-.h2k{width:34%;aspect-ratio:1;right:7%;top:16%;border-radius:50%;display:grid;place-content:center;rotate:8deg;font:400 1.9rem var(--kf)}
-.h3k{width:35%;aspect-ratio:8/5;right:4%;bottom:10%;rotate:3deg;display:grid;place-content:center;border-top:3px double var(--ka);font:400 1.5rem var(--kf)}
-.blat .h-oz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.blat{min-height:360px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>

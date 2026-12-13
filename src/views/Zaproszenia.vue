@@ -5,6 +5,7 @@ import { stan, opis, dopasujSpan } from '../store.js'
 import { STYLE, TEKSTY, IKONY_TEKSTOW, WLASNY } from '../data/config.js'
 import { ornament } from '../data/ornament.js'
 import { ozdobnik } from '../dodatki/ozdobniki.js'
+import { PRESETY, FIM, FTX } from '../dodatki/dane.js'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
 import kompletCss from '../styles/komplet.css?raw'
 import { wzorNa } from '../data/wzor.js'
@@ -26,10 +27,10 @@ button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 2
 <body><button onclick="print()">Drukuj</button><div class="a5 s-${stan.styl}">${k.outerHTML}</div></body></html>`
   pobierz(`zaproszenie-${opis.value.a}-${opis.value.b}.html`.toLowerCase().replace(/\s+/g, '-'), html, 'text/html')
 }
-const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v }, get ka() { return stan.ka || undefined } }
+const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v }, get ka() { return stan.ka || undefined }, get kb() { return stan.kb || undefined } }
 // Kolor z wybranego stylu, gdy nie ustawiono własnego (dla <input type=color>)
-const STYL_KOL = { euk: ['#1f3a30', '#6f8f7d'], sto: ['#33210f', '#5f4325'], min: ['#141414', '#141414'], noc: ['#f1e6c8', '#c9a655'] }
-const kolory = computed(() => ({ '--ki': stan.ki || null, '--ka': stan.ka || null }))
+const kolory = computed(() => ({ '--ki': stan.ki || null, '--ka': stan.ka || null, '--kb': stan.kb || null, '--kf': stan.kf ? FIM[stan.kf][1] : null, '--kt': stan.kt ? FTX[stan.kt][1] : null }))
+const wlasny = computed(() => stan.ki || stan.ka || stan.kb || stan.kf || stan.kt)
 useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 </script>
 
@@ -55,10 +56,15 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
         <button v-for="([n, c], k) in STYLE" :key="k" type="button" class="styl" :aria-pressed="stan.styl === k" @click="stan.styl = k"><i :style="{ background: c }"></i>{{ n }}</button>
       </fieldset>
       <fieldset class="kolory zap-kol"><legend>Kolory</legend>
-        <label>Tekst<input type="color" :value="stan.ki || STYL_KOL[stan.styl][0]" @input="stan.ki = $event.target.value"></label>
-        <label>Ozdoby<input type="color" :value="stan.ka || STYL_KOL[stan.styl][1]" @input="stan.ka = $event.target.value"></label>
-        <button v-if="stan.ki || stan.ka" type="button" class="lnk" @click="stan.ki = stan.ka = ''">Kolory ze stylu</button>
+        <label>Tło<input type="color" :value="stan.kb || PRESETY[stan.styl].kb" @input="stan.kb = $event.target.value"></label>
+        <label>Tekst<input type="color" :value="stan.ki || PRESETY[stan.styl].ki" @input="stan.ki = $event.target.value"></label>
+        <label>Ozdoby<input type="color" :value="stan.ka || PRESETY[stan.styl].ka" @input="stan.ka = $event.target.value"></label>
+        <button v-if="wlasny" type="button" class="lnk" @click="stan.ki = stan.ka = stan.kb = stan.kf = stan.kt = ''">Wygląd ze stylu</button>
       </fieldset>
+      <div class="pola">
+        <label>Czcionka imion<select v-model="stan.kf"><option value="">Ze stylu</option><option v-for="(v, k) in FIM" :key="k" :value="k">{{ v[0] }}</option></select></label>
+        <label>Czcionka tekstu<select v-model="stan.kt"><option value="">Ze stylu</option><option v-for="(v, k) in FTX" :key="k" :value="k">{{ v[0] }}</option></select></label>
+      </div>
       <div :class="'s-' + stan.styl"><Ozdobniki :w="wybOz" :e="KARTKA" ze-stylu /></div>
     </div>
     <div :class="'s-' + stan.styl">

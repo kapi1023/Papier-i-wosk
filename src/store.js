@@ -1,11 +1,12 @@
 import { OZ } from './dodatki/ozdobniki.js'
+import { FIM, FTX } from './dodatki/dane.js'
 // Wspólny stan: imiona, data i styl przenoszą się między podstronami.
 import { reactive, computed, watch } from 'vue'
 import { POZ, TEKSTY, STYLE, PAPIERY, CENY, zl, WLASNY } from './data/config.js'
 
 export const stan = reactive({
   i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
-  miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0], tekstWl: '', oz: 'styl', ki: '', ka: '',
+  miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0], tekstWl: '', oz: 'styl', ki: '', ka: '', kb: '', kf: '', kt: '',
   styl: 'euk', probka: false,
   goscie: 100, lista: '', papier: '0', oEks: false,
   // q: ilość w polu, r: wpisana ręcznie (nie nadpisujemy jej z liczby gości)
@@ -29,7 +30,9 @@ export function przyjmijStan(p) {
     else if (typeof v === typeof d && v !== null) w[k] = typeof v === 'string' ? v.slice(0, 20000) : v
     else w[k] = d
   }
-  for (const k of ['ki', 'ka']) if (!/^#[0-9a-f]{6}$/i.test(w[k])) w[k] = ''
+  if (!FIM[w.kf]) w.kf = ''
+  if (!FTX[w.kt]) w.kt = ''
+  for (const k of ['ki', 'ka', 'kb']) if (!/^#[0-9a-f]{6}$/i.test(w[k])) w[k] = ''
   return w
 }
 const KLUCZ = 'komplet-v1'
@@ -102,7 +105,7 @@ export const rachunek = computed(() => policz(stan))
 export function trescZamowienia() {
   const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)
   return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
-    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka ? [`Kolory: tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`, '',
+    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka || stan.kb ? [`Kolory: tło ${stan.kb || 'ze stylu'}, tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), ...(stan.kf || stan.kt ? [`Czcionki: imiona ${stan.kf ? FIM[stan.kf][0] : 'ze stylu'}, tekst ${stan.kt ? FTX[stan.kt][0] : 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`, '',
     ...wiersze.map(([a, b]) => `${a}: ${zl(b)}`), `Razem (orientacyjnie): ${zl(suma)}`,
     ...(n.length ? ['', 'Lista gości:', ...n] : [])].join('\n')
 }
