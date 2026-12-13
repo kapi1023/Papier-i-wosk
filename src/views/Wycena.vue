@@ -2,7 +2,7 @@
 import ProjektPlik from '../components/ProjektPlik.vue'
 import { ref } from 'vue'
 import { stan, rachunek, nazwiska, trescZamowienia, kopiuj } from '../store.js'
-import { POZ, PAPIERY, LAKI, CENY, zl } from '../data/config.js'
+import { POZ, PAPIERY, CENY, zl } from '../data/config.js'
 import { opisDodatkow } from '../dodatki/stan.js'
 import { opisEtykiet } from '../etykiety/stan.js'
 import { opisZabaw } from '../zabawy/stan.js'
@@ -21,7 +21,6 @@ async function plik(e) {
   try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf) } catch { t = new TextDecoder('windows-1250').decode(buf) }
   stan.lista = t.trim()
 }
-const wybierzLak = n => { stan.lak = n; stan.oLak = true }
 async function kopiujZam() {
   kopia.value = trescZamowienia() + opisDodatkow() + opisEtykiet() + opisZabaw() + opisProduktow()
   await new Promise(r => requestAnimationFrame(r))
@@ -58,10 +57,6 @@ async function kopiujZam() {
         <h3>Wykończenie</h3>
         <div class="opcje blok">
           <label>Papier<select v-model="stan.papier"><option v-for="[v, n] in PAPIERY" :key="v" :value="v">{{ n }}</option></select></label>
-          <div><label class="ch"><input type="checkbox" v-model="stan.oLak">Pieczęć lakowa, +{{ zl(CENY.lak) }}</label>
-            <div class="laki"><button v-for="(c, n) in LAKI" :key="n" type="button" :style="{ background: c }" :title="n" :aria-label="'Lak: ' + n" :aria-pressed="stan.lak === n" @click="wybierzLak(n)"></button></div></div>
-          <label class="ch"><input type="checkbox" v-model="stan.oKalka">Kalka, +{{ zl(CENY.kalka) }}</label>
-          <label class="ch"><input type="checkbox" v-model="stan.oWst">Wstążka, +{{ zl(CENY.wst) }}</label>
           <label class="ch"><input type="checkbox" v-model="stan.oEks">Pilne zlecenie, +{{ CENY.pilne * 100 }}%</label>
         </div>
       </div>
@@ -90,9 +85,6 @@ async function kopiujZam() {
 .poz label small{display:block;color:var(--szary)}
 .poz output{text-align:right;font-variant-numeric:tabular-nums}
 .opcje{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.laki{display:flex;gap:10px;margin-top:8px}
-.laki button{width:34px;height:33px;border:0;border-radius:48% 52% 46% 54%;cursor:pointer;box-shadow:inset 0 0 0 4px #0002}
-.laki button[aria-pressed=true]{outline:2px solid var(--tusz);outline-offset:3px}
 .rach{position:sticky;top:16px;background:var(--papier);border:1px solid var(--tusz);padding:24px}
 .rach dl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:0 0 14px;font-variant-numeric:tabular-nums}
 .rach dd{margin:0;text-align:right}

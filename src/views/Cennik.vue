@@ -13,7 +13,7 @@ function wybierz(z) { Object.assign(k, z.wyk, { zestaw: z.id }) }
 
 const ustawienia = z => ({
   poz: Object.fromEntries(POZ.map(p => [p[0], { on: z.poz.includes(p[0]), q: p[5](g.value) }])),
-  papier: k.papier, oLak: k.oLak, oKalka: k.oKalka, oWst: k.oWst, oEks: k.oEks, probka: false
+  papier: k.papier, oEks: k.oEks, probka: false
 })
 const ceny = computed(() => Object.fromEntries(ZESTAWY.map(z => [z.id, policz(ustawienia(z))])))
 const wybrany = computed(() => ZESTAWY.find(z => z.id === k.zestaw))
@@ -22,7 +22,7 @@ const wynik = computed(() => ceny.value[k.zestaw])
 function doWyceny() {
   stan.goscie = g.value
   POZ.forEach(([id]) => Object.assign(stan.poz[id], { on: wybrany.value.poz.includes(id), r: false }))
-  Object.assign(stan, { papier: k.papier, oLak: k.oLak, oKalka: k.oKalka, oWst: k.oWst, oEks: k.oEks })
+  Object.assign(stan, { papier: k.papier, oEks: k.oEks })
   ilosci()
   router.push('/wycena')
 }
@@ -54,9 +54,6 @@ const ILE = { zap: 'ok. 60 na 100 gości', win: '1 na gościa', zaw: 'ok. 8 na 1
         <h3>Wykończenie zaproszeń</h3>
         <div class="opcje">
           <label>Papier<select v-model="k.papier"><option v-for="[v, n] in PAPIERY" :key="v" :value="v">{{ n }}</option></select></label>
-          <label class="ch"><input type="checkbox" v-model="k.oLak">Pieczęć lakowa, +{{ zl(CENY.lak) }}</label>
-          <label class="ch"><input type="checkbox" v-model="k.oKalka">Kalka, +{{ zl(CENY.kalka) }}</label>
-          <label class="ch"><input type="checkbox" v-model="k.oWst">Wstążka, +{{ zl(CENY.wst) }}</label>
           <label class="ch"><input type="checkbox" v-model="k.oEks">Pilne zlecenie, +{{ CENY.pilne * 100 }}%</label>
         </div>
       </div>
@@ -94,9 +91,6 @@ const ILE = { zap: 'ok. 60 na 100 gości', win: '1 na gościa', zaw: 'ok. 8 na 1
         <h3>Wykończenie i dopłaty</h3>
         <table class="cn">
           <tbody>
-            <tr><td>Pieczęć lakowa</td><td>za zaproszenie</td><td>+{{ zl(CENY.lak) }}</td></tr>
-            <tr><td>Kalka</td><td>za zaproszenie</td><td>+{{ zl(CENY.kalka) }}</td></tr>
-            <tr><td>Wstążka</td><td>za zaproszenie</td><td>+{{ zl(CENY.wst) }}</td></tr>
             <tr><td>Mały nakład</td><td>poniżej {{ CENY.progNakladu }} zaproszeń</td><td>{{ zl(CENY.malyNaklad) }}</td></tr>
             <tr><td>Pilne zlecenie</td><td>od całości</td><td>+{{ CENY.pilne * 100 }}%</td></tr>
             <tr><td>Próbka zaproszenia</td><td>1 szt.</td><td>{{ zl(CENY.probka) }}</td></tr>

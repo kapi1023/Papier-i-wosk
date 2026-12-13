@@ -41,7 +41,7 @@ const social = Object.entries(LINKI).filter(([n, u]) => u && ['Instagram', 'TikT
       <dt>Ręczne wykończenie</dt><dd>Każdą pieczęć odciskamy ręcznie, dlatego żadne dwie nie są identyczne.</dd>
     </dl>
     <h2>Na czym pracujemy</h2>
-    <dl class="spis"><dt>Drukarka atramentowa</dt><dd>Drukujemy sami, więc poprawki i dodruki nie czekają na zewnętrzną drukarnię.</dd><dt>Gilotyna i trymer</dt><dd>Przycinamy zaproszenia, winietki i zawieszki.</dd><dt>Bigownica</dt><dd>Dzięki niej karty zginają się równo i nie pękają.</dd><dt>Lak i pieczęć</dt><dd>Tym kończymy zaproszenia z kalką.</dd></dl>
+    <dl class="spis"><dt>Drukarka atramentowa</dt><dd>Drukujemy sami, więc poprawki i dodruki nie czekają na zewnętrzną drukarnię.</dd><dt>Gilotyna i trymer</dt><dd>Przycinamy zaproszenia, winietki i zawieszki.</dd><dt>Bigownica</dt><dd>Dzięki niej karty zginają się równo i nie pękają.</dd><dt>Lak i pieczęć</dt><dd>Do personalizowanych pieczęci i zestawów laku.</dd></dl>
     <p>Pakowanie i powstawanie zamówień pokazujemy
       <template v-if="social.length">na <template v-for="([n, u], i) in social" :key="n"><a :href="u" target="_blank" rel="noopener">{{ n }}</a>{{ i < social.length - 1 ? ' i ' : '' }}</template>.</template>
       <template v-else>na Instagramie i TikToku.</template></p>

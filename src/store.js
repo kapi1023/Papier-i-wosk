@@ -1,20 +1,20 @@
 import { OZ } from './dodatki/ozdobniki.js'
 // Wspólny stan: imiona, data i styl przenoszą się między podstronami.
 import { reactive, computed, watch } from 'vue'
-import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, CENY, zl, WLASNY } from './data/config.js'
+import { POZ, TEKSTY, STYLE, PAPIERY, CENY, zl, WLASNY } from './data/config.js'
 
 export const stan = reactive({
   i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
   miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0], tekstWl: '', oz: 'styl', ki: '', ka: '',
-  styl: 'euk', lak: 'Bordo', probka: false,
-  goscie: 100, lista: '', papier: '0', oLak: true, oKalka: true, oWst: false, oEks: false,
+  styl: 'euk', probka: false,
+  goscie: 100, lista: '', papier: '0', oEks: false,
   // q: ilość w polu, r: wpisana ręcznie (nie nadpisujemy jej z liczby gości)
   poz: Object.fromEntries(POZ.map(p => [p[0], { on: !!p[3], q: '', r: false }]))
 })
 
 // Zapamiętywanie w przeglądarce. Przyjmujemy tylko znane pola o dobrym typie i wartości z list.
 const WZOR_STANU = JSON.parse(JSON.stringify(stan))
-const DOZWOLONE = { styl: STYLE, lak: LAKI, tekst: { ...TEKSTY, [WLASNY]: 1 }, oz: { ...OZ, styl: 1 }, papier: Object.fromEntries(PAPIERY.map(p => [p[0], 1])) }
+const DOZWOLONE = { styl: STYLE, tekst: { ...TEKSTY, [WLASNY]: 1 }, oz: { ...OZ, styl: 1 }, papier: Object.fromEntries(PAPIERY.map(p => [p[0], 1])) }
 export function przyjmijStan(p) {
   if (!p || typeof p !== 'object') return null
   const w = {}
@@ -81,12 +81,12 @@ watch([() => stan.goscie, () => stan.lista], ilosci, { immediate: true })
 
 // Cena zamówienia z dowolnego zestawu ustawień (stan wyceny albo zestaw z cennika)
 export function policz(c) {
-  const dop = +c.papier, fin = (c.oLak ? CENY.lak : 0) + (c.oKalka ? CENY.kalka : 0) + (c.oWst ? CENY.wst : 0)
+  const dop = +c.papier
   const wiersze = [], kwoty = {}
   let suma = 0
   POZ.forEach(([id, nazwa, cena, , pap]) => {
     const s = c.poz[id], q = Math.max(0, Math.floor(+s.q || 0))
-    const w = s.on ? q * (cena + (pap ? dop : 0) + (id === 'zap' ? fin : 0)) : 0
+    const w = s.on ? q * (cena + (pap ? dop : 0)) : 0
     kwoty[id] = w
     if (s.on && q) {
       wiersze.push([`${nazwa}, ${q} szt.`, w]); suma += w
@@ -102,13 +102,10 @@ export const rachunek = computed(() => policz(stan))
 export function trescZamowienia() {
   const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)
   return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
-    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka ? [`Kolory: tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`,
-    `Lak: ${stan.oLak ? stan.lak : 'nie'}, kalka: ${stan.oKalka ? 'tak' : 'nie'}, wstążka: ${stan.oWst ? 'tak' : 'nie'}`, '',
+    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka ? [`Kolory: tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`, '',
     ...wiersze.map(([a, b]) => `${a}: ${zl(b)}`), `Razem (orientacyjnie): ${zl(suma)}`,
     ...(n.length ? ['', 'Lista gości:', ...n] : [])].join('\n')
 }
-
-export const kolorLaku = computed(() => LAKI[stan.lak])
 
 // Kopiuje tekst do schowka; gdy się nie da, zaznacza pole z treścią. Zwraca etykietę dla przycisku.
 export async function kopiuj(tekst, pole) {

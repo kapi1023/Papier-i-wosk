@@ -1,7 +1,7 @@
 <script setup>
 import ProjektPlik from '../components/ProjektPlik.vue'
 import { ref, computed } from 'vue'
-import { stan, opis, kolorLaku, dopasujSpan } from '../store.js'
+import { stan, opis, dopasujSpan } from '../store.js'
 import { STYLE, TEKSTY, IKONY_TEKSTOW, WLASNY } from '../data/config.js'
 import { ornament } from '../data/ornament.js'
 import { ozdobnik } from '../dodatki/ozdobniki.js'
@@ -37,7 +37,7 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
   <section id="projekt"><div class="w proj">
     <div>
       <h1>Wpiszcie imiona i zobaczcie swoje zaproszenie</h1>
-      <p>Projektujemy, drukujemy i ręcznie wykańczamy papeterię ślubną w małej domowej pracowni. Od zaproszeń z lakiem po naklejki na bimber, w jednym stylu.</p>
+      <p>Projektujemy, drukujemy i ręcznie wykańczamy papeterię ślubną w małej domowej pracowni. Od zaproszeń po naklejki na bimber, w jednym stylu.</p>
       <div class="pola">
         <label>Imię pierwsze<input v-model="stan.i1" maxlength="28"></label>
         <label>Imię drugie<input v-model="stan.i2" maxlength="28"></label>
@@ -56,7 +56,7 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
       </fieldset>
       <fieldset class="kolory zap-kol"><legend>Kolory</legend>
         <label>Tekst<input type="color" :value="stan.ki || STYL_KOL[stan.styl][0]" @input="stan.ki = $event.target.value"></label>
-        <label>Ozdoby i wstążka<input type="color" :value="stan.ka || STYL_KOL[stan.styl][1]" @input="stan.ka = $event.target.value"></label>
+        <label>Ozdoby<input type="color" :value="stan.ka || STYL_KOL[stan.styl][1]" @input="stan.ka = $event.target.value"></label>
         <button v-if="stan.ki || stan.ka" type="button" class="lnk" @click="stan.ki = stan.ka = ''">Kolory ze stylu</button>
       </fieldset>
       <div :class="'s-' + stan.styl"><Ozdobniki :w="wybOz" :e="KARTKA" ze-stylu /></div>
@@ -70,8 +70,6 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
           <p>który odbędzie się {{ opis.kiedy }}<br>{{ stan.miejsce }}</p>
           <p>{{ stan.sala ? 'Przyjęcie: ' + stan.sala : '' }}</p>
           <p class="tx">{{ opis.tx }}</p>
-          <div class="kalka" v-show="stan.oKalka"></div><div class="wst" v-show="stan.oWst"></div>
-          <div class="pieczec" v-show="stan.oLak" :style="{ '--lakk': kolorLaku }">{{ opis.lakIni }}</div>
         </div>
       </div>
       <div class="pod-mata">

@@ -28,18 +28,18 @@ export const POZ = [
   ['lzs', 'Zestaw laku w pudełku (prezent)', 159, 0, 0, () => 1]]
 
 // Wykończenie zaproszeń (zł/szt.) i dopłaty
-export const CENY = { lak: 1.2, kalka: .8, wst: .6, pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
+export const CENY = { pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
 
 // Gotowe zestawy w cenniku: pozycje z POZ i domyślne wykończenie
 export const ZESTAWY = [
-  { id: 'podst', n: 'Podstawowy', o: 'Zaproszenia z kopertą i winietki.', poz: ['zap', 'win'], wyk: { papier: '0', oLak: false, oKalka: true, oWst: false } },
-  { id: 'stol', n: 'Komplet na stoły', o: 'Zaproszenia, winietki, zawieszki, menu i numery stołów.', poz: ['zap', 'win', 'zaw', 'men', 'nrs'], wyk: { papier: '0', oLak: true, oKalka: true, oWst: false }, polecany: true },
-  { id: 'pelny', n: 'Pełne wesele', o: 'Komplet na stoły oraz naklejki, gazetki i zdrapki.', poz: ['zap', 'win', 'zaw', 'men', 'nrs', 'nak', 'but', 'gaz', 'zdr'], wyk: { papier: '0.5', oLak: true, oKalka: true, oWst: true } }
+  { id: 'podst', n: 'Podstawowy', o: 'Zaproszenia z kopertą i winietki.', poz: ['zap', 'win'], wyk: { papier: '0' } },
+  { id: 'stol', n: 'Komplet na stoły', o: 'Zaproszenia, winietki, zawieszki, menu i numery stołów.', poz: ['zap', 'win', 'zaw', 'men', 'nrs'], wyk: { papier: '0' }, polecany: true },
+  { id: 'pelny', n: 'Pełne wesele', o: 'Komplet na stoły oraz naklejki, gazetki i zdrapki.', poz: ['zap', 'win', 'zaw', 'men', 'nrs', 'nak', 'but', 'gaz', 'zdr'], wyk: { papier: '0.5' } }
 ]
 
 // ===== DO UZUPEŁNIENIA: strona „O nas”. Puste pola pokazują się jako [podpowiedź w nawiasie]. =====
 // Galeria realizacji: pliki wrzućcie do public/galeria/, tutaj wpiszcie ścieżkę, opis i kategorię.
-// np. { src: 'galeria/zaproszenia-1.jpg', opis: 'Zaproszenia z lakiem, styl Eukaliptus', kat: 'Zaproszenia' }
+// np. { src: 'galeria/zaproszenia-1.jpg', opis: 'Zaproszenia w stylu Eukaliptus', kat: 'Zaproszenia' }
 export const GALERIA = []
 
 export const O_NAS = {
