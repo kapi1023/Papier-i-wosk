@@ -109,7 +109,7 @@ function doWyceny() {
     </div>
 
     <div v-else class="k2">
-      <div class="ety-pod nak-pod"><div :style="{ zoom: zoomNak }"><Element typ="nak" /></div><p class="maly">⌀ {{ EL.nak.w }} mm, czyli mniej więcej wielkość dużej monety ×2. Pasuje na kopertę C6 i DL, słoiczek 200 ml i małe pudełko.</p></div>
+      <div class="ety-pod nak-pod"><div :style="{ zoom: zoomNak }"><Element typ="nak" /></div><p class="maly">⌀ {{ EL.nak.w }} mm. Pasuje na kopertę C6 i DL, słoiczek 200 ml i małe pudełko.</p></div>
       <div class="panel">
         <p class="maly">To te same naklejki co w <RouterLink to="/dodatki">kreatorze dodatków na salę</RouterLink>, zmiany widać w obu miejscach.</p>
         <fieldset class="style-w"><legend>Styl</legend>
@@ -195,5 +195,8 @@ function doWyceny() {
 .plaska{background:#d9dcd8;padding:16px;border-radius:4px;max-width:100%;overflow:hidden}
 .plaska .el.prz{background-image:repeating-conic-gradient(#0000000d 0 25%,transparent 0 50%);background-size:4mm 4mm;outline:1px dashed #aaa}
 .nak-pod{justify-content:center;min-height:420px}
+#etykiety .male{border:0;padding:0;margin:14px 0 0}
+#etykiety .male legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
+#etykiety .male button[aria-pressed=true]{border-color:var(--tusz);box-shadow:inset 0 0 0 1px var(--tusz);font-weight:700}
 .ety-druk{display:flex;flex-wrap:wrap;gap:8px 32px}
 </style>
