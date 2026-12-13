@@ -48,3 +48,21 @@
 .el-but.k-luk{padding-top:18mm}
 .el-but.k-kolo{padding:9mm}
 .arkusz .el-but.prz{outline-color:#888;background-image:repeating-conic-gradient(#0000000d 0 25%,transparent 0 50%);background-size:4mm 4mm}
+
+/* Zdrapki i karty z quizem */
+.el-zdr{padding:4mm 6mm;gap:1.5mm}
+.el-zdr .nag{font-family:var(--kf);font-weight:var(--kw);font-size:1.6em;line-height:1.1}
+.el-zdr .pole{position:relative;width:62mm;height:20mm;border-radius:3mm;border:.3mm dashed var(--ka);display:grid;place-items:center;padding:1mm 3mm;font-weight:700;line-height:1.2;overflow:hidden;background:#fff;color:#18231f}
+.el-zdr .pole canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.el-qui{justify-content:flex-start;padding:9mm 8mm 7mm;text-align:left;align-items:stretch;gap:0}
+.el-qui .tyt{text-align:center;font-size:2.3em;margin-bottom:1mm}
+.el-qui .stol{text-align:center;font-size:.8em;margin-bottom:3mm}
+.el-qui ol{margin:0;padding-left:5mm}
+.el-qui li{margin-bottom:2.2mm;break-inside:avoid}
+.el-qui li b{display:block;font-weight:600;margin-bottom:.6mm}
+.el-qui li span{display:inline-flex;align-items:center;gap:1.2mm;margin-right:3.5mm;font-size:.92em}
+.el-qui li i{width:2.8mm;height:2.8mm;border:.25mm solid var(--ka);border-radius:.6mm;flex:none}
+.el-qui .stopka{margin-top:auto;text-align:center}
+.arkusz .klucz{width:190mm;font:11pt/1.4 'Karla',system-ui,sans-serif;color:#18231f;text-align:left}
+.klucz h2{font:400 18pt 'Gloock',Georgia,serif;margin:0 0 4mm}
+.klucz li{margin-bottom:2mm}
