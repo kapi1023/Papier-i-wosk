@@ -18,6 +18,26 @@ export const POZ = [
   ['zdr', 'Zdrapki weselne', 1.5, 0, 0, g => g],
   ['qui', 'Karty z quizem', 1.8, 0, 0, g => g]]
 
+// Wykończenie zaproszeń (zł/szt.) i dopłaty
+export const CENY = { lak: 1.2, kalka: .8, wst: .6, pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
+
+// Gotowe zestawy w cenniku: pozycje z POZ i domyślne wykończenie
+export const ZESTAWY = [
+  { id: 'podst', n: 'Podstawowy', o: 'Zaproszenia z kopertą i winietki.', poz: ['zap', 'win'], wyk: { papier: '0', oLak: false, oKalka: true, oWst: false } },
+  { id: 'stol', n: 'Komplet na stoły', o: 'Zaproszenia, winietki, zawieszki, menu i numery stołów.', poz: ['zap', 'win', 'zaw', 'men', 'nrs'], wyk: { papier: '0', oLak: true, oKalka: true, oWst: false }, polecany: true },
+  { id: 'pelny', n: 'Pełne wesele', o: 'Komplet na stoły oraz naklejki, gazetki i zdrapki.', poz: ['zap', 'win', 'zaw', 'men', 'nrs', 'nak', 'but', 'gaz', 'zdr'], wyk: { papier: '0.5', oLak: true, oKalka: true, oWst: true } }
+]
+
+// ===== DO UZUPEŁNIENIA: strona „O nas”. Puste pola pokazują się jako [podpowiedź w nawiasie]. =====
+export const O_NAS = {
+  imiona: '',          // np. 'Kasia i Kacper'
+  miasto: '',          // np. 'Łódź'
+  rok: '',             // rok założenia, np. '2021'
+  zdjecie: '',         // plik w folderze public/, np. 'o-nas.jpg'
+  historia: [],        // akapity historii, każdy jako osobny tekst
+  kroki: []            // oś czasu: [['2021', 'Pierwsze zaproszenia, na własny ślub'], …]
+}
+
 export const PAPIERY = [['0', 'Gładki 300 g, w cenie'], ['0.5', 'Fakturowany len, +0,50 zł/szt.'], ['1.5', 'Czerpany, +1,50 zł/szt.']]
 
 export const TEKSTY = {

@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { MOTYWY } from '../data/config.js'
 
-const NAV = [['/', 'Start'], ['/zaproszenia', 'Zaproszenia'], ['/dodatki', 'Dodatki na salę'], ['/gazetka', 'Gazetka'], ['/zdrapki', 'Zdrapki i quizy'], ['/etykiety', 'Naklejki'], ['/wycena', 'Wycena'], ['/poradnik', 'Poradnik'], ['/kontakt', 'Kontakt']]
+const NAV = [['/', 'Start'], ['/zaproszenia', 'Zaproszenia'], ['/dodatki', 'Dodatki na salę'], ['/gazetka', 'Gazetka'], ['/zdrapki', 'Zdrapki i quizy'], ['/etykiety', 'Naklejki'], ['/cennik', 'Cennik'], ['/poradnik', 'Poradnik'], ['/o-nas', 'O nas'], ['/kontakt', 'Kontakt']]
 
 let start = ''
 try { start = localStorage.getItem('motyw') || '' } catch {}

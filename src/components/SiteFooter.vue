@@ -1,6 +1,6 @@
 <script setup>
 import { LINKI } from '../data/config.js'
-const INFO = [['/o-nas', 'O pracowni'], ['/jak-zamowic', 'Jak zamówić'], ['/pytania', 'Pytania'], ['/zwroty', 'Zwroty i reklamacje'], ['/regulamin', 'Regulamin'], ['/prywatnosc', 'Prywatność']]
+const INFO = [['/o-nas', 'O nas'], ['/cennik', 'Cennik'], ['/wycena', 'Wycena'], ['/jak-zamowic', 'Jak zamówić'], ['/pytania', 'Pytania'], ['/zwroty', 'Zwroty i reklamacje'], ['/regulamin', 'Regulamin'], ['/prywatnosc', 'Prywatność']]
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { stan, rachunek, nazwiska, trescZamowienia, kopiuj } from '../store.js'
-import { POZ, PAPIERY, LAKI, zl } from '../data/config.js'
+import { POZ, PAPIERY, LAKI, CENY, zl } from '../data/config.js'
 import { opisDodatkow } from '../dodatki/stan.js'
 
 const kopia = ref(''), pole = ref(null), napis = ref('Skopiuj zamówienie')
@@ -54,11 +54,11 @@ async function kopiujZam() {
         <h3>Wykończenie</h3>
         <div class="opcje blok">
           <label>Papier<select v-model="stan.papier"><option v-for="[v, n] in PAPIERY" :key="v" :value="v">{{ n }}</option></select></label>
-          <div><label class="ch"><input type="checkbox" v-model="stan.oLak">Pieczęć lakowa, +1,20 zł</label>
+          <div><label class="ch"><input type="checkbox" v-model="stan.oLak">Pieczęć lakowa, +{{ zl(CENY.lak) }}</label>
             <div class="laki"><button v-for="(c, n) in LAKI" :key="n" type="button" :style="{ background: c }" :title="n" :aria-label="'Lak: ' + n" :aria-pressed="stan.lak === n" @click="wybierzLak(n)"></button></div></div>
-          <label class="ch"><input type="checkbox" v-model="stan.oKalka">Kalka, +0,80 zł</label>
-          <label class="ch"><input type="checkbox" v-model="stan.oWst">Wstążka, +0,60 zł</label>
-          <label class="ch"><input type="checkbox" v-model="stan.oEks">Pilne zlecenie, +25%</label>
+          <label class="ch"><input type="checkbox" v-model="stan.oKalka">Kalka, +{{ zl(CENY.kalka) }}</label>
+          <label class="ch"><input type="checkbox" v-model="stan.oWst">Wstążka, +{{ zl(CENY.wst) }}</label>
+          <label class="ch"><input type="checkbox" v-model="stan.oEks">Pilne zlecenie, +{{ CENY.pilne * 100 }}%</label>
         </div>
       </div>
       <aside class="rach">

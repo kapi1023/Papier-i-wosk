@@ -6,6 +6,7 @@ import Gazetka from './views/Gazetka.vue'
 import Zdrapki from './views/Zdrapki.vue'
 import Etykiety from './views/Etykiety.vue'
 import Wycena from './views/Wycena.vue'
+import Cennik from './views/Cennik.vue'
 import JakZamowic from './views/JakZamowic.vue'
 import Poradnik from './views/poradnik/Poradnik.vue'
 import KiedyZaproszenia from './views/poradnik/KiedyZaproszenia.vue'
@@ -30,13 +31,14 @@ export const router = createRouter({
     r('/gazetka', Gazetka, 'Kreator gazetki'),
     r('/zdrapki', Zdrapki, 'Zdrapki i quizy'),
     r('/etykiety', Etykiety, 'Etykiety i naklejki'),
+    r('/cennik', Cennik, 'Cennik'),
     r('/wycena', Wycena, 'Wycena'),
     r('/jak-zamowic', JakZamowic, 'Jak zamówić'),
     r('/poradnik', Poradnik, 'Poradnik'),
     r('/poradnik/kiedy-zaproszenia', KiedyZaproszenia, 'Kiedy wręczyć zaproszenia'),
     r('/poradnik/odmiana-nazwisk', OdmianaNazwisk, 'Odmiana nazwisk'),
     r('/poradnik/ile-wodki', IleWodki, 'Ile alkoholu na wesele'),
-    r('/o-nas', ONas, 'O pracowni'),
+    r('/o-nas', ONas, 'O nas'),
     r('/pytania', Pytania, 'Pytania'),
     r('/kontakt', Kontakt, 'Kontakt'),
     r('/regulamin', Regulamin, 'Regulamin'),

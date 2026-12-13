@@ -1,6 +1,6 @@
 // Wspólny stan: imiona, data i styl przenoszą się między podstronami.
 import { reactive, computed, watch } from 'vue'
-import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, zl } from './data/config.js'
+import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, CENY, zl } from './data/config.js'
 
 export const stan = reactive({
   i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
@@ -45,7 +45,7 @@ export function ustawStol(w, nr) {
   stan.lista = L.join('\n')
 }
 
-function ilosci() {
+export function ilosci() {
   const g = Math.max(1, +stan.goscie || 1), n = nazwiska.value.length
   POZ.forEach(p => {
     const s = stan.poz[p[0]]
@@ -54,23 +54,25 @@ function ilosci() {
 }
 watch([() => stan.goscie, () => stan.lista], ilosci, { immediate: true })
 
-export const rachunek = computed(() => {
-  const dop = +stan.papier, fin = (stan.oLak ? 1.2 : 0) + (stan.oKalka ? .8 : 0) + (stan.oWst ? .6 : 0)
+// Cena zamówienia z dowolnego zestawu ustawień (stan wyceny albo zestaw z cennika)
+export function policz(c) {
+  const dop = +c.papier, fin = (c.oLak ? CENY.lak : 0) + (c.oKalka ? CENY.kalka : 0) + (c.oWst ? CENY.wst : 0)
   const wiersze = [], kwoty = {}
   let suma = 0
   POZ.forEach(([id, nazwa, cena, , pap]) => {
-    const s = stan.poz[id], q = Math.max(0, Math.floor(+s.q || 0))
+    const s = c.poz[id], q = Math.max(0, Math.floor(+s.q || 0))
     const w = s.on ? q * (cena + (pap ? dop : 0) + (id === 'zap' ? fin : 0)) : 0
     kwoty[id] = w
     if (s.on && q) {
       wiersze.push([`${nazwa}, ${q} szt.`, w]); suma += w
-      if (id === 'zap' && q < 20) { wiersze.push(['Dopłata za mały nakład', 40]); suma += 40 }
+      if (id === 'zap' && q < CENY.progNakladu) { wiersze.push(['Dopłata za mały nakład', CENY.malyNaklad]); suma += CENY.malyNaklad }
     }
   })
-  if (stan.oEks && suma) { wiersze.push(['Pilne zlecenie +25%', suma * .25]); suma *= 1.25 }
-  if (stan.probka) { wiersze.push(['Próbka zaproszenia, 1 szt.', 12]); suma += 12 }
+  if (c.oEks && suma) { wiersze.push([`Pilne zlecenie +${CENY.pilne * 100}%`, suma * CENY.pilne]); suma *= 1 + CENY.pilne }
+  if (c.probka) { wiersze.push(['Próbka zaproszenia, 1 szt.', CENY.probka]); suma += CENY.probka }
   return { wiersze, suma, kwoty }
-})
+}
+export const rachunek = computed(() => policz(stan))
 
 export function trescZamowienia() {
   const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)

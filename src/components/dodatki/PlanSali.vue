@@ -5,8 +5,10 @@ import { ref, reactive, computed } from 'vue'
 import { goscie, ustawStol } from '../../store.js'
 import { D, przyStole, dodajStol, usunStol } from '../../dodatki/stan.js'
 
+// podglad: sam plan, bez panelu i bez przesuwania (podsumowanie, wydruk)
+const props = defineProps({ podglad: Boolean })
 const svg = ref(null)
-const wybrany = ref(D.stoly[0]?.nr ?? null)
+const wybrany = ref(props.podglad ? null : D.stoly[0]?.nr ?? null)
 const stolW = computed(() => D.stoly.find(s => s.nr === wybrany.value))
 const bez = computed(() => goscie.value.filter(g => !g.stol))
 const ini = im => im.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toLocaleUpperCase('pl')
@@ -22,6 +24,14 @@ function geo(s) {
   return { W, H, gs, pts: [...Array(n)].map((_, i) => { const g = i < k, j = g ? i : i - k; return [s.x - W / 2 + 13 + j * 26, s.y + (g ? -H / 2 - 14 : H / 2 + 14)] }) }
 }
 const geometria = computed(() => Object.fromEntries(D.stoly.map(s => [s.nr, geo(s)])))
+// W podglądzie kadr obejmuje tylko stoły z miejscami (bez pustej sali)
+const widok = computed(() => {
+  if (!props.podglad || !D.stoly.length) return '0 0 1000 640'
+  const pts = Object.values(geometria.value).flatMap(g => g.pts)
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), m = 30
+  const x = Math.min(...xs) - m, y = Math.min(...ys) - m
+  return `${x} ${y} ${Math.max(...xs) + m - x} ${Math.max(...ys) + m - y}`
+})
 
 const wSvg = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.value.getScreenCTM().inverse())
 const ogranicz = s => { s.x = Math.round(Math.min(960, Math.max(40, s.x))); s.y = Math.round(Math.min(600, Math.max(40, s.y))) }
@@ -66,8 +76,8 @@ defineExpose({ svg })
 </script>
 
 <template>
-  <div class="plan">
-    <svg ref="svg" class="plan-svg" viewBox="0 0 1000 640" role="application" aria-label="Plan sali"
+  <div :class="['plan', { 'plan-pod': podglad }]">
+    <svg ref="svg" class="plan-svg" :viewBox="widok" role="application" aria-label="Plan sali"
       @pointermove="ruchStol" @pointerup="koniecStol" @pointercancel="koniecStol">
       <g v-for="s in D.stoly" :key="s.nr" class="stol" :class="{ wyb: wybrany === s.nr }" :data-stol="s.nr" tabindex="0"
         :aria-label="`Stół ${s.nr}: ${geometria[s.nr].gs.length} z ${s.miejsc} miejsc. Strzałki przesuwają stół.`"
@@ -84,7 +94,7 @@ defineExpose({ svg })
       </g>
     </svg>
 
-    <div class="plan-bok">
+    <div v-if="!podglad" class="plan-bok">
       <div class="bez-stolu">
         <h3>Bez stołu ({{ bez.length }})</h3>
         <p class="maly">Przeciągnijcie gościa na stół albo kliknijcie, by posadzić go przy wybranym stole. Gościa ze stołu przeciągnijcie tutaj, by go zdjąć.</p>
@@ -114,6 +124,7 @@ defineExpose({ svg })
 <style>
 .plan{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
 .plan-bok{display:grid;gap:18px}
+.plan-pod{grid-template-columns:minmax(0,1fr)}.plan-pod svg{pointer-events:none;max-height:420px}
 .plan-bok h3{margin-bottom:4px}
 .bez-stolu{border:1px dashed var(--linia);border-radius:4px;padding:12px;background:var(--bialy)}
 .chipy{display:flex;flex-wrap:wrap;gap:6px;max-height:320px;overflow:auto}
