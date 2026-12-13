@@ -55,6 +55,9 @@ export function opisDodatkow() {
   const w = TYPY_EL.map(t => { const x = D.wyglad[t]; return `- ${EL[t].n}: ${ilosci.value[t]} szt.; styl ${NAZWY_PRESETOW[x.preset]}, imiona: ${FIM[x.kf][0]}, tekst: ${FTX[x.kt][0]}, kolory tło ${x.kb} / tekst ${x.ki} / akcent ${x.ka}, ozdobnik: ${OZ[x.oz]}, wielkość ${x.skala}%` })
   const st = D.stoly.map(s => `Stół ${s.nr} (${s.ksztalt === 'okragly' ? 'okrągły' : 'prostokątny'}, ${s.miejsc} miejsc): ${przyStole(s.nr).map(g => g.imie).join(', ') || 'pusty'}`)
   const bez = goscie.value.filter(g => !g.stol).map(g => g.imie)
-  return ['', 'Dodatki na salę (z kreatora):', ...w, `Menu, tytuł „${D.tresci.menuTyt}”:`, D.tresci.menu, `Zawieszka: ${D.tresci.zaw}`, `Naklejka: ${D.tresci.nak}`,
+  return ['', 'Dodatki na salę (z kreatora):', ...w, `Menu, tytuł „${D.tresci.menuTyt}”:`, D.tresci.menu, `Zawieszki, napisy: ${napisyZaw(D.tresci.zaw).join(' | ')}`, `Naklejka: ${D.tresci.nak}`,
     '', 'Plan stołów:', ...st, ...(bez.length ? [`Bez stołu: ${bez.join(', ')}`] : [])].join('\n')
 }
+
+// Napisy zawieszek: niepuste wiersze (co najmniej jeden pusty, żeby zawieszka się wyrenderowała)
+export const napisyZaw = s => { const l = s.split('\n').map(x => x.trim()).filter(Boolean); return l.length ? l : [''] }

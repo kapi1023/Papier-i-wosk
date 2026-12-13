@@ -41,3 +41,10 @@
 .plan-svg .miejsce.zajete{fill:#1d4a3c;stroke:#1d4a3c;cursor:grab}
 .plan-svg .miejsce.ponad{fill:#b00020;stroke:#b00020}
 .plan-svg .ini{font:700 9px 'Karla',sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+
+/* Etykiety na butelki */
+.el-but .im{font-size:2.3em;white-space:normal;text-wrap:balance;line-height:1.1}
+.el-but .dop{margin-top:1.5mm;padding-top:1mm;border-top:.25mm solid var(--ka)}
+.el-but.k-luk{padding-top:18mm}
+.el-but.k-kolo{padding:9mm}
+.arkusz .el-but.prz{outline-color:#888;background-image:repeating-conic-gradient(#0000000d 0 25%,transparent 0 50%);background-size:4mm 4mm}

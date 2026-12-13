@@ -3,7 +3,7 @@
 import { ref, computed } from 'vue'
 import { opis, dopasujZmniejsz } from '../../store.js'
 import { useDopasuj } from '../../data/useDopasuj.js'
-import { D } from '../../dodatki/stan.js'
+import { D, napisyZaw } from '../../dodatki/stan.js'
 import { EL, FIM, FTX, ozdobnik } from '../../dodatki/dane.js'
 
 const p = defineProps({ typ: String, dane: { type: Object, default: () => ({}) } })
@@ -15,7 +15,7 @@ const styl = computed(() => ({
   '--kb': w.value.kb, '--ki': w.value.ki, '--ka': w.value.ka,
   '--kf': FIM[w.value.kf][1], '--kw': FIM[w.value.kf][2], '--kt': FTX[w.value.kt][1]
 }))
-const oz = computed(() => ozdobnik(w.value.oz, e.value.w, e.value.h, e.value.okr))
+const oz = computed(() => ozdobnik(w.value.oz, e.value.w, e.value.h, e.value.okr, e.value.luk))
 
 // Menu: wiersz z # to nazwa części (Obiad, Deser…), pozostałe to dania
 const menu = computed(() => {
@@ -50,7 +50,7 @@ useDopasuj(() => el.value?.querySelectorAll('.im').forEach(dopasujZmniejsz), () 
     <template v-else-if="typ === 'zaw'">
       <i class="otw"></i>
       <span class="im">{{ opis.a }}</span><span class="pod">i</span><span class="im">{{ opis.b }}</span>
-      <span class="tx">{{ t.zaw }}</span>
+      <span class="tx">{{ dane.tekst ?? napisyZaw(t.zaw)[0] }}</span>
       <span class="pod">{{ opis.dk }}</span>
     </template>
     <template v-else-if="typ === 'nak'">

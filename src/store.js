@@ -1,10 +1,11 @@
+import { OZ } from './dodatki/ozdobniki.js'
 // Wspólny stan: imiona, data i styl przenoszą się między podstronami.
 import { reactive, computed, watch } from 'vue'
-import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, CENY, zl } from './data/config.js'
+import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, CENY, zl, WLASNY } from './data/config.js'
 
 export const stan = reactive({
   i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
-  miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0],
+  miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0], tekstWl: '', oz: 'styl',
   styl: 'euk', lak: 'Bordo', probka: false,
   goscie: 100, lista: '', papier: '0', oLak: true, oKalka: true, oWst: false, oEks: false,
   // q: ilość w polu, r: wpisana ręcznie (nie nadpisujemy jej z liczby gości)
@@ -23,7 +24,7 @@ export const opis = computed(() => {
     kiedy: (d ? `${DNI[d.getDay()]}, ${d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })} r.` : '(data)') + (stan.godz ? ` o godzinie ${stan.godz}` : ''),
     dk: d ? d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '',
     dataDluga: d ? d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
-    tx: TEKSTY[stan.tekst],
+    tx: stan.tekst === WLASNY ? stan.tekstWl : TEKSTY[stan.tekst],
     gosc: nazwiska.value[0] || 'Ciocia Basia'
   }
 })
@@ -77,7 +78,7 @@ export const rachunek = computed(() => policz(stan))
 export function trescZamowienia() {
   const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)
   return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
-    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst}`, `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`,
+    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`,
     `Lak: ${stan.oLak ? stan.lak : 'nie'}, kalka: ${stan.oKalka ? 'tak' : 'nie'}, wstążka: ${stan.oWst ? 'tak' : 'nie'}`, '',
     ...wiersze.map(([a, b]) => `${a}: ${zl(b)}`), `Razem (orientacyjnie): ${zl(suma)}`,
     ...(n.length ? ['', 'Lista gości:', ...n] : [])].join('\n')

@@ -1,12 +1,17 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { stan, opis, kolorLaku, dopasujSpan } from '../store.js'
-import { STYLE, TEKSTY } from '../data/config.js'
+import { STYLE, TEKSTY, IKONY_TEKSTOW, WLASNY } from '../data/config.js'
 import { ornament } from '../data/ornament.js'
+import { ozdobnik } from '../dodatki/ozdobniki.js'
+import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
 import { useDopasuj } from '../data/useDopasuj.js'
 
 const fit = ref(null)
-const orn = computed(() => ornament(stan.styl))
+// Ozdobnik ze stylu (viewBox 500×720) albo jeden z ozdobników dodatków; mniejsza kartka (100×144) = ozdoby ok. 1,5× większe
+const KARTKA = { w: 100, h: 144 }
+const orn = computed(() => stan.oz === 'styl' ? ornament(stan.styl) : ozdobnik(stan.oz, KARTKA.w, KARTKA.h))
+const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v } }
 useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 </script>
 
@@ -22,16 +27,21 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
         <label>Godzina<input v-model="stan.godz" type="time"></label>
         <label class="c">Ceremonia<input v-model="stan.miejsce" maxlength="70"></label>
         <label class="c">Przyjęcie<input v-model="stan.sala" maxlength="60"></label>
-        <label class="c">Gotowy tekst o prezentach<select v-model="stan.tekst"><option v-for="(_, k) in TEKSTY" :key="k">{{ k }}</option></select></label>
       </div>
+      <fieldset class="prezenty"><legend>Tekst o prezentach</legend>
+        <button v-for="(_, k) in TEKSTY" :key="k" type="button" :aria-pressed="stan.tekst === k" @click="stan.tekst = k"><span aria-hidden="true">{{ IKONY_TEKSTOW[k] }}</span>{{ k }}</button>
+        <button type="button" :aria-pressed="stan.tekst === WLASNY" @click="stan.tekst = WLASNY"><span aria-hidden="true">✏️</span>{{ WLASNY }}</button>
+      </fieldset>
+      <label v-if="stan.tekst === WLASNY" class="wl">Wasz tekst (najlepiej 1–2 wiersze)<textarea v-model="stan.tekstWl" rows="3" maxlength="200" placeholder="np. Zamiast kwiatów przynieście uśmiech i dobre buty do tańca!"></textarea></label>
       <fieldset class="style-w"><legend>Styl kompletu</legend>
         <button v-for="([n, c], k) in STYLE" :key="k" type="button" class="styl" :aria-pressed="stan.styl === k" @click="stan.styl = k"><i :style="{ background: c }"></i>{{ n }}</button>
       </fieldset>
+      <div :class="'s-' + stan.styl"><Ozdobniki :w="wybOz" :e="KARTKA" ze-stylu /></div>
     </div>
     <div :class="'s-' + stan.styl">
       <div class="mata">
         <div class="kartka zapr">
-          <svg class="orn" viewBox="0 0 500 720" aria-hidden="true" v-html="orn"></svg>
+          <svg class="orn" :viewBox="stan.oz === 'styl' ? '0 0 500 720' : `0 0 ${KARTKA.w} ${KARTKA.h}`" aria-hidden="true" v-html="orn"></svg>
           <p>Z radością zapraszamy na nasz ślub</p>
           <p class="im"><span ref="fit">{{ opis.a }} i {{ opis.b }}</span></p>
           <p>który odbędzie się {{ opis.kiedy }}<br>{{ stan.miejsce }}</p>
@@ -55,6 +65,12 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .pola{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
 .pola .c{grid-column:1/-1}
+.prezenty{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.prezenty legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
+.prezenty button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid #aab4ae;background:var(--bialy);border-radius:4px;padding:8px 10px;cursor:pointer;font:inherit;font-size:.9rem;line-height:1.2}
+.prezenty button span{font-size:1.3rem}
+.prezenty button[aria-pressed=true]{border-color:var(--tusz);box-shadow:inset 0 0 0 1px var(--tusz);font-weight:700}
+.wl{display:block;margin-top:10px}
 .style-w{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:20px 0 0}
 .style-w legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
 .styl{border:1px solid #aab4ae;background:var(--bialy);border-radius:3px;padding:7px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}

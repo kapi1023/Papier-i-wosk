@@ -7,7 +7,7 @@ import { esc } from '../gazetka/rubryki.js'
 
 // Ile elementów mieści się na A4 (pole 200×287 mm, odstęp 2 mm)
 export function naArkusz(t) {
-  const { w, h } = EL[t], k = Math.floor(202 / (w + 2)), r = Math.floor(289 / (h + 2))
+  const { w, h } = typeof t === 'string' ? EL[t] : t, k = Math.floor(202 / (w + 2)), r = Math.floor(289 / (h + 2))
   return Math.max(1, k * r)
 }
 
@@ -19,7 +19,7 @@ ${PRZYCISK}@media print{body{background:none}button{display:none}.arkusz{margin:
 }
 
 const html = el => [...el.querySelectorAll('.arkusz')].map(a => a.outerHTML).join('')
-export const plikArkuszy = el => dokument('Dodatki na salę', html(el), 'A4')
+export const plikArkuszy = (el, tytul = 'Dodatki na salę') => dokument(tytul, html(el), 'A4')
 // stoly: [{ nr, miejsc, goscie: [imię…] }], bez: [imię…]
 export function plikPlanu(svg, stoly, bez) {
   const lista = stoly.map(s => `<div><b>Stół ${s.nr} (${s.goscie.length}/${s.miejsc})</b>${s.goscie.map(g => `<span>${esc(g)}</span>`).join('')}</div>`).join('')

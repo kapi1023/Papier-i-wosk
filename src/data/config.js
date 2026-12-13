@@ -45,7 +45,11 @@ export const TEKSTY = {
   'Książka zamiast kwiatów': 'Bukiet postoi dzień albo dwa,\nksiążka z wpisem zostanie, więc przynieście ją.',
   'Datek na schronisko': 'Zamiast kwiatów prosimy o karmę\ndla psiaków z pobliskiego schroniska.',
   'Koperta': 'Wasza obecność to dla nas najwięcej.\nJeśli chcecie nas obdarować, ucieszy nas koperta.',
+  'Los na loterię': 'Zamiast kwiatów zdrapka albo los,\nmoże wygramy podróż za nos!',
   'Bez dopisku': ''}
+// Emotki na kafelkach wyboru tekstu (na zaproszeniu ich nie ma)
+export const IKONY_TEKSTOW = { 'Wino zamiast kwiatów': '🍷', 'Książka zamiast kwiatów': '📚', 'Datek na schronisko': '🐾', 'Koperta': '✉️', 'Los na loterię': '🎟️', 'Bez dopisku': '✖️' }
+export const WLASNY = 'Własny tekst'
 
 export const STYLE = { euk: ['Eukaliptus', '#6f8f7d'], sto: ['Stodoła', '#c9a97e'], min: ['Czysta forma', '#141414'], noc: ['Złota noc', '#17233f'] }
 export const LAKI = { Bordo: '#842a3b', 'Butelkowa zieleń': '#1d4a3c', 'Stare złoto': '#a07f2e', Granat: '#22335c' }

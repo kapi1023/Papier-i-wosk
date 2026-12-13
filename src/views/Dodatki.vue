@@ -3,13 +3,14 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { stan, goscie } from '../store.js'
-import { D, ilosci, przyStole, przeniesDoWyceny, projekt, wczytaj, ustawPreset } from '../dodatki/stan.js'
+import { D, ilosci, przyStole, przeniesDoWyceny, projekt, wczytaj, ustawPreset, napisyZaw, wygladDlaWszystkich } from '../dodatki/stan.js'
 import { EL, TYPY_EL, PRESETY } from '../dodatki/dane.js'
 import { STYLE } from '../data/config.js'
 import { naArkusz, plikArkuszy, plikPlanu } from '../dodatki/druk.js'
 import { pobierz } from '../data/pobierz.js'
 import Element from '../components/dodatki/Element.vue'
 import Wyglad from '../components/dodatki/Wyglad.vue'
+import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
 import PlanSali from '../components/dodatki/PlanSali.vue'
 import '../dodatki/dodatki.css'
 
@@ -25,13 +26,16 @@ const wspolny = computed(() => TYPY_EL.every(t => D.wyglad[t].preset === D.wygla
 const stylWszystkim = k => TYPY_EL.forEach(t => ustawPreset(t, k))
 
 // Podgląd: winietki i numery stołów można przeglądać po kolei
-const nrGosc = ref(0), nrStol = ref(0)
+const nrGosc = ref(0), nrStol = ref(0), nrZaw = ref(0)
+const napisy = computed(() => napisyZaw(D.tresci.zaw))
+watch(() => napisy.value.length, n => { if (nrZaw.value >= n) nrZaw.value = 0 })
 watch(() => goscie.value.length, n => { if (nrGosc.value >= n) nrGosc.value = 0 })
 const dane = computed(() => ({
   win: goscie.value[nrGosc.value] || { imie: '', stol: 4 },
-  nrs: { nr: D.stoly[nrStol.value]?.nr || 7 }
+  nrs: { nr: D.stoly[nrStol.value]?.nr || 7 },
+  zaw: { tekst: napisy.value[nrZaw.value] }
 }))
-const LICZNIKI = { g: nrGosc, s: nrStol }
+const LICZNIKI = { g: nrGosc, s: nrStol, z: nrZaw }
 const przewin = (c, n, k) => { const r = LICZNIKI[c]; r.value = (r.value + k + n) % n }
 
 // Szerokość okna: na telefonie podglądy muszą być mniejsze
@@ -45,7 +49,7 @@ const arkusze = computed(() => {
   const el = {
     win: goscie.value.map(g => ({ imie: g.imie, stol: g.stol })),
     nrs: D.stoly.map(s => ({ nr: s.nr })),
-    men: Array(ilosci.value.men).fill({}), zaw: Array(ilosci.value.zaw).fill({}), nak: Array(ilosci.value.nak).fill({})
+    men: Array(ilosci.value.men).fill({}), zaw: Array.from({ length: ilosci.value.zaw }, (_, i) => ({ tekst: napisy.value[i % napisy.value.length] })), nak: Array(ilosci.value.nak).fill({})
   }
   return TYPY_EL.filter(t => D.druk[t]).flatMap(t => {
     const n = naArkusz(t), l = el[t], s = []
@@ -139,6 +143,11 @@ async function wczytajPlik(e) {
             <span>Stół {{ nrStol + 1 }} z {{ D.stoly.length }}</span>
             <button type="button" aria-label="Następny stół" @click="przewin('s', D.stoly.length, 1)">›</button>
           </div>
+          <div v-if="typ === 'zaw' && napisy.length > 1" class="przegl">
+            <button type="button" aria-label="Poprzedni napis" @click="przewin('z', napisy.length, -1)">‹</button>
+            <span>Napis {{ nrZaw + 1 }} z {{ napisy.length }}</span>
+            <button type="button" aria-label="Następny napis" @click="przewin('z', napisy.length, 1)">›</button>
+          </div>
           <p class="maly">{{ EL[typ].w }}×{{ EL[typ].h }} mm</p>
         </div>
 
@@ -160,7 +169,8 @@ async function wczytajPlik(e) {
             <label class="ch"><input type="checkbox" v-model="D.tresci.nrsData">Imiona i data pod numerem</label>
           </template>
           <template v-if="typ === 'zaw'">
-            <label>Napis<input v-model="D.tresci.zaw" maxlength="40"></label>
+            <label>Napisy, każdy w osobnym wierszu<textarea v-model="D.tresci.zaw" rows="6"></textarea></label>
+            <p class="maly">Różne napisy rozłożymy po równo. Napisów: {{ napisy.length }}, zawieszek: {{ ilosci.zaw }}, czyli ok. {{ Math.ceil(ilosci.zaw / napisy.length) }} szt. z każdym napisem.</p>
             <label>Ile sztuk<input type="number" min="0" v-model="D.ilosci.zaw" :placeholder="'automatycznie: ' + ilosci.zaw"></label>
             <p class="maly">Puste pole: liczymy ok. 8 zawieszek na 10 gości.</p>
           </template>
@@ -169,9 +179,10 @@ async function wczytajPlik(e) {
             <label>Ile sztuk<input type="number" min="0" v-model="D.ilosci.nak" :placeholder="'automatycznie: ' + ilosci.nak"></label>
             <p class="maly">Puste pole: jedna naklejka na gościa.</p>
           </template>
+          <Ozdobniki :w="D.wyglad[typ]" :e="EL[typ]" :wszystkim="() => TYPY_EL.forEach(t => { D.wyglad[t].oz = D.wyglad[typ].oz })" />
           <details class="wiecej">
-            <summary>Więcej opcji wyglądu: czcionki, kolory, ozdobnik</summary>
-            <Wyglad :typ="typ" />
+            <summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary>
+            <Wyglad :w="D.wyglad[typ]" :wszystkim="() => wygladDlaWszystkich(typ)" />
           </details>
         </div>
       </div>

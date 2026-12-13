@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { stan, rachunek, nazwiska, trescZamowienia, kopiuj } from '../store.js'
 import { POZ, PAPIERY, LAKI, CENY, zl } from '../data/config.js'
 import { opisDodatkow } from '../dodatki/stan.js'
+import { opisEtykiet } from '../etykiety/stan.js'
 
 const kopia = ref(''), pole = ref(null), napis = ref('Skopiuj zamówienie')
 
@@ -19,7 +20,7 @@ async function plik(e) {
 }
 const wybierzLak = n => { stan.lak = n; stan.oLak = true }
 async function kopiujZam() {
-  kopia.value = trescZamowienia() + opisDodatkow()
+  kopia.value = trescZamowienia() + opisDodatkow() + opisEtykiet()
   await new Promise(r => requestAnimationFrame(r))
   napis.value = await kopiuj(kopia.value, pole.value) === 'ok' ? 'Skopiowano zamówienie' : 'Zaznaczone, skopiujcie ręcznie'
   setTimeout(() => napis.value = 'Skopiuj zamówienie', 2500)
