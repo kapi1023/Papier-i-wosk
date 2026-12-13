@@ -45,6 +45,7 @@ export const Z = reactive(domyslny())
 try { const p = przyjmij(JSON.parse(localStorage.getItem(KLUCZ))); if (p) Object.assign(Z, p) } catch {}
 watch(Z, () => { try { localStorage.setItem(KLUCZ, JSON.stringify(Z)) } catch {} }, { deep: true })
 
+export function wczytajZ(p) { const d = przyjmij(p); if (d) Object.assign(Z, d); return !!d }
 const ileGosci = () => goscie.value.length || Math.max(1, +stan.goscie || 1)
 export const ilosc = computed(() => ({
   zdr: Z.zdr.ilosc === '' ? ileGosci() : +Z.zdr.ilosc,

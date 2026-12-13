@@ -5,6 +5,9 @@ import Dodatki from './views/Dodatki.vue'
 import Gazetka from './views/Gazetka.vue'
 import Zdrapki from './views/Zdrapki.vue'
 import Etykiety from './views/Etykiety.vue'
+import SaveTheDate from './views/SaveTheDate.vue'
+import Tabliczki from './views/Tabliczki.vue'
+import Lak from './views/Lak.vue'
 import Wycena from './views/Wycena.vue'
 import Cennik from './views/Cennik.vue'
 import JakZamowic from './views/JakZamowic.vue'
@@ -31,6 +34,9 @@ export const router = createRouter({
     r('/gazetka', Gazetka, 'Kreator gazetki'),
     r('/zdrapki', Zdrapki, 'Zdrapki i quizy'),
     r('/etykiety', Etykiety, 'Etykiety i naklejki'),
+    r('/save-the-date', SaveTheDate, 'Save the date'),
+    r('/tabliczki', Tabliczki, 'Tabliczki na salę'),
+    r('/lak', Lak, 'Lak i pieczęcie'),
     r('/cennik', Cennik, 'Cennik'),
     r('/wycena', Wycena, 'Wycena'),
     r('/jak-zamowic', JakZamowic, 'Jak zamówić'),

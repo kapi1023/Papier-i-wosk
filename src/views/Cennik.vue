@@ -28,7 +28,7 @@ function doWyceny() {
 }
 
 const PAPETERIA = POZ.filter(p => p[4]), DODATKI = POZ.filter(p => !p[4])
-const ILE = { zap: 'ok. 60 na 100 gości', win: '1 na gościa', zaw: 'ok. 8 na 10 gości', men: '1 na 2 osoby', nrs: '1 na 8 osób', nak: '1 na gościa', but: 'ok. 8 na 10 gości', gaz: '1 na 2 osoby', zdr: '1 na gościa', qui: '1 na gościa' }
+const ILE = { zap: 'ok. 60 na 100 gości', win: '1 na gościa', zaw: 'ok. 8 na 10 gości', men: '1 na 2 osoby', nrs: '1 na 8 osób', nak: '1 na gościa', but: 'ok. 8 na 10 gości', gaz: '1 na 2 osoby', zdr: '1 na gościa', qui: '1 na gościa', std: 'ok. 60 na 100 gości', mag: 'ok. 60 na 100 gości', tab: '4–8 na wesele', pud: '1 na wesele', kop: 'ok. 60 na 100 gości', krz: '2 na wesele', pie: '1 szt.', lsz: 'tyle, ile zaproszeń', lzs: '1 szt.' }
 </script>
 
 <template>

@@ -1,4 +1,5 @@
 <script setup>
+import Galeria from '../components/Galeria.vue'
 // Treść osobista pochodzi z O_NAS w src/data/config.js. Dopóki jej nie ma, strona pokazuje podpowiedzi w nawiasach.
 import { O_NAS, LINKI } from '../data/config.js'
 
@@ -46,6 +47,7 @@ const social = Object.entries(LINKI).filter(([n, u]) => u && ['Instagram', 'TikT
       <template v-else>na Instagramie i TikToku.</template></p>
     <p class="cta"><RouterLink class="btn" to="/kontakt">Napiszcie do nas</RouterLink><RouterLink class="btn o" to="/cennik">Zobaczcie cennik</RouterLink></p>
   </div></div></section>
+  <Galeria tytul="Z naszej pracowni" />
 </template>
 
 <style>

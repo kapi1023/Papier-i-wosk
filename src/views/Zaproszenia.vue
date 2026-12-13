@@ -1,16 +1,31 @@
 <script setup>
+import ProjektPlik from '../components/ProjektPlik.vue'
 import { ref, computed } from 'vue'
 import { stan, opis, kolorLaku, dopasujSpan } from '../store.js'
 import { STYLE, TEKSTY, IKONY_TEKSTOW, WLASNY } from '../data/config.js'
 import { ornament } from '../data/ornament.js'
 import { ozdobnik } from '../dodatki/ozdobniki.js'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
+import kompletCss from '../styles/komplet.css?raw'
+import { wzorNa } from '../data/wzor.js'
+import { FONTY, pobierz } from '../data/pobierz.js'
 import { useDopasuj } from '../data/useDopasuj.js'
 
 const fit = ref(null)
 // Ozdobnik ze stylu (viewBox 500×720) albo jeden z ozdobników dodatków; mniejsza kartka (100×144) = ozdoby ok. 1,5× większe
 const KARTKA = { w: 100, h: 144 }
 const orn = computed(() => stan.oz === 'styl' ? ornament(stan.styl) : ozdobnik(stan.oz, KARTKA.w, KARTKA.h))
+// Zaproszenie A5 do druku: ta sama kartka co w podglądzie, rozciągnięta na 148 mm, ze znakiem WZÓR
+const kartka = ref(null)
+function pobierzZaproszenie() {
+  const k = kartka.value.cloneNode(true)
+  const html = `<!DOCTYPE html><html lang="pl"><meta charset="utf-8"><title>Zaproszenie ${opis.value.a} i ${opis.value.b}</title>${FONTY}<style>${kompletCss}
+@page{size:A5;margin:0}body{margin:0;background:#777;display:grid;place-items:center;min-height:100vh}
+.a5{position:relative;width:148mm}.a5 .zapr{width:148mm;box-shadow:none}${wzorNa('.a5')}
+button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 20px;cursor:pointer}@media print{body{background:none;display:block}button{display:none}}</style>
+<body><button onclick="print()">Drukuj</button><div class="a5 s-${stan.styl}">${k.outerHTML}</div></body></html>`
+  pobierz(`zaproszenie-${opis.value.a}-${opis.value.b}.html`.toLowerCase().replace(/\s+/g, '-'), html, 'text/html')
+}
 const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v } }
 useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 </script>
@@ -40,7 +55,7 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
     </div>
     <div :class="'s-' + stan.styl">
       <div class="mata">
-        <div class="kartka zapr">
+        <div ref="kartka" class="kartka zapr">
           <svg class="orn" :viewBox="stan.oz === 'styl' ? '0 0 500 720' : `0 0 ${KARTKA.w} ${KARTKA.h}`" aria-hidden="true" v-html="orn"></svg>
           <p>Z radością zapraszamy na nasz ślub</p>
           <p class="im"><span ref="fit">{{ opis.a }} i {{ opis.b }}</span></p>
@@ -53,11 +68,13 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
       </div>
       <div class="pod-mata">
         <RouterLink class="btn" to="/wycena">Policz zamówienie</RouterLink>
+        <button class="btn o" type="button" @click="pobierzZaproszenie">Pobierz zaproszenie (A5)</button>
         <button class="btn o" type="button" :aria-pressed="stan.probka" @click="stan.probka = !stan.probka">{{ stan.probka ? 'Próbka dodana (kliknij, by usunąć)' : 'Dodaj próbkę tego wzoru' }}</button>
       </div>
       <p class="maly">Podgląd poglądowy. Przed drukiem dostajecie projekt w PDF do akceptacji.</p>
     </div>
   </div></section>
+  <section style="padding-top:0"><div class="w"><ProjektPlik /></div></section>
 </template>
 
 <style>

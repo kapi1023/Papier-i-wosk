@@ -16,7 +16,16 @@ export const POZ = [
   ['but', 'Naklejki na butelki', 1, 0, 0, g => Math.ceil(g * .8)],
   ['gaz', 'Gazetki weselne (jedna na 2 osoby)', 3.5, 0, 0, g => Math.ceil(g / 2)],
   ['zdr', 'Zdrapki weselne', 1.5, 0, 0, g => g],
-  ['qui', 'Karty z quizem', 1.8, 0, 0, g => g]]
+  ['qui', 'Karty z quizem', 1.8, 0, 0, g => g],
+  ['std', 'Save the date, karty A6', 3.5, 0, 1, g => Math.ceil(g * .6)],
+  ['mag', 'Save the date, magnesy', 5, 0, 0, g => Math.ceil(g * .6)],
+  ['tab', 'Tabliczki na słodki stół i bar', 9, 0, 1, () => 5],
+  ['pud', 'Pudełko na koperty z napisem', 79, 0, 0, () => 1],
+  ['kop', 'Koperty na pieniądze z nadrukiem', 2.5, 0, 1, g => Math.ceil(g * .6)],
+  ['krz', 'Tabliczki na krzesła Pary Młodej', 25, 0, 0, () => 2],
+  ['pie', 'Pieczęć personalizowana', 120, 0, 0, () => 1],
+  ['lsz', 'Lak samoprzylepny', 1, 0, 0, g => Math.ceil(g * .6)],
+  ['lzs', 'Zestaw laku w pudełku (prezent)', 159, 0, 0, () => 1]]
 
 // Wykończenie zaproszeń (zł/szt.) i dopłaty
 export const CENY = { lak: 1.2, kalka: .8, wst: .6, pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
@@ -29,6 +38,10 @@ export const ZESTAWY = [
 ]
 
 // ===== DO UZUPEŁNIENIA: strona „O nas”. Puste pola pokazują się jako [podpowiedź w nawiasie]. =====
+// Galeria realizacji: pliki wrzućcie do public/galeria/, tutaj wpiszcie ścieżkę, opis i kategorię.
+// np. { src: 'galeria/zaproszenia-1.jpg', opis: 'Zaproszenia z lakiem, styl Eukaliptus', kat: 'Zaproszenia' }
+export const GALERIA = []
+
 export const O_NAS = {
   imiona: '',          // np. 'Kasia i Kacper'
   miasto: '',          // np. 'Łódź'
@@ -52,7 +65,7 @@ export const IKONY_TEKSTOW = { 'Wino zamiast kwiatów': '🍷', 'Książka zamia
 export const WLASNY = 'Własny tekst'
 
 export const STYLE = { euk: ['Eukaliptus', '#6f8f7d'], sto: ['Stodoła', '#c9a97e'], min: ['Czysta forma', '#141414'], noc: ['Złota noc', '#17233f'] }
-export const LAKI = { Bordo: '#842a3b', 'Butelkowa zieleń': '#1d4a3c', 'Stare złoto': '#a07f2e', Granat: '#22335c' }
+export const LAKI = { Bordo: '#842a3b', 'Butelkowa zieleń': '#1d4a3c', 'Stare złoto': '#a07f2e', Granat: '#22335c', Szałwia: '#7f977f', 'Pudrowy róż': '#cf9a9c', Miedź: '#a2613d', 'Perłowa biel': '#e6e0d4', Czerń: '#1e1e1e' }
 export const ZAD = ['Zatańcz z kimś, kogo dziś poznałeś', 'Wznieś toast za teściów', 'Zrób zdjęcie z Panem Młodym', 'Opowiedz Parze Młodej jedną dobrą radę', 'Wygrywasz kieliszek przy stole wiejskim', 'Zaproś babcię na parkiet']
 
 export const MOTYWY = [['', 'Zielony stół'], ['retro', 'Papier i sepia'], ['granat', 'Granat i złoto'], ['roz', 'Róż i szałwia']]

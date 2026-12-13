@@ -31,6 +31,7 @@ export const E = reactive(domyslny())
 try { const p = przyjmij(JSON.parse(localStorage.getItem(KLUCZ))); if (p) Object.assign(E, p) } catch {}
 watch(E, () => { try { localStorage.setItem(KLUCZ, JSON.stringify(E)) } catch {} }, { deep: true })
 
+export function wczytajEt(p) { const d = przyjmij(p); if (d) Object.assign(E, d); return !!d }
 export const ustawPresetEt = k => Object.assign(E.wyglad, wygladDom(k), { skala: E.wyglad.skala })
 export const napisyEt = computed(() => napisyZaw(E.napisy))
 // Jak w wycenie: ok. 8 butelek na 10 gości

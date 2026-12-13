@@ -1,4 +1,5 @@
 <script setup>
+import Galeria from '../components/Galeria.vue'
 import { opis } from '../store.js'
 </script>
 
@@ -19,7 +20,11 @@ import { opis } from '../store.js'
     <RouterLink to="/gazetka"><h3>Gazetka weselna</h3><p>Wasza historia, zdjęcie i plan dnia w formie gazety na stoły.</p></RouterLink>
     <RouterLink to="/zdrapki"><h3>Zdrapki i quizy</h3><p>Zadania, loteria i pytania o Parze Młodej na stoły.</p></RouterLink>
     <RouterLink to="/etykiety"><h3>Etykiety i naklejki</h3><p>Wodoodporne na butelki, okrągłe na koperty i upominki.</p></RouterLink>
+    <RouterLink to="/save-the-date"><h3>Save the date</h3><p>Karty i magnesy z zapowiedzią ślubu, kilka miesięcy przed zaproszeniami.</p></RouterLink>
+    <RouterLink to="/tabliczki"><h3>Tabliczki na salę</h3><p>Słodki stół, bar, pudełko na koperty i tabliczki na krzesła Pary Młodej.</p></RouterLink>
+    <RouterLink to="/lak"><h3>Lak i pieczęcie</h3><p>Pieczęć z Waszymi inicjałami, lak samoprzylepny i zestawy na prezent.</p></RouterLink>
   </div><p class="maly" style="margin-top:16px">Robimy też wersje na wieczory panieńskie i kawalerskie, chrzciny oraz urodziny.</p></div></section>
+  <Galeria :ile="8" />
 </template>
 
 <style>

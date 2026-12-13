@@ -12,6 +12,29 @@ export const stan = reactive({
   poz: Object.fromEntries(POZ.map(p => [p[0], { on: !!p[3], q: '', r: false }]))
 })
 
+// Zapamiętywanie w przeglądarce. Przyjmujemy tylko znane pola o dobrym typie i wartości z list.
+const WZOR_STANU = JSON.parse(JSON.stringify(stan))
+const DOZWOLONE = { styl: STYLE, lak: LAKI, tekst: { ...TEKSTY, [WLASNY]: 1 }, oz: { ...OZ, styl: 1 }, papier: Object.fromEntries(PAPIERY.map(p => [p[0], 1])) }
+export function przyjmijStan(p) {
+  if (!p || typeof p !== 'object') return null
+  const w = {}
+  for (const [k, d] of Object.entries(WZOR_STANU)) {
+    const v = p[k]
+    if (k === 'poz') w.poz = Object.fromEntries(Object.entries(d).map(([id, x]) => {
+      const y = v?.[id] || {}
+      return [id, { on: typeof y.on === 'boolean' ? y.on : x.on, q: /^\d{0,5}$/.test(String(y.q ?? '')) ? String(y.q ?? '') : '', r: !!y.r }]
+    }))
+    else if (DOZWOLONE[k]) w[k] = v in DOZWOLONE[k] ? v : d
+    else if (typeof d === 'number' && v !== '' && v !== null && Number.isFinite(+v)) w[k] = +v
+    else if (typeof v === typeof d && v !== null) w[k] = typeof v === 'string' ? v.slice(0, 20000) : v
+    else w[k] = d
+  }
+  return w
+}
+const KLUCZ = 'komplet-v1'
+try { const p = przyjmijStan(JSON.parse(localStorage.getItem(KLUCZ))); if (p) Object.assign(stan, p) } catch {}
+watch(stan, () => { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)) } catch {} }, { deep: true })
+
 const DNI = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę']
 
 export const opis = computed(() => {
