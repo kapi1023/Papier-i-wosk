@@ -5,5 +5,6 @@ import './styles/base.css'
 import './styles/motywy.css'
 import './styles/komplet.css'
 import './gazetka/stan.js'
+import './data/wzor.js'
 
 createApp(App).use(router).mount('#app')

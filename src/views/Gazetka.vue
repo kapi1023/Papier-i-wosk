@@ -33,7 +33,7 @@ function tytulStyl() {
 function strony() {
  const brak=[],t=tytulStyl(),stylS=(S.cn?`--nag:${FT[S.cn][1]};`:'')+(S.ct?`font-family:${CT[S.ct][1]};`:'');
  const html=[...Array(S.ile).keys()].map(n=>{
-  const tresc=S.bloki.filter(b=>b.str===n).map(b=>{const r=blok(b);if(r.brak.length)brak.push(`Nie zmieściły się w siatce: ${r.brak.join(', ')}.`);return r.html}).join('');
+  const tresc=S.bloki.filter(b=>b.str===n).map(b=>{const r=blok(b,S.podp);if(r.brak.length)brak.push(`Nie zmieściły się w siatce: ${r.brak.join(', ')}.`);return r.html}).join('');
   const gora=n?`<div class="zywa"><span>${esc(S.tytul)}</span><span>strona ${n+1}</span></div>`:`<div class="winieta ${S.to}" style="${t.css}">${esc(t.txt)}</div><div class="listwa"><span>${esc(S.l1)}</span><span>${opis.value.dataDluga}</span><span>${esc(S.l3)}</span></div><div class="naglowek">${esc(S.i1)} i ${esc(S.i2)} mówią „tak”</div>`;
   return`<div class="strona ${S.styl}${S.bw?' bw':''}" lang="pl" style="${stylS}">${gora}<div class="tresc"><div class="siatka">${tresc}</div></div>${n===S.ile-1?'<div class="stopka">Dziękujemy, że jesteście z nami</div>':''}</div>`});
  return{html,brak};
@@ -200,6 +200,7 @@ async function wczytajPlik(e) {
     </div></details>
     <label class="ch"><input type="checkbox" v-model="S.auto">Sam dopasuj wielkość tekstu do strony</label>
     <label class="ch"><input type="checkbox" v-model="S.bw">Wersja czarno-biała (oszczędza tusz)</label>
+    <label class="ch"><input type="checkbox" v-model="S.podp">Podpowiedzi w grach (litery w szyfrze, opisy w rozsypankach)</label>
     <div class="zakladki" aria-label="Strona do edycji">
       <button v-for="n in S.ile" :key="n" type="button" :aria-pressed="S.strona === n - 1" @click="S.strona = n - 1">Strona {{ n }}</button>
     </div>

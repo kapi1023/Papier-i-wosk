@@ -69,14 +69,14 @@ function labirynt(b){
  return`<svg viewBox="-2 -2 ${W*a+4} ${H*a+4}" style="display:block;margin:4px auto;width:100%;max-width:${W*a}px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="${d}"/></svg>`;
 }
 const odpow=(b,t)=>b.odp&&t?`<div class="odp"><p>${esc(t)}</p></div>`:'';
-function szyfr(b){
+function szyfr(b,podp){
  const l=linie(b.tresc),tekst=(l[0]||'').toLocaleUpperCase('pl'),r=los(b.id*271+3+b.ziarno*53);
  const abc=[...'AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ'],num=tasuj(abc.map((_,i)=>i+1),r),nr=new Map(abc.map((c,i)=>[c,num[i]]));
- const uniq=[...new Set([...tekst].filter(c=>nr.has(c)))],jawne=new Set(tasuj([...uniq],r).slice(0,Math.max(2,Math.ceil(uniq.length*.3))));
+ const uniq=[...new Set([...tekst].filter(c=>nr.has(c)))],jawne=new Set(podp?tasuj([...uniq],r).slice(0,Math.max(2,Math.ceil(uniq.length*.3))):[]);
  if(!uniq.length)return'<p style="text-align:center">Wpiszcie hasło w pierwszym wierszu.</p>';
  const slowa=tekst.split(/\s+/).filter(Boolean).map(w=>`<span class="sz">${[...w].map(c=>nr.has(c)?`<span><small>${nr.get(c)}</small><i>${jawne.has(c)?c:''}</i></span>`:`<span><small></small><i>${esc(c)}</i></span>`).join('')}</span>`).join('');
  const klucz=[...jawne].sort((a,z)=>nr.get(a)-nr.get(z)).map(c=>`${nr.get(c)} = ${c}`).join(', ');
- return`<div class="szyfr">${slowa}</div><p style="text-align:center">Odsłonięte litery: ${esc(klucz)}.</p>${l[1]?`<p style="text-align:center">${esc(l.slice(1).join(' '))}</p>`:''}${odpow(b,'Hasło: '+tekst)}`;
+ return`<div class="szyfr">${slowa}</div>${podp?`<p style="text-align:center">Odsłonięte litery: ${esc(klucz)}.</p>`:''}${podp&&l[1]?`<p style="text-align:center">${esc(l.slice(1).join(' '))}</p>`:''}${odpow(b,'Hasło: '+tekst)}`;
 }
 const para=(x,sep='=')=>{const i=x.lastIndexOf(sep);return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]};
 function zgadnij(b){
@@ -118,16 +118,17 @@ function kolko(b){
  const n=b.szer==='pol'?4:10;
  return`<div class="kolka">${Array(n).fill('<div class="kk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>').join('')}</div><p style="text-align:center">${ef(b.tresc)}</p>`;
 }
-function rozsyp(b){
+function rozsyp(b,podp){
  const r=los(b.id*521+17+b.ziarno*67),l=linie(b.tresc).map(x=>{const [h,...o]=x.split(';');return{s:slowo(h),o:o.join(';').trim()}}).filter(x=>x.s.length>1);
  const m=l.map(x=>{let a=[...x.s];for(let i=0;i<8;i++){a=tasuj([...x.s],r);if(a.join('')!==x.s||new Set(a).size<2)break}return a.join(' ')});
- return l.map((x,i)=>`<div class="zad"><span>${i+1}. <b>${esc(m[i])}</b>${x.o?' ('+esc(x.o)+')':''}</span><i></i></div>`).join('')+odpow(b,l.map((x,i)=>`${i+1}. ${x.s}`).join('   '));
+ return l.map((x,i)=>`<div class="zad"><span>${i+1}. <b>${esc(m[i])}</b>${podp&&x.o?' ('+esc(x.o)+')':''}</span><i></i></div>`).join('')+odpow(b,l.map((x,i)=>`${i+1}. ${x.s}`).join('   '));
 }
 function trzez(b){
  const l=linie(b.tresc);
  return l.map(x=>`<div class="zad"><span><u class="cb"></u>${ef(x)}</span></div>`).join('')+`<div class="pyt"><span>Zaliczone zadania</span><b>…… / ${l.length}</b></div>`;
 }
-export function blok(b){
+// podp=false: gry bez podpowiedzi (szyfr bez odsłoniętych liter, rozsypanki bez opisów)
+export function blok(b,podp=true){
  const l=linie(b.tresc);let h='',brak=[];
  if(b.typ==='art'||b.typ==='ogl')h=`<div class="tekst"><p>${ef(b.tresc)}</p></div>`;
  if(b.typ==='foto')h=(b.img?`<img src="${b.img}" alt="" style="height:${b.wys}px">`:`<div style="height:${b.wys}px"><div class="foto-brak">Tu pojawi się zdjęcie</div></div>`)+`<p class="podpis" style="text-align:center">${ef(b.tresc)}</p>`;
@@ -143,9 +144,9 @@ export function blok(b){
  if(b.typ==='osoby')h=osobyBlok(b);
  if(b.typ==='spiew')h=spiewBlok(b);
  if(b.typ==='kolko')h=kolko(b);
- if(b.typ==='rozsyp')h=rozsyp(b);
+ if(b.typ==='rozsyp')h=rozsyp(b,podp);
  if(b.typ==='trzez')h=trzez(b);
- if(b.typ==='szyfr')h=szyfr(b);
+ if(b.typ==='szyfr')h=szyfr(b,podp);
  if(b.typ==='przys'||b.typ==='piosenka')h=zgadnij(b);
  if(b.typ==='dop')h=dopasuj(b);
  if(b.typ==='pf')h=pf(b);

@@ -59,7 +59,7 @@ export const NAPDOM={tf:'',tw:'',ta:'center',ts:100,tl:0,to:'',tk:'',cn:'',ct:''
 let id = 0
 export const nowa = (typ, str, szer = 'pelna', extra = {}) => ({ id: ++id, typ, str, szer, tytul: TYPY[typ][1], tresc: TYPY[typ][3], img: '', wys: 300, odp: false, ziarno: 0, ...extra })
 
-export const domyslny = () => ({ i1: 'Zuzanna', i2: 'Aleksander', tytul: 'Kurier Weselny', styl: '', format: 'A4', auto: true, bw: false, ile: 4, strona: 0, ...NAPDOM,
+export const domyslny = () => ({ i1: 'Zuzanna', i2: 'Aleksander', tytul: 'Kurier Weselny', styl: '', format: 'A4', auto: true, bw: false, podp: true, ile: 4, strona: 0, ...NAPDOM,
  bloki: SZAB[0].b() })
 
 export function poprawny(p) { return p && Array.isArray(p.bloki) && p.bloki.every(b => b && TYPY[b.typ]) }
@@ -67,7 +67,7 @@ export function poprawny(p) { return p && Array.isArray(p.bloki) && p.bloki.ever
 // Wczytany plik pochodzi od użytkownika: każde pole sprawdzamy i przycinamy.
 export function przyjmij(p) {
  const t=x=>typeof x==='string'?x:'';
- return {i1:t(p.i1),i2:t(p.i2),tytul:t(p.tytul),styl:['retro','nowa'].includes(p.styl)?p.styl:'',format:p.format==='A3'?'A3':'A4',auto:p.auto!==false,bw:!!p.bw,ile:p.ile===8?8:4,strona:0,
+ return {i1:t(p.i1),i2:t(p.i2),tytul:t(p.tytul),styl:['retro','nowa'].includes(p.styl)?p.styl:'',format:p.format==='A3'?'A3':'A4',auto:p.auto!==false,bw:!!p.bw,podp:p.podp!==false,ile:p.ile===8?8:4,strona:0,
  tf:FT[p.tf]?p.tf:'',tw:['wers','kap'].includes(p.tw)?p.tw:'',ta:['left','right'].includes(p.ta)?p.ta:'center',ts:Math.min(100,Math.max(40,+p.ts||100)),tl:Math.min(20,Math.max(-3,+p.tl||0)),
  to:Object.hasOwn(OZ,p.to)?p.to:'',tk:Object.hasOwn(KOL,p.tk)?p.tk:'',cn:CN.includes(p.cn)?p.cn:'',ct:Object.hasOwn(CT,p.ct)?p.ct:'',
  l1:typeof p.l1==='string'?p.l1:NAPDOM.l1,l3:typeof p.l3==='string'?p.l3:NAPDOM.l3,
