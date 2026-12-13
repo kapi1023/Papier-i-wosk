@@ -1,0 +1,20 @@
+.motyw{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.85rem}
+.motyw select{width:auto;padding:4px 8px;font-size:.85rem}
+body[data-motyw=retro]{--papier:#f1e7d0;--bialy:#fbf5e6;--tusz:#2e2013;--szary:#6a5a47;--mata:#5a3a22;--lak:#7c2f22;--linia:#d5c5a3;--tyt:'Gloock',Georgia,serif;--txt:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500}
+body[data-motyw=retro] header{border-bottom:4px double var(--tusz)}
+body[data-motyw=retro] .hero{grid-template-columns:minmax(0,1fr);text-align:center}
+body[data-motyw=retro] .hero p{margin-inline:auto}
+body[data-motyw=retro] .hero .cta{justify-content:center}
+body[data-motyw=retro] .hero .blat{width:min(520px,100%);margin:0 auto;min-height:420px}
+body[data-motyw=granat]{color-scheme:dark;--papier:#0f1830;--bialy:#18264a;--tusz:#efe6cc;--szary:#aab2c6;--mata:#16284f;--lak:#c9a655;--linia:#2c3b64;--btn:#14213d;--tyt:'Gloock',Georgia,serif;--txt:'Jost',system-ui,sans-serif}
+body[data-motyw=granat] .hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+body[data-motyw=granat] .hero .blat{order:-1;background-image:linear-gradient(#c9a65522 1px,transparent 1px),linear-gradient(90deg,#c9a65522 1px,transparent 1px)}
+body[data-motyw=granat] .btn.o{color:var(--lak)}
+body[data-motyw=roz]{--papier:#fbf1ee;--bialy:#fff;--tusz:#3b2430;--szary:#7a6270;--mata:#86a08b;--lak:#b2506b;--linia:#ecd5d0;--tyt:'Cormorant Garamond',Georgia,serif;--txt:'Jost',system-ui,sans-serif}
+body[data-motyw=roz] h1,body[data-motyw=roz] h2{font-weight:500;font-style:italic}
+body[data-motyw=roz] h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+body[data-motyw=roz] .hero{grid-template-columns:minmax(0,1fr);text-align:center}
+body[data-motyw=roz] .hero p{margin-inline:auto}
+body[data-motyw=roz] .hero .cta{justify-content:center}
+body[data-motyw=roz] .hero .blat{width:min(520px,100%);margin:0 auto;border-radius:260px 260px 6px 6px;min-height:420px}
+@media(max-width:760px){body[data-motyw=granat] .hero{grid-template-columns:minmax(0,1fr)}body[data-motyw=granat] .hero .blat{order:0}body[data-motyw] .hero .blat{min-height:360px}}

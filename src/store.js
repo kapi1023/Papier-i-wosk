@@ -1,0 +1,88 @@
+// Wspólny stan: imiona, data i styl przenoszą się między podstronami.
+import { reactive, computed, watch } from 'vue'
+import { POZ, TEKSTY, STYLE, PAPIERY, LAKI, zl } from './data/config.js'
+
+export const stan = reactive({
+  i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
+  miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0],
+  styl: 'euk', lak: 'Bordo', probka: false,
+  goscie: 100, lista: '', papier: '0', oLak: true, oKalka: true, oWst: false, oEks: false,
+  // q: ilość w polu, r: wpisana ręcznie (nie nadpisujemy jej z liczby gości)
+  poz: Object.fromEntries(POZ.map(p => [p[0], { on: !!p[3], q: '', r: false }]))
+})
+
+const DNI = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę']
+
+export const opis = computed(() => {
+  const a = stan.i1.trim() || 'Imię', b = stan.i2.trim() || 'Imię'
+  const d = stan.data ? new Date(stan.data + 'T12:00') : null
+  return {
+    a, b,
+    ini: a[0].toUpperCase() + ' & ' + b[0].toUpperCase(),
+    lakIni: a[0].toUpperCase() + b[0].toUpperCase(),
+    kiedy: (d ? `${DNI[d.getDay()]}, ${d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })} r.` : '(data)') + (stan.godz ? ` o godzinie ${stan.godz}` : ''),
+    dk: d ? d.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '',
+    dataDluga: d ? d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '',
+    tx: TEKSTY[stan.tekst],
+    gosc: nazwiska.value[0] || 'Ciocia Basia'
+  }
+})
+
+export const nazwiska = computed(() => stan.lista.split(/\r?\n/)
+  .map(l => l.split(/[;,\t]/).map(c => c.replace(/"/g, '').trim()).filter(Boolean).join(' ')).filter(Boolean))
+
+function ilosci() {
+  const g = Math.max(1, +stan.goscie || 1), n = nazwiska.value.length
+  POZ.forEach(p => {
+    const s = stan.poz[p[0]]
+    if (p[0] === 'win' && n) { s.q = n; s.r = false } else if (!s.r) s.q = p[5](g)
+  })
+}
+watch([() => stan.goscie, () => stan.lista], ilosci, { immediate: true })
+
+export const rachunek = computed(() => {
+  const dop = +stan.papier, fin = (stan.oLak ? 1.2 : 0) + (stan.oKalka ? .8 : 0) + (stan.oWst ? .6 : 0)
+  const wiersze = [], kwoty = {}
+  let suma = 0
+  POZ.forEach(([id, nazwa, cena, , pap]) => {
+    const s = stan.poz[id], q = Math.max(0, Math.floor(+s.q || 0))
+    const w = s.on ? q * (cena + (pap ? dop : 0) + (id === 'zap' ? fin : 0)) : 0
+    kwoty[id] = w
+    if (s.on && q) {
+      wiersze.push([`${nazwa}, ${q} szt.`, w]); suma += w
+      if (id === 'zap' && q < 20) { wiersze.push(['Dopłata za mały nakład', 40]); suma += 40 }
+    }
+  })
+  if (stan.oEks && suma) { wiersze.push(['Pilne zlecenie +25%', suma * .25]); suma *= 1.25 }
+  if (stan.probka) { wiersze.push(['Próbka zaproszenia, 1 szt.', 12]); suma += 12 }
+  return { wiersze, suma, kwoty }
+})
+
+export function trescZamowienia() {
+  const { wiersze, suma } = rachunek.value, n = nazwiska.value
+  return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
+    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst}`, `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`,
+    `Lak: ${stan.oLak ? stan.lak : 'nie'}, kalka: ${stan.oKalka ? 'tak' : 'nie'}, wstążka: ${stan.oWst ? 'tak' : 'nie'}`, '',
+    ...wiersze.map(([a, b]) => `${a}: ${zl(b)}`), `Razem (orientacyjnie): ${zl(suma)}`,
+    ...(n.length ? ['', 'Lista gości:', ...n] : [])].join('\n')
+}
+
+export const kolorLaku = computed(() => LAKI[stan.lak])
+
+// Kopiuje tekst do schowka; gdy się nie da, zaznacza pole z treścią. Zwraca etykietę dla przycisku.
+export async function kopiuj(tekst, pole) {
+  try { await navigator.clipboard.writeText(tekst); return 'ok' } catch { pole?.select(); return 'reczne' }
+}
+
+// Dopasowanie napisów do szerokości (imiona w kaligrafii bywają długie)
+export function dopasujSpan(s) {
+  if (!s) return
+  const p = s.parentElement; s.style.fontSize = ''
+  const w = s.offsetWidth
+  if (w > p.clientWidth) s.style.fontSize = (p.clientWidth / w * .97) + 'em'
+}
+export function dopasujZmniejsz(e) {
+  e.style.fontSize = ''
+  let px = parseFloat(getComputedStyle(e).fontSize)
+  while (e.scrollWidth > e.clientWidth && px > 9) e.style.fontSize = --px + 'px'
+}

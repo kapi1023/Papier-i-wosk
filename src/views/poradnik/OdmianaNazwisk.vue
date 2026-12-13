@@ -1,0 +1,3 @@
+<template>
+<section><div class="w czyt"><h1>Jak odmieniać nazwiska na zaproszeniach?</h1><p>Po słowie „zapraszamy” używamy biernika: zapraszamy kogo? Na winietce zostaje mianownik, np. Anna Nowak.</p><dl class="spis"><dt>Nowak</dt><dd>zapraszamy Annę i Jana Nowaków</dd><dt>Kowalscy</dt><dd>zapraszamy Annę i Jana Kowalskich</dd><dt>Wójcik</dt><dd>zapraszamy Państwa Marię i Piotra Wójcików</dd><dt>Para bez ślubu</dt><dd>zapraszamy Katarzynę Lis i Tomasza Zielińskiego</dd><dt>Z osobą towarzyszącą</dt><dd>zapraszamy Michała Bąka wraz z osobą towarzyszącą</dd></dl><p>Nietypowe lub obce nazwisko? Zapytajcie jego właściciela, jak je odmienia.</p><p><RouterLink to="/poradnik">Wróć do poradnika</RouterLink></p></div></section>
+</template>

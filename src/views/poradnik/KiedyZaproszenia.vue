@@ -1,0 +1,3 @@
+<template>
+<section><div class="w czyt"><h1>Kiedy wręczyć zaproszenia ślubne?</h1><p>Najczęściej 3 do 6 miesięcy przed ślubem. Gościom z daleka i z zagranicy dajcie je wcześniej, żeby zdążyli wziąć urlop i kupić bilety.</p><h2>Plan od końca</h2><dl class="spis"><dt>6 do 8 miesięcy przed</dt><dd>Wybór stylu i próbka, lista gości.</dd><dt>5 miesięcy przed</dt><dd>Projekt, poprawki i druk.</dd><dt>3 do 6 miesięcy przed</dt><dd>Wręczanie i wysyłka zaproszeń.</dd><dt>Około miesiąca przed</dt><dd>Termin potwierdzeń obecności, potem winietki i plan stołów.</dd></dl><p><RouterLink to="/poradnik">Wróć do poradnika</RouterLink></p></div></section>
+</template>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pracownia Lakowa</title>
+<meta name="claude:search" content="Strona pracowni papeterii ślubnej po polsku. Można wpisać imiona i datę, zobaczyć cały komplet w czterech stylach, wkleić listę gości, policzyć zamówienie i zdrapać przykładową zdrapkę weselną.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+${FONTY}
+<style>
+/* Plan: stół w pracowni. Zielona mata do cięcia z linijką, na niej papier. Jeden komplet, który zmienia się na żywo. */
+:root{color-scheme:light;--papier:#f7f8f6;--bialy:#fff;--tusz:#18231f;--szary:#56625d;--mata:#1d4a3c;--lak:#842a3b;--linia:#cfd6d1;--tyt:'Gloock',Georgia,serif;--txt:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tusz);font:16px/1.6 var(--txt)}
+h1,h2,h3{font-family:var(--tyt);font-weight:400;line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.7rem)} h2{font-size:clamp(1.8rem,3.4vw,2.6rem)} h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:62ch} a{color:inherit}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;background:var(--bialy);border:1px solid #aab4ae;border-radius:3px;padding:9px 11px}
+input[type=checkbox],input[type=radio]{accent-color:var(--mata);width:17px;height:17px;flex:none}
+label{display:block;font-weight:700;font-size:.9rem}
+:focus-visible{outline:3px solid var(--lak);outline-offset:2px}
+.btn{background:var(--lak);color:var(--btn,#fff);border:1px solid var(--lak);border-radius:3px;padding:11px 20px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--lak)}
+.maly{font-size:.88rem;color:var(--szary)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="motywy">
+.motyw{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.85rem}
+.motyw select{width:auto;padding:4px 8px;font-size:.85rem}
+body[data-motyw=retro]{--papier:#f1e7d0;--bialy:#fbf5e6;--tusz:#2e2013;--szary:#6a5a47;--mata:#5a3a22;--lak:#7c2f22;--linia:#d5c5a3;--tyt:'Gloock',Georgia,serif;--txt:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:500}
+body[data-motyw=retro] header{border-bottom:4px double var(--tusz)}
+body[data-motyw=retro] .hero{grid-template-columns:minmax(0,1fr);text-align:center}
+body[data-motyw=retro] .hero p{margin-inline:auto}
+body[data-motyw=retro] .hero p[style]{justify-content:center}
+body[data-motyw=retro] .hero .blat{width:min(520px,100%);margin:0 auto;min-height:420px}
+body[data-motyw=granat]{color-scheme:dark;--papier:#0f1830;--bialy:#18264a;--tusz:#efe6cc;--szary:#aab2c6;--mata:#16284f;--lak:#c9a655;--linia:#2c3b64;--btn:#14213d;--tyt:'Gloock',Georgia,serif;--txt:'Jost',system-ui,sans-serif}
+body[data-motyw=granat] .hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+body[data-motyw=granat] .hero .blat{order:-1;background-image:linear-gradient(#c9a65522 1px,transparent 1px),linear-gradient(90deg,#c9a65522 1px,transparent 1px)}
+body[data-motyw=granat] .btn.o{color:var(--lak)}
+body[data-motyw=roz]{--papier:#fbf1ee;--bialy:#fff;--tusz:#3b2430;--szary:#7a6270;--mata:#86a08b;--lak:#b2506b;--linia:#ecd5d0;--tyt:'Cormorant Garamond',Georgia,serif;--txt:'Jost',system-ui,sans-serif}
+body[data-motyw=roz] h1,body[data-motyw=roz] h2{font-weight:500;font-style:italic}
+body[data-motyw=roz] h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+body[data-motyw=roz] .hero{grid-template-columns:minmax(0,1fr);text-align:center}
+body[data-motyw=roz] .hero p{margin-inline:auto}
+body[data-motyw=roz] .hero p[style]{justify-content:center}
+body[data-motyw=roz] .hero .blat{width:min(520px,100%);margin:0 auto;border-radius:260px 260px 6px 6px;min-height:420px}
+@media(max-width:760px){body[data-motyw=granat] .hero{grid-template-columns:minmax(0,1fr)}body[data-motyw=granat] .hero .blat{order:0}body[data-motyw] .hero .blat{min-height:360px}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--linia)}
+header .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:16px 0}
+.marka{font:400 1.45rem var(--tyt);margin-right:auto;display:flex;gap:10px;align-items:center}
+.marka i{width:22px;height:21px;background:var(--lak);border-radius:48% 52% 46% 54%/55% 47% 53% 45%}
+header a{text-decoration:none;font-weight:500}
+header a:hover{text-decoration:underline}
+header nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+</style>
+<header><div class="w">
+  <span class="marka"><i></i>Pracownia Lakowa</span>
+  <label class="motyw">Wygląd<select id="motyw" aria-label="Wygląd strony"><option value="">Zielony stół</option><option value="retro">Papier i sepia</option><option value="granat">Granat i złoto</option><option value="roz">Róż i szałwia</option></select></label>
+  <nav aria-label="Główne"><a href="#start">Start</a><a href="#zaproszenia">Zaproszenia</a><a href="#dodatki">Dodatki na salę</a><a href="#gazetka">Gazetka</a><a href="#zdrapki">Zdrapki i quizy</a><a href="#etykiety">Naklejki</a><a href="#wycena">Wycena</a><a href="#poradnik">Poradnik</a><a href="#kontakt">Kontakt</a></nav>
+</div></header>
+<style>
+.spis{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:12px 28px;margin:20px 0 32px}.spis dt{font-weight:700}.spis dd{margin:0;max-width:60ch}
+.czyt{max-width:760px}.czyt h2{font-size:1.45rem;margin-top:36px}.czyt li{margin-bottom:6px}
+.szkic{border:1px solid var(--lak);border-left-width:5px;padding:12px 16px;background:var(--bialy)}
+.formularz{display:grid;gap:14px;max-width:520px}.formularz .btn{justify-self:start}.formularz input,.formularz select,.formularz textarea{font-weight:400}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--lak)}
+@media(max-width:520px){.spis{grid-template-columns:minmax(0,1fr);gap:4px}.spis dd{margin-bottom:12px}}
+</style>
+<main>
+<div class="widok" data-w="start" data-t="Pracownia Lakowa">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.blat{background-color:var(--mata);background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:40px 40px;border-radius:6px;min-height:420px;position:relative;overflow:hidden}
+.blat .kartka{position:absolute;box-shadow:0 12px 22px #0006}
+.h1k{width:53%;aspect-ratio:5/7;left:6%;top:9%;rotate:-5deg;display:flex;flex-direction:column;justify-content:center;padding:16px;container-type:inline-size}
+.h1k>*{font-size:7cqw}
+.h1k>.im{font:400 13cqw/1.3 var(--kf);margin:8px 0}
+.h2k{width:34%;aspect-ratio:1;right:7%;top:16%;border-radius:50%;display:grid;place-content:center;rotate:8deg;font:400 1.9rem var(--kf)}
+.h3k{width:35%;aspect-ratio:8/5;right:4%;bottom:10%;rotate:3deg;display:grid;place-content:center;border-top:3px double var(--ka);font:400 1.5rem var(--kf)}
+.linie{border-top:1px solid var(--linia);margin-top:24px}
+.linie a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--linia);text-decoration:none}
+.linie a:hover h3{text-decoration:underline}.linie h3,.linie p{margin:0}
+@media(max-width:760px){.hero,.linie a{grid-template-columns:minmax(0,1fr)}.blat{min-height:360px}}
+</style>
+<section style="padding-top:48px"><div class="w hero">
+  <div><h1>Papeteria ślubna, która pasuje do siebie od koperty po butelkę</h1>
+  <p>Zaproszenia z kalką i lakiem, dodatki na salę, zdrapki i naklejki. Projektujemy, drukujemy i wykańczamy ręcznie w małej pracowni.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#zaproszenia">Zobacz swoje imiona na zaproszeniu</a><a class="btn o" href="#wycena">Policz zamówienie</a></p></div>
+  <div class="blat s-euk" aria-hidden="true">
+    <div class="kartka h1k"><span>zapraszamy na ślub</span><div class="im"><span class="n1"></span><br>i<br><span class="n2"></span></div><span class="dk"></span></div>
+    <div class="kartka h2k"><span class="ini"></span></div>
+    <div class="kartka h3k">Ciocia Basia</div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="w"><h2>Co robimy</h2><div class="linie">
+  <a href="#zaproszenia"><h3>Papeteria ślubna</h3><p>Zaproszenia z Waszymi danymi, w czterech stylach, z wykończeniem do wyboru.</p></a>
+  <a href="#dodatki"><h3>Dodatki na salę</h3><p>Winietki, zawieszki na alkohol, menu i numery stołów w stylu zaproszeń.</p></a>
+  <a href="#gazetka"><h3>Gazetka weselna</h3><p>Wasza historia, zdjęcie i plan dnia w formie gazety na stoły.</p></a>
+  <a href="#zdrapki"><h3>Zdrapki i quizy</h3><p>Zadania, loteria i pytania o Parze Młodej na stoły.</p></a>
+  <a href="#etykiety"><h3>Etykiety i naklejki</h3><p>Wodoodporne na butelki, okrągłe na koperty i upominki.</p></a>
+</div><p class="maly" style="margin-top:16px">Robimy też wersje na wieczory panieńskie i kawalerskie, chrzciny oraz urodziny.</p></div></section>
+</div>
+<div class="widok" data-w="zaproszenia" data-t="Zaproszenia" hidden>
+<style>
+#projekt{padding-top:40px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.pola{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.pola .c{grid-column:1/-1}
+.style-w{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:20px 0 0}
+.style-w legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
+.styl{border:1px solid #aab4ae;background:var(--bialy);border-radius:3px;padding:7px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.styl i{width:14px;height:14px;border-radius:50%}
+.styl[aria-pressed=true]{border-color:var(--tusz);box-shadow:inset 0 0 0 1px var(--tusz);font-weight:700}
+.mata{background-color:var(--mata);background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:40px 40px;padding:46px 24px 40px;position:relative;border-radius:6px}
+.mata::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#ffffff80 0 1px,transparent 1px 8px)}
+/* style kompletu */
+.s-euk{--kb:#fdfdfa;--ki:#1f3a30;--ka:#6f8f7d;--kf:'Parisienne',cursive;--kt:'Cormorant Garamond',serif}
+.s-sto{--kb:#c9a97e;--ki:#33210f;--ka:#5f4325;--kf:'Great Vibes',cursive;--kt:'Cormorant Garamond',serif}
+.s-min{--kb:#fff;--ki:#141414;--ka:#141414;--kf:'Jost',sans-serif;--kt:'Jost',sans-serif}
+.s-noc{--kb:#17233f;--ki:#f1e6c8;--ka:#c9a655;--kf:'Great Vibes',cursive;--kt:'Cormorant Garamond',serif}
+.kartka{background:var(--kb);color:var(--ki);font-family:var(--kt);position:relative;box-shadow:0 14px 24px #0006;text-align:center;overflow:hidden}
+.zapr{width:min(100%,410px);aspect-ratio:5/7.2;margin:auto;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:9% 9% 13%}
+.zapr p{margin:0 0 .7em;font-size:4.5cqw;line-height:1.35;max-width:none;position:relative;z-index:1}
+.zapr .im{font:400 13cqw/1.18 var(--kf);width:100%;margin:.15em 0 .3em;white-space:nowrap}
+.zapr .im span{display:inline-block}
+.s-min .zapr .im,.s-min .im{font-weight:300}
+.zapr .tx{font-style:italic;font-size:4.2cqw;margin-top:.6em;white-space:pre-line}
+.s-min .zapr .tx{font-style:normal;font-size:3.7cqw}.s-min .zapr p{font-size:3.9cqw}
+.orn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pieczec{position:absolute;bottom:3.5%;left:50%;translate:-50% 0;width:17cqw;height:16.4cqw;border-radius:47% 53% 45% 55%/54% 46% 54% 46%;background:var(--lakk,#842a3b);box-shadow:inset 0 0 0 1.5cqw #0000001c,inset 2px 3px 4px #ffffff55,0 3px 5px #0007;display:grid;place-items:center;color:#ffffffd9;font:400 5.4cqw var(--tyt);z-index:3}
+.kalka{position:absolute;left:0;right:0;bottom:0;height:12%;background:#ffffff59;border-top:1px solid #ffffffa0;box-shadow:0 -3px 8px #0000001f;z-index:2}
+.wst{position:absolute;left:0;right:0;bottom:9%;height:2.4%;background:var(--ka);z-index:2}
+.pod-mata{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.pola{grid-template-columns:1fr}.mata{padding-inline:12px}}
+</style>
+<section id="projekt"><div class="w proj">
+  <div>
+    <h1>Wpiszcie imiona i zobaczcie swoje zaproszenie</h1>
+    <p>Projektujemy, drukujemy i ręcznie wykańczamy papeterię ślubną w małej domowej pracowni. Od zaproszeń z lakiem po naklejki na bimber, w jednym stylu.</p>
+    <div class="pola">
+      <label>Imię pierwsze<input id="i1" value="Zuzanna" maxlength="28"></label>
+      <label>Imię drugie<input id="i2" value="Aleksander" maxlength="28"></label>
+      <label>Data ślubu<input id="data" type="date" value="2027-06-12"></label>
+      <label>Godzina<input id="godz" type="time" value="16:00"></label>
+      <label class="c">Ceremonia<input id="miejsce" value="w kościele św. Anny w Łodzi" maxlength="70"></label>
+      <label class="c">Przyjęcie<input id="sala" value="Dwór pod Lipami" maxlength="60"></label>
+      <label class="c">Gotowy tekst o prezentach<select id="tekst"></select></label>
+    </div>
+    <fieldset class="style-w" id="style"><legend>Styl kompletu</legend></fieldset>
+  </div>
+  <div id="scena" class="s-euk">
+    <div class="mata">
+      <div class="kartka zapr">
+        <svg class="orn" viewBox="0 0 500 720" aria-hidden="true"></svg>
+        <p>Z radością zapraszamy na nasz ślub</p>
+        <p class="im"><span data-fit><span class="n1"></span> i <span class="n2"></span></span></p>
+        <p>który odbędzie się <span id="kiedy"></span><br><span id="gdzie"></span></p>
+        <p id="przyj"></p>
+        <p class="tx" id="txout"></p>
+        <div class="kalka" id="vKalka"></div><div class="wst" id="vWst" hidden></div>
+        <div class="pieczec" id="vLak"></div>
+      </div>
+    </div>
+    <div class="pod-mata">
+      <a class="btn" href="#wycena">Policz zamówienie</a>
+      <button class="btn o" id="probka" type="button" aria-pressed="false">Dodaj próbkę tego wzoru</button>
+    </div>
+    <p class="maly">Podgląd poglądowy. Przed drukiem dostajecie projekt w PDF do akceptacji.</p>
+  </div>
+</div></section>
+</div>
+<div class="widok" data-w="dodatki" data-t="Dodatki na salę" hidden>
+<style>
+#komplet{background:var(--bialy);border-block:1px solid var(--linia)}
+.stol{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:40px 28px;align-items:end;margin-top:32px}
+.rzecz{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;container-type:inline-size}
+.rzecz figcaption{text-align:center;font-weight:700;line-height:1.35}
+.rzecz figcaption span{display:block;font-weight:400}
+.rzecz .kartka{box-shadow:0 8px 16px #0003;border:1px solid #00000014;line-height:1.25}
+.rzecz .im{font-family:var(--kf);font-size:1.55rem;line-height:1.25;display:block;padding:0 8px}
+.winietka{width:200px;height:118px;display:flex;flex-direction:column;justify-content:center;border-top:3px double var(--ka)!important}
+.zawieszka{width:112px;height:230px;border-radius:56px 56px 4px 4px;padding:62px 8px 10px}
+.zawieszka::before{content:"";position:absolute;top:18px;left:46px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 3px #0008}
+.menu{width:150px;height:300px;padding:22px 12px}
+.menu b{display:block;font-weight:400;letter-spacing:.04em;border-top:1px solid var(--ka);padding-top:8px;margin-top:12px}
+.nrst{width:160px;height:210px;display:flex;flex-direction:column;justify-content:center}
+.nrst big{font:400 5.2rem/1 var(--tyt)}
+.nakl{width:180px;height:180px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;outline:1px solid var(--ka);outline-offset:-9px}
+</style>
+<section id="komplet"><div class="w">
+  <h1>Dodatki na salę w jednym stylu</h1>
+  <p>Imiona, data i styl przenoszą się na każdy element. <a href="#zaproszenia">Zmieńcie je na stronie zaproszeń</a>, a tu zmieni się wszystko.</p>
+  <div class="stol s-euk" id="stol">
+    <figure class="rzecz"><div class="kartka winietka"><span class="im" id="gosc">Ciocia Basia</span>stół 4</div><figcaption>Winietka<span>z imieniem gościa z Waszej listy</span></figcaption></figure>
+    <figure class="rzecz"><div class="kartka zawieszka"><span class="im"><span class="n1"></span><br>i<br><span class="n2"></span></span><span class="dk"></span></div><figcaption>Zawieszka na alkohol<span>na szyjkę butelki</span></figcaption></figure>
+    <figure class="rzecz"><div class="kartka menu"><span class="im">Menu</span><b>Obiad</b>rosół z makaronem<br>zraz z kluskami<b>Deser</b>sernik z malinami<b>Północ</b>barszcz i pasztecik</div><figcaption>Menu weselne<span>z daniami od Waszej sali</span></figcaption></figure>
+    <figure class="rzecz"><div class="kartka nrst">stół<big>7</big><span class="dk"></span></div><figcaption>Numer stołu<span>czytelny z drugiego końca sali</span></figcaption></figure>
+    <figure class="rzecz"><div class="kartka nakl">dziękujemy<span class="im"><span class="ini"></span></span><span class="dk"></span></div><figcaption>Naklejka z podziękowaniem<span>na miód, pudełeczko lub kopertę</span></figcaption></figure>
+  </div>
+  <p style="margin-top:40px"><a class="btn" href="#wycena">Policz komplet</a></p>
+</div></section>
+</div>
+<div class="widok" data-w="gazetka" data-t="Kreator gazetki" hidden>
+<style>
+.szab{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0 4px}
+.szab button{text-align:left;background:var(--bialy);border:1px solid #aab4ae;border-radius:3px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;align-content:start}
+.szab button b{font-family:var(--tyt);font-weight:400;font-size:1.05rem}
+.szab button span{font-size:.82rem;color:var(--szary);line-height:1.35}
+.szab button:hover{border-color:var(--tusz)}
+.szab button[data-uz]{border-color:var(--lak);box-shadow:inset 0 0 0 1px var(--lak)}
+.kg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}
+.panel{display:grid;gap:12px}
+.panel input,.panel select,.panel textarea{font-weight:400}
+.rzad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zakladki{display:flex;gap:4px;border-bottom:2px solid var(--tusz)}
+.zakladki button{flex:1;border:0;background:none;padding:8px;cursor:pointer;border-radius:3px 3px 0 0}
+.zakladki button[aria-pressed=true]{background:var(--tusz);color:#fff;font-weight:700}
+.rubryka{background:var(--bialy);border:1px solid var(--linia);border-radius:3px;padding:0 12px;max-width:none}
+.rubryka summary{padding:10px 0}
+.rubryka .w-sr{display:grid;gap:10px;padding-bottom:12px}
+.male{display:flex;flex-wrap:wrap;gap:6px}
+.male button,.male select{border:1px solid #aab4ae;background:var(--bialy);border-radius:3px;padding:5px 10px;cursor:pointer;width:auto!important}
+.akcje{display:flex;flex-wrap:wrap;gap:10px}
+.arkusze{display:grid;gap:20px;justify-items:center;min-width:0}
+.arkusze .strona{box-shadow:0 10px 28px #0004}
+.arkusze .r{cursor:pointer}.arkusze .r:hover{outline:2px dashed var(--lak);outline-offset:4px}
+.ankieta{background:var(--bialy);border:2px solid var(--mata);border-radius:3px;padding:0 14px;max-width:none}
+.ankieta>div{display:grid;gap:10px;padding-bottom:14px}
+.uwaga{color:var(--lak);font-weight:700;margin:0}
+@media(max-width:900px){.kg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="gzcss">
+.strona{width:794px;height:1122px;overflow:hidden;background:#fdfcf8;color:#161616;padding:40px 42px;font:15px/1.4 'Cormorant Garamond',Georgia,serif;display:flex;flex-direction:column;position:relative;text-align:left;overflow-wrap:anywhere;--ak:#161616;--nag:'Gloock',Georgia,serif}
+.strona *{box-sizing:border-box;margin:0;padding:0}.strona p{max-width:none}
+.strona.retro{background:#efe3c8;color:#2e2013;--ak:#7c2f22}
+.strona.nowa{background:#fff;font:13.5px/1.5 'Jost',system-ui,sans-serif;--ak:#1d4a3c}
+.winieta{text-align:center;color:var(--ak);font:400 76px/1.05 var(--nag);white-space:nowrap}
+.winieta.linie{border-block:4px double var(--ak);padding:6px 0}
+.winieta.ramka{border:4px double var(--ak);padding:8px 16px}
+.winieta.fala{text-decoration:underline wavy;text-decoration-thickness:3px;text-underline-offset:.1em;text-decoration-skip-ink:none}
+.winieta.cien{text-shadow:.05em .05em 0 rgba(0,0,0,.25)}
+.listwa{display:flex;justify-content:space-between;border-block:3px double var(--ak);padding:3px 0;margin:8px 0 14px}
+.zywa{display:flex;justify-content:space-between;border-bottom:1px solid var(--ak);padding-bottom:4px;margin-bottom:14px}
+.naglowek{text-align:center;font:400 42px/1.1 var(--nag);margin-bottom:14px!important}
+.tresc{flex:1;min-height:0;overflow:hidden;}
+.r{min-width:0;border-top:1px solid var(--ak);padding-top:6px!important}
+.r.pelna{grid-column:1/-1}
+.r h4{font:400 21px/1.2 var(--nag);color:var(--ak);margin-bottom:6px;text-align:center}
+.r p{white-space:pre-line;text-align:justify;hyphens:auto}
+.r.pelna .tekst{columns:2;column-gap:24px;column-rule:1px solid #0002}
+.r img{width:100%;display:block;object-fit:cover}
+.retro .r img{filter:sepia(.7)}
+.strona:not(.retro):not(.nowa) .r img{filter:grayscale(1)}
+.foto-brak{border:1px dashed #777;display:grid;place-items:center;height:100%;text-align:center}
+.podpis{font-style:italic;text-align:center;margin-top:4px!important}
+.os{border-left:2px solid currentColor;margin-left:6px;padding-left:14px}
+.os div{position:relative;display:flex;gap:10px;padding:3px 0!important}
+.os div::before{content:"";position:absolute;left:-20px;top:.7em;width:10px;height:10px;border-radius:50%;background:currentColor}
+.os b{min-width:48px}
+.linie-wpis i{display:block;height:26px;border-bottom:1px solid #0008}
+.szyfr{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin:6px 0!important}
+.sz{display:flex;gap:3px}
+.sz>span{display:flex;flex-direction:column;align-items:center;width:26px}
+.sz small{font:10px/1.2 Arial,sans-serif;height:12px}
+.sz i{font-style:normal;display:grid;place-items:center;width:26px;height:30px;border:1px solid #222;background:#fff;color:#161616;font-size:18px}
+.zad{display:flex;gap:10px;align-items:flex-end;padding:4px 0!important}
+.zad i{flex:1 1 120px;min-width:120px;border-bottom:1px dotted #000a;height:1.1em}
+.pf{display:flex;gap:6px;flex:none}
+.pf u{text-decoration:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;font:700 12px Arial,sans-serif}
+.dop{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dop>div>div{padding:3px 0!important}
+.pole{display:inline-block;width:20px;height:20px;border:1px solid currentColor;vertical-align:-5px;margin-right:6px}
+.tq{padding:3px 0 5px!important}.tq>div{display:flex;flex-wrap:wrap;gap:4px 22px}
+.linia-p{display:flex;gap:10px;border-bottom:1px dotted #0006;padding:2px 0!important}
+.linia-p b{min-width:52px}
+.pyt{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #0006;padding:3px 0!important}
+.kratka{display:grid;justify-content:center;margin:4px auto 10px!important}
+.kratka i{font-style:normal;border:1px solid #222;background:#fff;color:#161616;position:relative;display:grid;place-items:center;text-transform:uppercase;margin:0 -1px -1px 0!important}
+.kratka i small{position:absolute;left:1px;top:0;font:8px/1 Arial,sans-serif}
+.litery i{border:0;background:none;color:inherit}
+.hasla{columns:2;column-gap:20px;font-size:.95em}
+.odp{transform:rotate(180deg);margin-top:8px!important}
+.siatka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-content:start}
+.bingo{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ak);margin-bottom:4px!important}
+.bingo span{min-height:54px;display:grid;place-content:center;text-align:center;border:1px solid var(--ak);padding:3px!important;font-size:.88em;line-height:1.15}
+.sudoku{display:grid;grid-template-columns:repeat(9,26px);grid-auto-rows:26px;justify-content:center;margin-bottom:6px!important}
+.sudoku span{border:solid #333;border-width:0 1px 1px 0;display:grid;place-items:center;background:#fff;color:#111}
+.sudoku span:nth-child(9n+1){border-left-width:2px}.sudoku span:nth-child(3n){border-right-width:2px}
+.sudoku span:nth-child(-n+9){border-top:2px solid #333}.sudoku span:nth-child(n+19):nth-child(-n+27),.sudoku span:nth-child(n+46):nth-child(-n+54),.sudoku span:nth-child(n+73){border-bottom-width:2px}
+.liczby{display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;text-align:center}
+.liczby div{max-width:170px}.liczby big{display:block;font:400 38px/1.1 var(--nag);color:var(--ak)}
+.odp p{text-align:center;font-size:11px}
+.qrs{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;text-align:center}.qrs div{width:128px;font-size:.85em;line-height:1.2}.qrs svg{display:block;width:108px;height:108px;margin:0 auto 4px;border:1px solid #0003}
+.osoby{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.osoby>div{text-align:center}.osoby .av{display:flex;width:56px;height:56px;border-radius:50%;border:2px solid currentColor;margin:0 auto 4px;align-items:center;justify-content:center;font:400 22px/1 var(--nag)}.osoby b{display:block}.osoby i{display:block;font-size:.9em;color:var(--ak)}
+.spiew{column-count:2;column-gap:22px}.spiew h5{font:700 1.08em/1.2 var(--nag);break-after:avoid;margin-top:6px!important;color:var(--ak)}.spiew p{break-inside:avoid}.spiew .odst{height:.6em}.r:not(.pelna) .spiew{column-count:1}.osoby p{text-align:center}
+.kolka{display:flex;flex-wrap:wrap;justify-content:space-around;gap:14px}.kk{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px}.kk i{border:1.5px solid currentColor}.kk i:nth-child(3n+1){border-left:0}.kk i:nth-child(3n){border-right:0}.kk i:nth-child(-n+3){border-top:0}.kk i:nth-child(n+7){border-bottom:0}
+.cb{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;margin-right:7px;vertical-align:-1px;text-decoration:none}
+.strona.bw{filter:grayscale(1);background:#fff!important}
+.stopka{text-align:center;border-top:3px double var(--ak);padding-top:4px;margin-top:10px!important}
+</style>
+<section><div class="w">
+<h1>Kreator gazetki weselnej</h1>
+<p>Cztery lub osiem stron A4 albo A3. Układajcie rubryki, dodajcie zdjęcia, a na końcu pobierzcie plik do druku. Teksty na start są przykładowe.</p>
+<div class="szab" id="g-szab" role="group" aria-label="Szablony na start"></div>
+<div class="kg">
+  <div class="panel">
+    <details class="ankieta" id="g-ankieta"><summary>Złóż gazetkę z ankiety</summary><div>
+    <p class="maly">Odpowiedzcie, na ile chcecie. Puste pola pominiemy.</p>
+    <label>Gdzie się poznaliście? (np. na Politechnice w Łodzi)<input data-q="gdzie"></label>
+    <label>Jak to było? Dwa lub trzy zdania<textarea rows="3" data-q="historia"></textarea></label>
+    <label>Od kiedy jesteście razem?<input type="date" data-q="odkiedy"></label>
+    <label>Pierwsza randka<input data-q="randka"></label>
+    <label>Jak wyglądały zaręczyny?<textarea rows="3" data-q="zareczyny"></textarea></label>
+    <label>Co Was w sobie rozśmiesza?<input data-q="smiech"></label>
+    <label>Wasze ulubione danie (jedno słowo)<input data-q="danie"></label>
+    <label>Wymarzony kierunek (jedno słowo)<input data-q="podroz"></label>
+    <label>Imię zwierzaka, jeśli macie<input data-q="pupil"></label>
+    <label>Wasza piosenka (tytuł)<input data-q="piosenka"></label>
+    <button class="btn" type="button" id="g-generuj">Złóż gazetkę</button>
+    </div></details>
+    <div class="rzad"><label>Imię pierwsze<input id="g-i1" maxlength="28"></label><label>Imię drugie<input id="g-i2" maxlength="28"></label></div>
+    <label>Tytuł gazety<input id="g-tytul" maxlength="24"></label>
+    <div class="rzad"><label>Wygląd<select id="g-styl"><option value="">Dawny dziennik</option><option value="retro">Retro, pożółkły</option><option value="nowa">Nowoczesny</option></select></label><label>Format<select id="g-format"><option>A4</option><option>A3</option></select></label><label>Liczba stron<select id="g-ile"><option value="4">4 strony</option><option value="8">8 stron</option></select></label></div>
+    <details class="ankieta" id="g-napis"><summary>Napis i czcionki</summary><div>
+    <label>Czcionka tytułu<select id="g-tf"></select></label>
+    <div class="rzad"><label>Wielkość liter<select id="g-tw"><option value="">Normalna</option><option value="wers">WERSALIKI</option><option value="kap">Kapitaliki</option></select></label><label>Wyrównanie<select id="g-ta"><option value="center">Na środku</option><option value="left">Do lewej</option><option value="right">Do prawej</option></select></label></div>
+    <label>Rozmiar napisu (100% to cała szerokość)<input type="range" id="g-ts" min="40" max="100"></label>
+    <label>Odstęp między literami<input type="range" id="g-tl" min="-3" max="20"></label>
+    <div class="rzad"><label>Ozdoba<select id="g-to"></select></label><label>Kolor napisu<select id="g-tk"></select></label></div>
+    <div class="rzad"><label>Czcionka nagłówków<select id="g-cn"></select></label><label>Czcionka tekstu<select id="g-ct"></select></label></div>
+    <div class="rzad"><label>Lewy napis pod tytułem<input id="g-l1" maxlength="40"></label><label>Prawy napis pod tytułem<input id="g-l3" maxlength="40"></label></div>
+    </div></details>
+    <label class="ch"><input type="checkbox" id="g-auto">Sam dopasuj wielkość tekstu do strony</label>
+    <label class="ch"><input type="checkbox" id="g-bw">Wersja czarno-biała (oszczędza tusz)</label>
+    <div class="zakladki" id="g-str" aria-label="Strona do edycji"></div>
+    <div id="g-rubryki" class="panel"></div>
+    <label>Dodaj rubrykę do tej strony<select id="g-dodaj"></select></label>
+    <div class="akcje"><button class="btn" id="g-druk" type="button">Pobierz plik do druku</button><button class="btn o" id="g-bro" type="button">Broszura A3 do złożenia</button><button class="btn o" id="g-zapisz" type="button">Zapisz projekt</button></div>
+    <label>Wczytaj zapisany projekt<input type="file" id="g-wczytaj" accept=".json"></label>
+    <p class="maly" id="g-info" aria-live="polite">Plik do druku otwórzcie w przeglądarce i kliknijcie „Drukuj”. Możecie też zapisać go tam jako PDF.</p>
+  </div>
+  <div class="arkusze" id="g-arkusze"></div>
+</div>
+</div></section>
+</div>
+<div class="widok" data-w="zdrapki" data-t="Zdrapki i quizy" hidden>
+<style>
+.dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:48px;margin-top:32px;align-items:start}
+.zdr{position:relative;max-width:420px;aspect-ratio:8/5;background:var(--bialy);border:1px solid var(--linia);box-shadow:0 10px 20px #0002;display:grid;place-items:center;text-align:center;padding:20px}
+.zdr strong{font:400 1.5rem/1.3 var(--tyt);color:var(--lak)}
+.zdr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.quiz{background:var(--bialy);border:1px solid var(--linia);padding:24px;max-width:420px;box-shadow:0 10px 20px #0002}
+.quiz label{font-weight:400;font-size:1rem;display:flex;gap:10px;align-items:center;margin:8px 0}
+.butle{background:var(--mata);color:#fff;padding:40px 24px;margin-top:56px;border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px;align-items:end;text-align:center}
+.but{width:96px;margin:0 auto 12px}
+.szyja{width:30px;height:52px;margin:auto;background:#ffffff40;border-radius:4px 4px 0 0}
+.korpus{height:170px;border-radius:26px 26px 8px 8px;background:#ffffff2e;border:1px solid #ffffff66;display:flex;align-items:center}
+.et{width:100%;min-height:92px;padding:10px 4px;background:#fff;color:#18231f;font:400 .92rem/1.25 'Cormorant Garamond',serif;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.et b{font:400 1.2rem var(--tyt)}
+.et.prz{background:#ffffff14;color:#fff;border-block:1px solid #fff}
+</style>
+<section id="zabawy"><div class="w">
+  <h1>Zdrapki i quizy weselne</h1>
+  <div class="dwa">
+    <div>
+      <h3>Zdrapki weselne</h3>
+      <p>Z zadaniami albo jako loteria. Spróbujcie zdrapać palcem lub myszką.</p>
+      <div class="zdr"><div><strong id="zadanie">Zatańcz z kimś, kogo dziś poznałeś</strong></div><canvas id="zc" width="640" height="400" aria-label="Warstwa do zdrapania"></canvas></div>
+      <p style="margin-top:14px"><button class="btn o" id="nowa" type="button">Weź następną zdrapkę</button></p>
+    </div>
+    <div>
+      <h3>Quiz o Parze Młodej</h3>
+      <p>Pytania układacie sami, my składamy je w karty na stoły.</p>
+      <form class="quiz">
+        <strong>Kto pierwszy powiedział „kocham”?</strong>
+        <label><input type="radio" name="q"><span class="n1"></span></label>
+        <label><input type="radio" name="q"><span class="n2"></span></label>
+        <label><input type="radio" name="q">Nikt się nie przyzna</label>
+      </form>
+    </div>
+  </div>
+  <p style="margin-top:32px"><a class="btn" href="#wycena">Dodaj do wyceny</a></p>
+</div></section>
+</div>
+<div class="widok" data-w="etykiety" data-t="Etykiety i naklejki" hidden>
+<section><div class="w">
+  <h1>Etykiety i naklejki</h1>
+  <p>Na wódkę, wino i bimber ze stołu wiejskiego oraz okrągłe na koperty i upominki. Gotowe wzory albo z Waszymi imionami.</p>
+  <div class="butle">
+    <div><div class="but"><div class="szyja"></div><div class="korpus"><div class="et"><b>Wódka</b>weselna<br><span class="ini"></span><br><span class="dk"></span></div></div></div>Biała, wodoodporna</div>
+    <div><div class="but"><div class="szyja"></div><div class="korpus"><div class="et prz"><b>Wino</b>od Młodych<br><span class="dk"></span></div></div></div>Przezroczysta</div>
+    <div><div class="but"><div class="szyja"></div><div class="korpus"><div class="et" style="background:#c9a97e"><b>Bimber</b>swojski<br>stół wiejski</div></div></div>Na stół wiejski</div>
+  </div>
+  <p class="maly" style="margin-top:16px">Robimy też wersje na wieczory panieńskie i kawalerskie, chrzciny oraz urodziny.</p>
+  <h2 style="margin-top:56px">Co wybrać</h2>
+  <dl class="spis"><dt>Biała folia</dt><dd>Mocne kolory i dobra czytelność na każdej butelce.</dd><dt>Przezroczysta folia</dt><dd>Wygląda jak nadruk na szkle. Najlepiej z ciemnym tekstem na jasnym trunku.</dd><dt>Okrągłe naklejki</dt><dd>Zamykają koperty, zdobią słoiczki z miodem i pudełeczka z podziękowaniem.</dd></dl>
+  <p><a class="btn" href="#wycena">Dodaj do wyceny</a></p>
+</div></section>
+</div>
+<div class="widok" data-w="wycena" data-t="Wycena" hidden>
+<style>
+#zamowienie{background:var(--bialy);border-block:1px solid var(--linia)}
+.zam{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.blok{margin:0 0 32px}
+.poz{display:grid;grid-template-columns:auto minmax(0,1fr) 86px 90px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linia)}
+.poz label{font-weight:500;font-size:1rem}
+.poz label small{display:block;color:var(--szary)}
+.poz output{text-align:right;font-variant-numeric:tabular-nums}
+.opcje{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ch{display:flex;gap:9px;align-items:center;font-weight:500}
+.laki{display:flex;gap:10px;margin-top:8px}
+.laki button{width:34px;height:33px;border:0;border-radius:48% 52% 46% 54%;cursor:pointer;box-shadow:inset 0 0 0 4px #0002}
+.laki button[aria-pressed=true]{outline:2px solid var(--tusz);outline-offset:3px}
+.rach{position:sticky;top:16px;background:var(--papier);border:1px solid var(--tusz);padding:24px}
+.rach dl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;margin:0 0 14px;font-variant-numeric:tabular-nums}
+.rach dd{margin:0;text-align:right}
+.suma{font:400 2.4rem var(--tyt);margin:8px 0}
+#kopia{margin-top:12px;font-size:.85rem}
+@media(max-width:860px){.zam{grid-template-columns:minmax(0,1fr)}.rach{position:static}}
+@media(max-width:480px){.poz{grid-template-columns:auto minmax(0,1fr) 76px}.poz output{grid-column:2/-1;text-align:left}}
+</style>
+<section id="zamowienie"><div class="w">
+  <h1>Policzcie, ile czego potrzebujecie</h1>
+  <p class="maly"><strong>Ceny są przykładowe.</strong> Ostateczną kwotę potwierdzamy przed projektem. Koszt wysyłki doliczany osobno.</p>
+  <div class="zam">
+    <div>
+      <div class="blok">
+        <label for="goscie">Ilu gości zapraszacie?</label>
+        <input id="goscie" type="number" min="1" max="600" value="100" style="max-width:140px">
+        <p class="maly">Zaproszeń liczymy ok. 60 na 100 gości, bo pary i rodziny dostają jedno.</p>
+      </div>
+      <div class="blok">
+        <label for="lista">Lista gości na winietki (jedna osoba w wierszu)</label>
+        <textarea id="lista" rows="5" placeholder="Basia Nowak&#10;Marek Wiśniewski&#10;Możecie wkleić kolumnę prosto z Excela"></textarea>
+        <p style="margin:8px 0 0"><label for="plik" style="font-weight:500">Albo wczytajcie plik .csv lub .txt</label><input type="file" id="plik" accept=".csv,.txt,text/csv,text/plain"></p>
+        <p class="maly" id="ile" aria-live="polite"></p>
+      </div>
+      <div class="blok" id="pozycje"></div>
+      <h3>Wykończenie</h3>
+      <div class="opcje blok">
+        <label>Papier<select id="papierS"><option value="0">Gładki 300 g, w cenie</option><option value="0.5">Fakturowany len, +0,50 zł/szt.</option><option value="1.5">Czerpany, +1,50 zł/szt.</option></select></label>
+        <div><label class="ch"><input type="checkbox" id="oLak" checked>Pieczęć lakowa, +1,20 zł</label><div class="laki" id="laki"></div></div>
+        <label class="ch"><input type="checkbox" id="oKalka" checked>Kalka, +0,80 zł</label>
+        <label class="ch"><input type="checkbox" id="oWst">Wstążka, +0,60 zł</label>
+        <label class="ch"><input type="checkbox" id="oEks">Pilne zlecenie, +25%</label>
+      </div>
+    </div>
+    <aside class="rach">
+      <h3>Wasze zamówienie</h3>
+      <dl id="dl"></dl>
+      <div class="suma" id="suma" aria-live="polite"></div>
+      <button class="btn" id="kopiuj" type="button">Skopiuj zamówienie</button>
+      <p class="maly" style="margin-top:12px">Wklejcie skopiowaną treść w wiadomości do nas na Allegro lub Instagramie. Strona niczego sama nie wysyła.</p>
+      <textarea id="kopia" rows="9" readonly hidden aria-label="Treść zamówienia"></textarea>
+    </aside>
+  </div>
+</div></section>
+</div>
+<div class="widok" data-w="jak-zamowic" data-t="Jak zamówić" hidden>
+<style>
+.kroki{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px;counter-reset:k}
+.kroki li{counter-increment:k;border-top:2px solid var(--mata);padding-top:12px}
+.kroki li::before{content:counter(k);font:400 2rem var(--tyt);color:var(--mata)}
+.kroki h3{margin:4px 0 6px}
+</style>
+<section><div class="w">
+  <h1>Od zamówienia do paczki</h1>
+  <ol class="kroki">
+    <li><h3>Zamówienie</h3>Wysyłacie dane ślubu, wybrany styl i listę gości.</li>
+    <li><h3>Projekt</h3>Przygotowujemy PDF z Waszymi tekstami.</li>
+    <li><h3>Poprawki</h3>Sprawdzacie nazwiska, daty i adresy. Poprawiamy, co trzeba.</li>
+    <li><h3>Akceptacja</h3>Drukujemy dopiero po Waszym „akceptuję do druku”.</li>
+    <li><h3>Wysyłka</h3>Tniemy, bigujemy, lakujemy, pakujemy i nadajemy.</li>
+  </ol>
+  <p style="margin-top:32px"><a class="btn" href="#zaproszenia">Zacznij od podglądu zaproszenia</a></p>
+</div></section>
+</div>
+<div class="widok" data-w="poradnik" data-t="Poradnik" hidden>
+<section><div class="w czyt"><h1>Poradnik ślubny</h1><dl class="spis"><dt><a href="#kiedy-zaproszenia">Kiedy wręczyć zaproszenia?</a></dt><dd>Terminy od zamówienia do potwierdzeń obecności.</dd><dt><a href="#odmiana-nazwisk">Jak odmieniać nazwiska?</a></dt><dd>Przykłady na zaproszenia i winietki.</dd><dt><a href="#ile-wodki">Ile alkoholu na wesele?</a></dt><dd>Jak oszacować butelki i etykiety.</dd></dl></div></section>
+</div>
+<div class="widok" data-w="kiedy-zaproszenia" data-t="Kiedy wręczyć zaproszenia" hidden>
+<section><div class="w czyt"><h1>Kiedy wręczyć zaproszenia ślubne?</h1><p>Najczęściej 3 do 6 miesięcy przed ślubem. Gościom z daleka i z zagranicy dajcie je wcześniej, żeby zdążyli wziąć urlop i kupić bilety.</p><h2>Plan od końca</h2><dl class="spis"><dt>6 do 8 miesięcy przed</dt><dd>Wybór stylu i próbka, lista gości.</dd><dt>5 miesięcy przed</dt><dd>Projekt, poprawki i druk.</dd><dt>3 do 6 miesięcy przed</dt><dd>Wręczanie i wysyłka zaproszeń.</dd><dt>Około miesiąca przed</dt><dd>Termin potwierdzeń obecności, potem winietki i plan stołów.</dd></dl><p><a href="#poradnik">Wróć do poradnika</a></p></div></section>
+</div>
+<div class="widok" data-w="odmiana-nazwisk" data-t="Odmiana nazwisk" hidden>
+<section><div class="w czyt"><h1>Jak odmieniać nazwiska na zaproszeniach?</h1><p>Po słowie „zapraszamy” używamy biernika: zapraszamy kogo? Na winietce zostaje mianownik, np. Anna Nowak.</p><dl class="spis"><dt>Nowak</dt><dd>zapraszamy Annę i Jana Nowaków</dd><dt>Kowalscy</dt><dd>zapraszamy Annę i Jana Kowalskich</dd><dt>Wójcik</dt><dd>zapraszamy Państwa Marię i Piotra Wójcików</dd><dt>Para bez ślubu</dt><dd>zapraszamy Katarzynę Lis i Tomasza Zielińskiego</dd><dt>Z osobą towarzyszącą</dt><dd>zapraszamy Michała Bąka wraz z osobą towarzyszącą</dd></dl><p>Nietypowe lub obce nazwisko? Zapytajcie jego właściciela, jak je odmienia.</p><p><a href="#poradnik">Wróć do poradnika</a></p></div></section>
+</div>
+<div class="widok" data-w="ile-wodki" data-t="Ile alkoholu na wesele" hidden>
+<section><div class="w czyt"><h1>Ile alkoholu na wesele?</h1><p>Popularna orientacyjna miara to około pół litra wódki na pijącego dorosłego. Dużo zależy od gości, pory roku, długości zabawy i tego, co jeszcze stoi na stołach.</p><p>Przykład: 80 pijących gości to około 40 litrów, czyli 80 butelek po 0,5 l. Tyle samo przyda się etykiet. Warto doliczyć kilka na zapas.</p><p><a class="btn" href="#etykiety">Zobacz etykiety</a></p><p><a href="#poradnik">Wróć do poradnika</a></p></div></section>
+</div>
+<div class="widok" data-w="o-nas" data-t="O pracowni" hidden>
+<section><div class="w czyt"><h1>O pracowni</h1><p>Jesteśmy małą domową pracownią papeterii i dodatków weselnych. Każde zamówienie przechodzi przez te same ręce: od projektu po zapakowanie paczki.</p>
+<h2>Na czym pracujemy</h2><dl class="spis"><dt>Drukarka atramentowa</dt><dd>Drukujemy sami, więc poprawki i dodruki nie czekają na zewnętrzną drukarnię.</dd><dt>Gilotyna i trymer</dt><dd>Przycinamy zaproszenia, winietki i zawieszki.</dd><dt>Bigownica</dt><dd>Dzięki niej karty zginają się równo i nie pękają.</dd><dt>Lak i pieczęć</dt><dd>Każdą pieczęć odciskamy ręcznie, dlatego żadne dwie nie są identyczne.</dd></dl>
+<p>Pakowanie i powstawanie zamówień pokazujemy na Instagramie i TikToku.</p><p><a class="btn" href="#kontakt">Napiszcie do nas</a></p></div></section>
+</div>
+<div class="widok" data-w="pytania" data-t="Pytania" hidden>
+<style>
+details{border-bottom:1px solid var(--linia);max-width:780px}
+summary{cursor:pointer;padding:14px 0;font-weight:700}
+</style>
+<section id="pytania"><div class="w">
+  <h1>Pytania przed zamówieniem</h1>
+  <details><summary>Kiedy rozdać zaproszenia?</summary><p>Zwykle 3 do 6 miesięcy przed ślubem. Zamówcie je z zapasem na projekt, poprawki i wysyłkę.</p></details>
+  <details><summary>Czy mogę zamówić mniej niż 20 zaproszeń?</summary><p>Tak. Przy mniejszej liczbie doliczamy jednorazowo 40 zł za przygotowanie projektu.</p></details>
+  <details><summary>Jak odmieniać nazwiska na zaproszeniu?</summary><p>Najczęściej w bierniku: zapraszamy Państwa Annę i Jana Nowaków. Jeśli nie macie pewności, wpiszcie mianownik, a my zaproponujemy odmianę w projekcie.</p></details>
+  <details><summary>Czy mogę zwrócić zamówienie?</summary><p>Produktów z Waszymi imionami i danymi, robionych na zamówienie, nie obejmuje 14-dniowe prawo odstąpienia od umowy. Gotowe wzory bez personalizacji można zwrócić. Reklamację wadliwego towaru można złożyć w obu przypadkach.</p></details>
+  <details><summary>Czy naklejki wytrzymają w wiaderku z lodem?</summary><p>Naklejki na butelki drukujemy na foliach wodoodpornych, białych lub przezroczystych. Przed dużym zamówieniem przetestujcie próbkę.</p></details>
+</div></section>
+</div>
+<div class="widok" data-w="kontakt" data-t="Kontakt" hidden>
+<section><div class="w czyt"><h1>Kontakt</h1><p>Napiszcie, czego potrzebujecie i na kiedy.</p><dl class="spis"><dt>E-mail</dt><dd><span data-f="email"></span></dd><dt>Telefon</dt><dd><span data-f="tel"></span></dd></dl>
+<form class="formularz" data-kopiuj="Wiadomość do pracowni"><label>Imię<input name="Imię" required></label><label>Data ślubu lub imprezy<input name="Data" type="date"></label><label>Wiadomość<textarea name="Wiadomość" rows="5" required></textarea></label><button class="btn">Skopiuj wiadomość</button><textarea class="wynik" rows="6" readonly hidden aria-label="Treść do wysłania"></textarea><p class="maly">Formularz niczego nie wysyła. Wklejcie skopiowaną treść w e-mailu, na Allegro lub Instagramie.</p></form></div></section>
+</div>
+<div class="widok" data-w="regulamin" data-t="Regulamin" hidden>
+<section><div class="w czyt"><h1>Regulamin</h1><p class="szkic">Szkic do uzupełnienia. Przed publikacją wstawcie dane w nawiasach i dajcie dokument do sprawdzenia prawnikowi.</p><h2>1. Sprzedawca</h2><p><span data-f="firma"></span>, <span data-f="adres"></span>, NIP: <span data-f="nip"></span>, e-mail: <span data-f="email"></span>, tel. <span data-f="tel"></span>.</p>
+<h2>2. Zamówienia</h2><p>Strona prezentuje ofertę i wylicza orientacyjną cenę. Nie jest ofertą w rozumieniu Kodeksu cywilnego. Zamówienie składa się przez Allegro albo w wiadomości; umowa zostaje zawarta po potwierdzeniu przez nas ceny, zakresu i terminu oraz akceptacji klienta. Przy zakupach na Allegro stosuje się też regulamin Allegro.</p>
+<h2>3. Projekt i akceptacja</h2><p>Produkty personalizowane drukujemy po zaakceptowaniu projektu PDF. Przed akceptacją sprawdźcie nazwiska, daty, godziny i adresy. Za błąd widoczny w zaakceptowanym projekcie i pochodzący z danych klienta nie odpowiadamy. Kolory na ekranie mogą nieznacznie różnić się od wydruku.</p>
+<h2>4. Ceny i płatność</h2><p>Ceny podajemy w złotych, brutto. Sposoby płatności: [uzupełnić]. Koszt dostawy podajemy przed zawarciem umowy.</p>
+<h2>5. Realizacja i dostawa</h2><p>Termin realizacji: [uzupełnić] dni roboczych od akceptacji projektu. Dostawa: [przewoźnicy], na terenie Polski.</p>
+<h2>6. Zwroty i reklamacje</h2><p>Opisuje je strona <a href="#zwroty">Zwroty i reklamacje</a>, która jest częścią regulaminu.</p>
+<h2>7. Spory</h2><p>Konsument może skorzystać z pomocy powiatowego lub miejskiego rzecznika konsumentów albo wojewódzkiego inspektoratu Inspekcji Handlowej. Nie ogranicza to prawa do drogi sądowej.</p></div></section>
+</div>
+<div class="widok" data-w="prywatnosc" data-t="Prywatność" hidden>
+<section><div class="w czyt"><h1>Polityka prywatności</h1><p class="szkic">Szkic do uzupełnienia. Przed publikacją wstawcie dane w nawiasach i dajcie dokument do sprawdzenia prawnikowi.</p><h2>Administrator</h2><p><span data-f="firma"></span>, <span data-f="adres"></span>, e-mail: <span data-f="email"></span>.</p>
+<h2>Jakie dane i po co</h2><dl class="spis"><dt>Dane zamawiającego</dt><dd>Realizacja zamówienia (art. 6 ust. 1 lit. b RODO).</dd><dt>Lista gości</dt><dd>Wyłącznie wydruk personalizacji (art. 6 ust. 1 lit. f RODO).</dd><dt>Dokumenty sprzedaży</dt><dd>Obowiązki podatkowe i księgowe (lit. c).</dd><dt>Korespondencja i reklamacje</dt><dd>Obsługa pytań oraz obrona przed roszczeniami (lit. f).</dd></dl>
+<h2>Jak długo i komu</h2><p>Listy gości usuwamy po [uzupełnić] od realizacji. Pozostałe dane przechowujemy do przedawnienia roszczeń i upływu terminów podatkowych. Dane mogą trafiać do przewoźników, operatorów płatności, Allegro, dostawcy poczty i księgowości.</p>
+<h2>Wasze prawa</h2><p>Dostęp, sprostowanie, usunięcie, ograniczenie, przenoszenie, sprzeciw oraz skarga do Prezesa UODO.</p>
+<h2>Ta strona</h2><p>Formularze i kalkulator działają w przeglądarce i nie wysyłają do nas danych. Strona nie używa naszych plików cookie ani analityki. Czcionki pobiera z serwerów Google, które otrzymują przy tym adres IP odwiedzającego. Hosting: [uzupełnić].</p></div></section>
+</div>
+<div class="widok" data-w="zwroty" data-t="Zwroty i reklamacje" hidden>
+<section><div class="w czyt"><h1>Zwroty i reklamacje</h1><p class="szkic">Szkic do uzupełnienia. Przed publikacją wstawcie dane w nawiasach i dajcie dokument do sprawdzenia prawnikowi.</p><h2>Zwrot (odstąpienie od umowy)</h2><p>Gotowe produkty bez personalizacji możecie zwrócić w ciągu 14 dni od otrzymania, bez podawania przyczyny. Pieniądze, wraz z najtańszą oferowaną dostawą, oddajemy w ciągu 14 dni od otrzymania oświadczenia. Możemy wstrzymać zwrot do chwili odebrania towaru lub dowodu nadania. Towar odsyłacie w ciągu 14 dni, na własny koszt.</p>
+<p>Prawo to nie obejmuje rzeczy wykonanych według Waszej specyfikacji, np. z imionami i datą (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta).</p>
+<h2>Reklamacja</h2><p>Odpowiadamy za niezgodność towaru z umową ujawnioną w ciągu 2 lat od dostawy, także przy produktach personalizowanych. Możecie żądać naprawy lub wymiany, a w przypadkach przewidzianych w ustawie obniżenia ceny albo odstąpienia od umowy. Odpowiadamy w ciągu 14 dni.</p>
+<h2>Formularz</h2><form class="formularz" data-kopiuj="Zgłoszenie do pracowni"><label>Rodzaj<select name="Rodzaj"><option>Odstąpienie od umowy</option><option>Reklamacja</option></select></label><label>Imię i nazwisko<input name="Imię i nazwisko" required></label><label>Numer zamówienia<input name="Numer zamówienia" required></label><label>Data otrzymania<input name="Data otrzymania" type="date"></label><label>Opis (przy reklamacji: wada i żądanie)<textarea name="Opis" rows="4"></textarea></label><button class="btn">Skopiuj zgłoszenie</button><textarea class="wynik" rows="7" readonly hidden aria-label="Treść do wysłania"></textarea><p class="maly">Skopiowaną treść wyślijcie na <span data-f="email"></span> lub w wiadomości na Allegro.</p></form></div></section>
+</div>
+</main>
+<style>
+footer{background:var(--tusz);color:#fff;padding:40px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .marka{margin-right:auto}
+</style>
+<footer><div class="w">
+  <span class="marka"><i></i>Pracownia Lakowa</span>
+  <span id="linki"></span>
+  <nav aria-label="Informacje" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#o-nas">O pracowni</a><a href="#jak-zamowic">Jak zamówić</a><a href="#pytania">Pytania</a><a href="#zwroty">Zwroty i reklamacje</a><a href="#regulamin">Regulamin</a><a href="#prywatnosc">Prywatność</a></nav>
+</div></footer>
+
+<script>
+// ===== DO UZUPEŁNIENIA: linki, teksty i ceny =====
+const LINKI={Allegro:'',Instagram:'',TikTok:'',Facebook:''};
+const POZ=[ // id, nazwa, cena, domyślnie włączone, czy papier ma dopłatę, ilość z liczby gości
+ ['zap','Zaproszenia z kopertą',7.5,1,1,g=>Math.ceil(g*.6)],
+ ['win','Winietki',1.2,1,1,g=>g],
+ ['zaw','Zawieszki na alkohol',1.1,1,1,g=>Math.ceil(g*.8)],
+ ['men','Menu (jedno na 2 osoby)',3.5,0,1,g=>Math.ceil(g/2)],
+ ['nrs','Numery stołów',4,0,1,g=>Math.ceil(g/8)],
+ ['nak','Naklejki z podziękowaniem',.4,0,0,g=>g],
+ ['but','Naklejki na butelki',1,0,0,g=>Math.ceil(g*.8)],
+ ['gaz','Gazetki weselne (jedna na 2 osoby)',3.5,0,0,g=>Math.ceil(g/2)],
+ ['zdr','Zdrapki weselne',1.5,0,0,g=>g],
+ ['qui','Karty z quizem',1.8,0,0,g=>g]];
+const TEKSTY={'Wino zamiast kwiatów':'Zamiast kwiatów, co szybko więdną,\nprzynieście butelkę, choćby i jedną.','Książka zamiast kwiatów':'Bukiet postoi dzień albo dwa,\nksiążka z wpisem zostanie, więc przynieście ją.','Datek na schronisko':'Zamiast kwiatów prosimy o karmę\ndla psiaków z pobliskiego schroniska.','Koperta':'Wasza obecność to dla nas najwięcej.\nJeśli chcecie nas obdarować, ucieszy nas koperta.','Bez dopisku':''};
+const STYLE={euk:['Eukaliptus','#6f8f7d'],sto:['Stodoła','#c9a97e'],min:['Czysta forma','#141414'],noc:['Złota noc','#17233f']};
+const LAKI={Bordo:'#842a3b','Butelkowa zieleń':'#1d4a3c','Stare złoto':'#a07f2e',Granat:'#22335c'};
+const ZAD=['Zatańcz z kimś, kogo dziś poznałeś','Wznieś toast za teściów','Zrób zdjęcie z Panem Młodym','Opowiedz Parze Młodej jedną dobrą radę','Wygrywasz kieliszek przy stole wiejskim','Zaproś babcię na parkiet'];
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+let styl='euk',lak='Bordo',probka=false;
+
+function ornament(){
+ const s=$('.orn');let h='';
+ const lisc=(x,y,r,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.78}" transform="rotate(${r} ${x} ${y})" fill="var(--ka)" opacity="${.55+(rx%5)/14}"/>`;
+ if(styl==='euk'){const galaz=()=>{let g='<path d="M-5 190Q35 60 210 18" fill="none" stroke="var(--ka)" stroke-width="2.5"/>';for(let i=0;i<9;i++){const t=i/9,x=(1-t)**2*-5+2*(1-t)*t*35+t*t*210,y=(1-t)**2*190+2*(1-t)*t*60+t*t*18,r=22-i*1.4;g+=lisc(x-r*.6,y-r*.7,-35,r)+lisc(x+r*.9,y+r*.5,15,r*.85)}return g};h=galaz()+`<g transform="rotate(180 250 360)">${galaz()}</g>`}
+ if(styl==='sto'){for(let k=0;k<7;k++){const x=20+k*13,top=500+(k%3)*45;h+=`<path d="M${x} 720Q${x-18} ${top+80} ${x-5+k*5} ${top}" fill="none" stroke="var(--ka)" stroke-width="1.6"/>`;for(let j=0;j<6;j++)h+=lisc(x-5+k*5+(j%2?7:-7)-j,top+j*13,j%2?55:-55,5)}h=`<g>${h}</g><g transform="matrix(-1 0 0 1 500 0)">${h}</g>`}
+ if(styl==='min')h='<path d="M60 90h380M60 630h380" stroke="var(--ka)" stroke-width="1" fill="none"/>';
+ if(styl==='noc')h='<rect x="22" y="22" width="456" height="676" fill="none" stroke="var(--ka)" stroke-width="3"/><rect x="32" y="32" width="436" height="656" fill="none" stroke="var(--ka)" stroke-width="1"/>';
+ s.innerHTML=h;
+}
+function dopasuj(){const s=$('[data-fit]'),p=s.parentElement;s.style.fontSize='';const w=s.offsetWidth;if(w>p.clientWidth)s.style.fontSize=(p.clientWidth/w*.97)+'em';
+ all('.rzecz .im').forEach(e=>{e.style.fontSize='';let px=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&px>9)e.style.fontSize=--px+'px'})}
+function teksty(){
+ const a=$('#i1').value.trim()||'Imię',b=$('#i2').value.trim()||'Imię';
+ all('.n1').forEach(e=>e.textContent=a);all('.n2').forEach(e=>e.textContent=b);
+ const ini=a[0].toUpperCase()+' & '+b[0].toUpperCase();
+ all('.ini').forEach(e=>e.textContent=ini);$('#vLak').textContent=a[0].toUpperCase()+b[0].toUpperCase();
+ const v=$('#data').value,d=v?new Date(v+'T12:00'):null,g=$('#godz').value;
+ const dni=['w niedzielę','w poniedziałek','we wtorek','w środę','w czwartek','w piątek','w sobotę'];
+ $('#kiedy').textContent=(d?`${dni[d.getDay()]}, ${d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})} r.`:'(data)')+(g?` o godzinie ${g}`:'');
+ $('#gdzie').textContent=$('#miejsce').value;
+ $('#przyj').textContent=$('#sala').value?'Przyjęcie: '+$('#sala').value:'';
+ all('.dk').forEach(e=>e.textContent=d?d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric'}):'');
+ $('#txout').textContent=TEKSTY[$('#tekst').value];
+ dopasuj();
+}
+const nazwiska=()=>$('#lista').value.split(/\r?\n/).map(l=>l.split(/[;,\t]/).map(c=>c.replace(/"/g,'').trim()).filter(Boolean).join(' ')).filter(Boolean);
+function ilosci(){
+ const g=Math.max(1,+$('#goscie').value||1),n=nazwiska().length;
+ POZ.forEach(p=>{const i=$('#q-'+p[0]);if(p[0]==='win'&&n){i.value=n;i.dataset.r=''}else if(!i.dataset.r)i.value=p[5](g)});
+}
+function licz(){
+ const dop=+$('#papierS').value,fin=($('#oLak').checked?1.2:0)+($('#oKalka').checked?.8:0)+($('#oWst').checked?.6:0);
+ let wiersze=[],suma=0;
+ POZ.forEach(([id,nazwa,cena,,pap])=>{
+  const q=Math.max(0,Math.floor(+$('#q-'+id).value||0)),on=$('#c-'+id).checked;
+  const j=cena+(pap?dop:0)+(id==='zap'?fin:0),w=on?q*j:0;
+  $('#o-'+id).textContent=zl(w);
+  if(on&&q){wiersze.push([`${nazwa}, ${q} szt.`,w]);suma+=w;if(id==='zap'&&q<20){wiersze.push(['Dopłata za mały nakład',40]);suma+=40}}
+ });
+ if($('#oEks').checked&&suma){wiersze.push(['Pilne zlecenie +25%',suma*.25]);suma*=1.25}
+ if(probka){wiersze.push(['Próbka zaproszenia, 1 szt.',12]);suma+=12}
+ const dl=$('#dl');dl.textContent='';
+ wiersze.forEach(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=zl(b);dl.append(t,d)});
+ if(!wiersze.length)dl.textContent='Zaznaczcie przynajmniej jedną pozycję.';
+ $('#suma').textContent=zl(suma);
+ $('#vKalka').hidden=!$('#oKalka').checked;$('#vWst').hidden=!$('#oWst').checked;$('#vLak').hidden=!$('#oLak').checked;
+ return {wiersze,suma};
+}
+$('#tekst').append(...Object.keys(TEKSTY).map(k=>new Option(k,k)));
+Object.entries(STYLE).forEach(([k,[n,c]])=>{const b=document.createElement('button');b.type='button';b.className='styl';b.innerHTML=`<i style="background:${c}"></i>${n}`;b.setAttribute('aria-pressed',k===styl);b.onclick=()=>{styl=k;all('.styl').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#scena').className=$('#stol').className='s-'+k;$('#stol').classList.add('stol');ornament();teksty();document.fonts.ready.then(dopasuj)};$('#style').append(b)});
+Object.entries(LAKI).forEach(([n,c])=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.title=n;b.setAttribute('aria-label','Lak: '+n);b.setAttribute('aria-pressed',n===lak);b.onclick=()=>{lak=n;all('#laki button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#vLak').style.setProperty('--lakk',c);$('#oLak').checked=true;licz()};$('#laki').append(b)});
+$('#pozycje').innerHTML=POZ.map(([id,n,c,on])=>`<div class="poz"><input type="checkbox" id="c-${id}" ${on?'checked':''}><label for="c-${id}">${n}<small>${zl(c)} / szt.</small></label><input type="number" id="q-${id}" min="0" aria-label="${n}, liczba sztuk"><output id="o-${id}"></output></div>`).join('');
+['i1','i2','data','godz','miejsce','sala','tekst'].forEach(i=>$('#'+i).addEventListener('input',teksty));
+$('#zamowienie').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id.startsWith('q-')){t.dataset.r=t.value===''?'':'1';$('#c-'+t.id.slice(2)).checked=true}
+ if(t.id==='goscie')ilosci();
+ if(t.id==='lista')lista();
+ licz();
+});
+function lista(){const n=nazwiska();$('#ile').textContent=n.length?`Wczytane osoby: ${n.length}. Tyle winietek dodaliśmy do wyceny.`:'';$('#gosc').textContent=n[0]||'Ciocia Basia';dopasuj();ilosci()}
+$('#plik').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1250').decode(buf)}$('#lista').value=t.trim();lista();licz()};
+$('#probka').onclick=e=>{probka=!probka;e.target.setAttribute('aria-pressed',probka);e.target.textContent=probka?'Próbka dodana (kliknij, by usunąć)':'Dodaj próbkę tego wzoru';licz()};
+$('#kopiuj').onclick=async e=>{
+ const {wiersze,suma}=licz(),n=nazwiska();
+ const t=[`Para: ${$('#i1').value} i ${$('#i2').value}`,`Ślub: ${$('#kiedy').textContent}`,`Ceremonia: ${$('#miejsce').value}`,`Przyjęcie: ${$('#sala').value}`,`Styl: ${STYLE[styl][0]}`,`Tekst o prezentach: ${$('#tekst').value}`,`Papier: ${$('#papierS').selectedOptions[0].text}`,`Lak: ${$('#oLak').checked?lak:'nie'}, kalka: ${$('#oKalka').checked?'tak':'nie'}, wstążka: ${$('#oWst').checked?'tak':'nie'}`,'',...wiersze.map(([a,b])=>`${a}: ${zl(b)}`),`Razem (orientacyjnie): ${zl(suma)}`,...(n.length?['','Lista gości:',...n]:[])].join('\n');
+ const pole=$('#kopia');pole.value=t;pole.hidden=false;
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Skopiowano zamówienie'}catch{pole.select();e.target.textContent='Zaznaczone, skopiujcie ręcznie'}
+ setTimeout(()=>e.target.textContent='Skopiuj zamówienie',2500);
+};
+Object.entries(LINKI).forEach(([n,u])=>{const a=document.createElement(u?'a':'span');a.textContent=u?n:`${n} (dodaj link)`;if(u){a.href=u;a.target='_blank';a.rel='noopener'}a.style.marginRight='20px';$('#linki').append(a)});
+
+// zdrapka
+const cv=$('#zc'),cx=cv.getContext('2d');let nr=0,drap=false;
+function warstwa(){cx.globalCompositeOperation='source-over';cx.fillStyle='#b9bfbc';cx.fillRect(0,0,640,400);for(let i=0;i<1400;i++){cx.fillStyle=i%2?'#ffffff55':'#6b746f40';cx.fillRect((i*97)%640,(i*61+i%13*7)%400,3,3)}cx.fillStyle='#18231f';cx.font='40px Georgia';cx.textAlign='center';cx.fillText('Zdrap tutaj',320,212);cx.globalCompositeOperation='destination-out'}
+function trzyj(e){if(!drap)return;const r=cv.getBoundingClientRect();cx.beginPath();cx.arc((e.clientX-r.left)*640/r.width,(e.clientY-r.top)*400/r.height,36,0,7);cx.fill()}
+cv.onpointerdown=e=>{drap=true;cv.setPointerCapture(e.pointerId);trzyj(e)};cv.onpointermove=trzyj;cv.onpointerup=cv.onpointercancel=()=>drap=false;
+$('#nowa').onclick=()=>{nr=(nr+1)%ZAD.length;$('#zadanie').textContent=ZAD[nr];warstwa()};
+
+warstwa();ornament();teksty();ilosci();licz();
+document.fonts.ready.then(dopasuj);
+// dane firmy (regulamin, kontakt)
+const FIRMA={firma:'',adres:'',nip:'',email:'',tel:''};
+const BRAK={firma:'[nazwa lub imię i nazwisko]',adres:'[adres]',nip:'[NIP, jeśli dotyczy]',email:'[e-mail]',tel:'[telefon]'};
+all('[data-f]').forEach(e=>e.textContent=FIRMA[e.dataset.f]||BRAK[e.dataset.f]);
+all('form[data-kopiuj]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const t=[f.dataset.kopiuj,...[...new FormData(f)].map(([k,v])=>k+': '+v)].join('\n'),w=f.querySelector('.wynik'),b=f.querySelector('button'),n=b.textContent;w.value=t;w.hidden=false;try{await navigator.clipboard.writeText(t);b.textContent='Skopiowano'}catch{w.select();b.textContent='Zaznaczone, skopiujcie ręcznie'}setTimeout(()=>b.textContent=n,2500)});
+// podstrony
+function trasa(){
+ let h=location.hash.slice(1);const w=[...all('.widok')],v=w.find(x=>x.dataset.w===h)||w[0];
+ w.forEach(x=>x.hidden=x!==v);
+ all('nav a').forEach(a=>a.getAttribute('href')==='#'+v.dataset.w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=v===w[0]?v.dataset.t:v.dataset.t+' | Pracownia Lakowa';
+ scrollTo({top:0,behavior:'instant'});dopasuj();
+}
+addEventListener('hashchange',trasa);trasa();
+addEventListener('resize',dopasuj);
+// ===== kreator gazetki =====
+/* qrcode-generator, Kazuhiko Arase, MIT */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+(()=>{
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ef=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+const linie=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const TYPY={ // nazwa, tytuł domyślny, opis pola, przykładowa treść
+ art:['Artykuł','Jak to się zaczęło','Tekst','Wszystko zaczęło się od jednego parasola na dwoje. Padało tak, że nikt nie narzekał na ciasnotę.\n\nPotem była kawa, która trwała cztery godziny, i spacer, po którym obie strony udawały, że wcale nie czekają na wiadomość.'],
+ foto:['Zdjęcie','','Podpis pod zdjęciem','Młodzi na chwilę przed wielkim dniem'],
+ wywiad:['Wywiad','Dwa pytania do Młodych','Pytanie i odpowiedź w osobnych wierszach','Co Was w sobie rozśmiesza?\nSposób, w jaki każde z nas „tylko na chwilę” zasypia na kanapie.\nPlan na pierwszy tydzień po ślubie?\nSpać. Potem jeść tort z zamrażarki.'],
+ plan:['Plan dnia','Plan dnia','Godzina i punkt, po jednym w wierszu','16:00 Ślub\n17:30 Obiad\n19:00 Pierwszy taniec\n21:00 Tort\n00:00 Oczepiny'],
+ kto:['Kto z nich?','Kto z nich?','Pytanie = odpowiedź, po jednym w wierszu','Dłużej się szykuje = Ona\nLepiej gotuje = On\nPierwsze mówi „przepraszam” = To zależy\nGubi klucze = Oboje'],
+ menu:['Menu','Dziś na stołach','Dania, po jednym w wierszu','Rosół z makaronem\nZraz z kluskami\nSernik z malinami\nBarszcz i pasztecik'],
+ horo:['Horoskop','Horoskop weselny','Znak: wróżba, po jednej w wierszu','Baran: Pierwszy wejdziesz na parkiet.\nByk: Dokładka to dziś obowiązek.\nBliźnięta: Poznasz kogoś przy stole wiejskim.\nRak: Wzruszysz się przy życzeniach.\nLew: Welon albo mucha będą Twoje.\nPanna: Znajdziesz zgubiony but.\nWaga: Rozsądzisz spór o piosenkę.\nSkorpion: Nikt nie zgadnie, co planujesz.\nStrzelec: Zatańczysz z babcią.\nKoziorożec: Zostaniesz do białego rana.\nWodnik: Wymyślisz najlepszy toast.\nRyby: Popłyniesz w belgijce.'],
+ krzyz:['Krzyżówka','Krzyżówka o Młodych','HASŁO; opis, po jednym w wierszu','PARASOL; Pod nim się poznali\nKAWA; Trwała cztery godziny\nOBRĄCZKI; Dziś trafią na palce\nTANIEC; Zaczną nim zabawę\nSERNIK; Deser z malinami\nKANAPA; Tam zasypiają przy filmie'],
+ wykr:['Wykreślanka','Znajdź słowa','Słowa, po jednym w wierszu','WESELE\nMIŁOŚĆ\nTOAST\nBUKIET\nWELON\nORKIESTRA\nTORT\nŚWIADEK'],
+ licz:['Para w liczbach','Para w liczbach','Liczba; opis, po jednej w wierszu','1460; dni razem\n7; wspólnych wyjazdów\n2; kubki, z których tylko jeden jest ulubiony'],
+ pogoda:['Prognoza','Prognoza na wesele','Pora: prognoza, po jednej w wierszu','Popołudnie: przelotne wzruszenia, możliwe łzy.\nWieczór: wysokie ciśnienie na parkiecie.\nNoc: opady konfetti i barszczu.'],
+ bingo:['Bingo','Bingo weselne','Co najmniej 16 haseł, po jednym w wierszu','Ktoś płacze ze wzruszenia\nWujek opowiada dowcip\nGorzko, gorzko\nBelgijka\nBabcia na parkiecie\nZgubiony but\nToast od świadka\nDokładka sernika\nDziecko śpi na krzesłach\nKtoś zdjął marynarkę na głowę\nSelfie z Młodymi\nPociąg przez salę\nProśba o disco polo\nRozmowa o pogodzie\nTaniec z teściową\nBimber ze stołu wiejskiego'],
+ sudoku:['Sudoku','Sudoku dla cierpliwych','Podpis','Dla tych, którzy czekają na tort.'],
+ labirynt:['Labirynt','Pomóżcie Młodym dojść do ołtarza','Podpis','Dla najmłodszych gości. Start na górze, meta na dole.'],
+ os:['Oś czasu','Nasza historia','Rok lub data; wydarzenie, po jednym w wierszu','2019; Parasol i pierwsza kawa\n2020; Pierwsze wspólne wakacje\n2022; Wspólne mieszkanie i pierwszy remont\n2025; Zaręczyny\n2026; Ślub'],
+ info:['Informacje dla gości','Co warto wiedzieć','Etykieta: wartość, po jednej w wierszu','Wi-Fi: Wesele2026\nHasztag: #ZuzaiOlek\nOstatni autobus: 02:00\nŚwiadek (kontakt): 600 000 000\nZdjęcia: kod QR na stole'],
+ zycz:['Życzenia','Rada dla Młodych','Zachęta nad liniami do wpisania','Dopiszcie radę na wspólne życie. Najlepsze przeczytamy w rocznicę.'],
+ kron:['Kronika kryminalna','Kronika kryminalna','Tekst','Wczoraj wieczorem zaginął pierścionek. Policja podejrzewa pana młodego, który twierdzi, że „tylko go przymierzał”.\n\nŚwiadkowie widzieli też podejrzanego tort. Sprawa jest rozwojowa.'],
+ szyfr:['Szyfr','Zaszyfrowane hasło','Hasło w pierwszym wierszu, podpowiedź w drugim','ZUZANNA I ALEKSANDER\nKażda liczba oznacza jedną literę. Kto pierwszy odgadnie, wygrywa kieliszek.'],
+ przys:['Przysłowia','Dokończ przysłowie','Początek = dokończenie, po jednym w wierszu','Gdzie kucharek sześć = tam nie ma co jeść\nCo ma wisieć = nie utonie\nJak sobie pościelisz = tak się wyśpisz\nLepszy wróbel w garści = niż gołąb na dachu\nZ kim przystajesz = takim się stajesz'],
+ piosenka:['Muzyka','Zgadnij piosenkę','Opis = tytuł, po jednym w wierszu','Marsz grany, gdy Młodzi wychodzą z kościoła = Marsz weselny Mendelssohna\nPierwszy taniec Młodych = wpiszcie tytuł\nPiosenka, przy której wujek zawsze wchodzi na parkiet = wpiszcie tytuł\nHit, który gra po północy = wpiszcie tytuł'],
+ dop:['Dopasuj','Kto jest kim?','Opis = osoba, po jednym w wierszu','Opowiada najgorsze dowcipy = Wujek Staszek\nPrzyniosła najlepsze ciasto = Ciocia Halina\nZnają się od przedszkola = Świadek Kuba\nMieszkali na jednej klatce = Świadkowa Ola'],
+ pf:['Prawda czy fałsz','Prawda czy fałsz o Młodych','Zdanie = P albo F, po jednym w wierszu','Poznali się w deszczu = P\nPan Młody umie gotować = F\nPierwsza wspólna podróż była nad morzem = P\nPani Młoda boi się pająków = F'],
+ test:['Test','Test wiedzy o Młodych','Pytanie | A | B | C | poprawna litera, po jednym w wierszu','Gdzie poznali się Młodzi? | Na wakacjach | Pod parasolem | W pracy | B\nJaki jest ich ulubiony deser? | Szarlotka | Lody | Sernik | C\nKto pierwszy powiedział „kocham”? | Ona | On | Jednocześnie | A\nGdzie pojadą w podróż poślubną? | Góry | Morze | Miasto | B\nNa której randce był pierwszy pocałunek? | Pierwszej | Drugiej | Trzeciej | A\nKto lepiej gotuje? | Ona | On | Zamawiają | C'],
+ qr:['Kod QR','Zdjęcia i playlista','Podpis; adres internetowy, po jednym w wierszu (sprawdźcie kod telefonem przed drukiem)','Zdjęcia z wesela; https://example.com/zdjecia\nNasza playlista; https://example.com/playlista\nMapa dojazdu; https://example.com/mapa'],
+ dojazd:['Dojazd i noclegi','Dojazd i noclegi','Etykieta: wartość, po jednej w wierszu','Ceremonia: Kościół, ul. Przykładowa 1\nSala: 20 minut autem od kościoła\nNocleg: hotel w pobliżu, hasło „WESELE” daje zniżkę\nDress code: elegancki, buty na trawę\nParking: bezpłatny przy sali'],
+ osoby:['Poznajcie świadków','Poznajcie świadków','Imię; rola; opis, po jednej osobie w wierszu','Kuba; Świadek; Zna Pana Młodego od przedszkola i każdą jego wymówkę.\nOla; Świadkowa; Dziś odpowiada za chusteczki, spinki i spokój Młodej.\nHalina; Mama Panny Młodej; Piecze ciasta, których nie da się odmówić.'],
+ spiew:['Śpiewnik','Śpiewnik weselny','Wiersz z # to tytuł piosenki, pod nim słowa','# Tytuł piosenki\nWpiszcie tu słowa piosenki, którą wszyscy znają.\nKażdy wers w osobnej linii.\n\n# Druga piosenka\nTu wpiszcie kolejną.'],
+ kolko:['Kółko i krzyżyk','Kółko i krzyżyk','Podpis','Zagraj z sąsiadem przy stole. Kto wygrał, stawia kolejkę.'],
+ rozsyp:['Rozsypanki','Rozsypanki weselne','HASŁO; podpowiedź, po jednym w wierszu','WESELE; Gdy gra muzyka\nOBRĄCZKA; Złota na palcu\nTORT; Słodki finał\nBUKIET; Leci przez salę'],
+ trzez:['Test trzeźwości','Test trzeźwości','Zadanie, po jednym w wierszu','Przejdź prosto po linii podłogi\nPowiedz trzy razy: „Szczebrzeszyn”\nWymień pięć miast na literę K\nNarysuj prostą linię bez drżenia ręki'],
+ ogl:['Ogłoszenie','Ogłoszenia drobne','Tekst','Zgubiono: wolny czas. Znalazcę prosimy o zwrot po miesiącu miodowym.\n\nPrzyjmę: przepisy na szybki obiad dla dwojga.']};
+const FT={
+ '':['Domyślna (jak nagłówki)','var(--nag)',400],
+ playfair:['Playfair, gruba antykwa',"'Playfair Display',Georgia,serif",900],
+ abril:['Abril, plakatowa',"'Abril Fatface',Georgia,serif",400],
+ oldstd:['Old Standard, dawna gazeta',"'Old Standard TT',Georgia,serif",700],
+ fraktur:['Fraktura, gotycka',"'UnifrakturMaguntia','Old Standard TT',serif",400],
+ bodoni:['Bodoni, elegancka',"'Bodoni Moda',Georgia,serif",800],
+ alfa:['Alfa Slab, kancelaryjna',"'Alfa Slab One',Georgia,serif",400],
+ bebas:['Bebas, wąska wersalikowa',"'Bebas Neue',Impact,sans-serif",400],
+ oswald:['Oswald, wąska plakatowa',"'Oswald',Impact,sans-serif",600],
+ yeseva:['Yeseva, ozdobna',"'Yeseva One',Georgia,serif",400],
+ great:['Great Vibes, kaligrafia',"'Great Vibes',cursive",400],
+ parisienne:['Parisienne, pismo',"'Parisienne',cursive",400],
+ lobster:['Lobster, retro pismo',"'Lobster',cursive",400],
+ pacifico:['Pacifico, luźna',"'Pacifico',cursive",400],
+ amatic:['Amatic, odręczna',"'Amatic SC',cursive",700],
+ caveat:['Caveat, odręczna',"'Caveat',cursive",700]};
+const CN=['','playfair','oldstd','bodoni','oswald','amatic'];
+const CT={'':['Domyślna',''],merri:['Merriweather, czytelna',"'Merriweather',Georgia,serif"],oldstd:['Old Standard, dawna',"'Old Standard TT',Georgia,serif"],jost:['Jost, bezszeryfowa',"'Jost',system-ui,sans-serif"]};
+const OZ={'':'Brak',linie:'Podwójne linie',ramka:'Ramka',gwiazdki:'Gwiazdki po bokach',fala:'Falowane podkreślenie',cien:'Cień'};
+const KOL={'':['Jak styl',''],bordo:['Bordowy','#7c2f22'],granat:['Granatowy','#1d2a5a'],zielen:['Zielony','#1d4a3c'],zloto:['Złoty','#9a7420'],czarny:['Czarny','#111']};
+const NAP=['tf','tw','ta','ts','tl','to','tk','cn','ct','l1','l3'];
+const NAPDOM={tf:'',tw:'',ta:'center',ts:100,tl:0,to:'',tk:'',cn:'',ct:'',l1:'Wydanie ślubne',l3:'Egzemplarz dla gościa'};
+const opcje=(sel,l)=>{$(sel).innerHTML=l.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('')};
+opcje('#g-tf',Object.entries(FT).map(([k,v])=>[k,v[0]]));
+opcje('#g-cn',CN.map(k=>[k,k?FT[k][0]:'Domyślna']));
+opcje('#g-ct',Object.entries(CT).map(([k,v])=>[k,v[0]]));
+opcje('#g-to',Object.entries(OZ));
+opcje('#g-tk',Object.entries(KOL).map(([k,v])=>[k,v[0]]));
+let id=0;
+const nowa=(typ,str,szer='pelna',extra={})=>({id:++id,typ,str,szer,tytul:TYPY[typ][1],tresc:TYPY[typ][3],img:'',wys:300,odp:false,ziarno:0,...extra});
+let S={i1:'Zuzanna',i2:'Aleksander',tytul:'Kurier Weselny',styl:'',format:'A4',auto:true,bw:false,ile:4,strona:0,...NAPDOM,
+ bloki:[nowa('foto',0,'pelna',{wys:460}),nowa('art',0),nowa('wywiad',1),nowa('foto',1,'pol',{wys:360,tresc:'Pierwsze wspólne wakacje'}),nowa('kto',1,'pol'),nowa('krzyz',2,'pelna',{odp:true}),nowa('sudoku',2,'pol'),nowa('wykr',2,'pol'),nowa('horo',3),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('labirynt',3)]};
+const KLUCZ='gazetka-v2';
+function poprawny(p){return p&&Array.isArray(p.bloki)&&p.bloki.every(b=>b&&TYPY[b.typ])}
+function przyjmij(p){
+ const t=x=>typeof x==='string'?x:'';
+ S={i1:t(p.i1),i2:t(p.i2),tytul:t(p.tytul),styl:['retro','nowa'].includes(p.styl)?p.styl:'',format:p.format==='A3'?'A3':'A4',auto:p.auto!==false,bw:!!p.bw,ile:p.ile===8?8:4,strona:0,
+ tf:FT[p.tf]?p.tf:'',tw:['wers','kap'].includes(p.tw)?p.tw:'',ta:['left','right'].includes(p.ta)?p.ta:'center',ts:Math.min(100,Math.max(40,+p.ts||100)),tl:Math.min(20,Math.max(-3,+p.tl||0)),
+ to:Object.hasOwn(OZ,p.to)?p.to:'',tk:Object.hasOwn(KOL,p.tk)?p.tk:'',cn:CN.includes(p.cn)?p.cn:'',ct:Object.hasOwn(CT,p.ct)?p.ct:'',
+ l1:typeof p.l1==='string'?p.l1:NAPDOM.l1,l3:typeof p.l3==='string'?p.l3:NAPDOM.l3,
+ bloki:p.bloki.map(b=>({id:++id,typ:b.typ,str:Math.min(p.ile===8?7:3,Math.max(0,b.str|0)),szer:b.szer==='pol'?'pol':'pelna',tytul:t(b.tytul),tresc:t(b.tresc),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.img)?b.img:'',wys:Math.min(700,Math.max(120,b.wys|0)),odp:!!b.odp,ziarno:Math.max(0,b.ziarno|0)}))};
+}
+try{const p=JSON.parse(localStorage.getItem(KLUCZ));if(poprawny(p))przyjmij(p)}catch{}
+const SZAB=[
+ {n:'Dziennik klasyczny',nap:{},o:'Czarno-biała gazeta, 4 strony. Historia, zagadki i plan dnia.',styl:'',ile:4,tytul:'Kurier Weselny',b:()=>[nowa('foto',0,'pelna',{wys:460}),nowa('art',0),nowa('wywiad',1),nowa('foto',1,'pol',{wys:360,tresc:'Pierwsze wspólne wakacje'}),nowa('kto',1,'pol'),nowa('krzyz',2,'pelna',{odp:true}),nowa('sudoku',2,'pol'),nowa('wykr',2,'pol'),nowa('horo',3),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('labirynt',3)]},
+ {n:'Retro rodzinne',nap:{tf:'oldstd',to:'linie',cn:'oldstd'},o:'Pożółkły papier, oś czasu i przysłowia. Dla starszych gości.',styl:'retro',ile:4,tytul:'Gazeta Rodzinna',b:()=>[nowa('foto',0,'pelna',{wys:440}),nowa('art',0),nowa('os',1),nowa('kto',1,'pol'),nowa('foto',1,'pol',{wys:280,tresc:'Z rodzinnego albumu'}),nowa('krzyz',2,'pelna',{odp:true}),nowa('przys',2,'pol',{odp:true}),nowa('pf',2,'pol',{odp:true}),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('info',3),nowa('zycz',3)]},
+ {n:'Nowoczesny minimal',nap:{tf:'bebas',tl:6,ta:'left',cn:'oswald'},o:'Jasny, prosty układ. Użytkowa gazetka dla gości.',styl:'nowa',ile:4,tytul:'Nasz Dzień',b:()=>[nowa('foto',0,'pelna',{wys:520}),nowa('art',0),nowa('os',1),nowa('licz',1),nowa('foto',1,'pol',{wys:300,tresc:'Razem'}),nowa('info',1,'pol'),nowa('test',2,'pelna',{odp:true}),nowa('bingo',2),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('zycz',3)]},
+ {n:'Tabloid weselny',nap:{tf:'abril',tk:'bordo',to:'cien'},o:'Żarty, plotki, kronika kryminalna i horoskop. Dla luźnego towarzystwa.',styl:'',ile:4,tytul:'Wesele Express',b:()=>[nowa('foto',0,'pelna',{wys:400}),nowa('kron',0),nowa('horo',1),nowa('kto',1,'pol'),nowa('pogoda',1,'pol'),nowa('ogl',1),nowa('pf',2,'pelna',{odp:true}),nowa('bingo',2),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('kron',3,'pelna',{tytul:'Ostatnie wieści',tresc:'Uwaga, goście: tort znika szybciej, niż wujek zdąży o nim opowiedzieć. Prosimy o zachowanie spokoju i kolejki.'})]},
+ {n:'Dla dzieci i rodzin',nap:{tf:'amatic',tw:'wers',tl:4,tk:'zielen',cn:'amatic'},o:'Labirynt, sudoku, bingo i łamigłówki, gdy na sali są dzieci.',styl:'nowa',ile:4,tytul:'Kurier Dzieciaków',b:()=>[nowa('foto',0,'pelna',{wys:400}),nowa('art',0,'pelna',{tytul:'Dla najmłodszych gości',tresc:'Dzisiaj Państwo Młodzi mają wielki dzień, a wy macie specjalną gazetkę. Rozwiążcie zagadki, znajdźcie słowa i pokażcie dorosłym, kto tu jest najlepszy w łamigłówkach.'}),nowa('labirynt',1),nowa('wykr',1,'pol'),nowa('sudoku',1,'pol'),nowa('bingo',2),nowa('dop',2,'pelna',{odp:true}),nowa('krzyz',3,'pelna',{odp:true}),nowa('plan',3,'pol'),nowa('menu',3,'pol')]},
+ {n:'Wielkie wydanie, 8 stron',nap:{tf:'fraktur',to:'linie'},o:'Wszystko naraz: historia, gry, świadkowie, śpiewnik, dojazd i kody QR.',styl:'',ile:8,tytul:'Kurier Weselny',b:()=>[nowa('foto',0,'pelna',{wys:430}),nowa('art',0),nowa('wywiad',1),nowa('os',1),nowa('kto',1,'pol'),nowa('foto',1,'pol',{wys:240,tresc:'Z domowego archiwum'}),nowa('krzyz',2,'pelna',{odp:true}),nowa('sudoku',2,'pol'),nowa('wykr',2,'pol'),nowa('horo',3),nowa('plan',3,'pol'),nowa('menu',3,'pol'),nowa('osoby',3),nowa('test',4,'pelna',{odp:true}),nowa('szyfr',4,'pelna',{odp:true}),nowa('przys',5,'pol',{odp:true}),nowa('piosenka',5,'pol',{odp:true}),nowa('dop',5,'pelna',{odp:true}),nowa('pf',6,'pol',{odp:true}),nowa('trzez',6,'pol'),nowa('rozsyp',6,'pelna',{odp:true}),nowa('kolko',6,'pelna'),nowa('dojazd',7,'pol'),nowa('qr',7,'pol'),nowa('spiew',7,'pelna'),nowa('zycz',7,'pelna',{tytul:'Podpisy gości',tresc:'Miejsce na podpisy i krótkie życzenia.'})]}
+];
+
+// losowość z ziarnem, żeby układ nie skakał przy pisaniu
+const los=z=>()=>(z=(z*16807)%2147483647)/2147483647;
+const slowo=t=>t.toLocaleUpperCase('pl').replace(/[^A-ZĄĆĘŁŃÓŚŹŻ]/g,'');
+function krzyzowka(b){
+ const h=linie(b.tresc).map(l=>{const [s,...o]=l.split(';');return{s:slowo(s),o:o.join(';').trim()}}).filter(x=>x.s.length>1&&x.s.length<=16).slice(0,14).sort((a,z)=>z.s.length-a.s.length);
+ if(b.ziarno){const r=los(b.ziarno*31+7);h.sort((a,z)=>z.s.length+r()*6-a.s.length-r()*6)}
+ const pola=new Map(),wst=[],brak=[],k=(x,y)=>x+','+y;
+ const pasuje=(s,x,y,dx,dy)=>{
+  if(pola.has(k(x-dx,y-dy))||pola.has(k(x+dx*s.length,y+dy*s.length)))return 0;
+  let prz=0;
+  for(let i=0;i<s.length;i++){const X=x+dx*i,Y=y+dy*i,c=pola.get(k(X,Y));
+   if(c){if(c!==s[i])return 0;prz++}else if(pola.has(k(X+dy,Y+dx))||pola.has(k(X-dy,Y-dx)))return 0}
+  const xs=[x,x+dx*(s.length-1),...[...pola.keys()].map(p=>+p.split(',')[0])];
+  return Math.max(...xs)-Math.min(...xs)<18&&prz<s.length?prz:0};
+ let czeka=h;
+ for(let tura=0;tura<2;tura++){const dalej=[];
+  for(const w of czeka){let n=null;
+   if(!wst.length)n={x:0,y:0,dx:1,dy:0};
+   else for(const u of wst)for(let i=0;i<w.s.length;i++)for(let j=0;j<u.s.length;j++){if(w.s[i]!==u.s[j])continue;const dx=u.dy,dy=u.dx,x=u.x+u.dx*j-dx*i,y=u.y+u.dy*j-dy*i,p=pasuje(w.s,x,y,dx,dy);if(p&&(!n||p>n.p))n={x,y,dx,dy,p}}
+   if(!n){dalej.push(w);continue}
+   wst.push({...w,...n});[...w.s].forEach((c,i)=>pola.set(k(n.x+n.dx*i,n.y+n.dy*i),c))}
+  czeka=dalej}
+ brak.push(...czeka.map(w=>w.s));
+ if(!wst.length)return{html:'<p>Wpiszcie hasła w formacie HASŁO; opis.</p>',brak};
+ const xy=[...pola.keys()].map(p=>p.split(',').map(Number)),mx=Math.min(...xy.map(p=>p[0])),my=Math.min(...xy.map(p=>p[1])),W=Math.max(...xy.map(p=>p[0]))-mx+1,H=Math.max(...xy.map(p=>p[1]))-my+1;
+ const nr=new Map();let n=0;
+ [...wst].sort((a,z)=>a.y-z.y||a.x-z.x).forEach(w=>{const p=k(w.x,w.y);if(!nr.has(p))nr.set(p,++n);w.nr=nr.get(p)});
+ const siatka=(r,pelna)=>{let o=`<div class="kratka" style="grid-template-columns:repeat(${W},${r}px);grid-auto-rows:${r}px;font-size:${r*.6}px">`;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=k(x+mx,y+my),c=pola.get(p);o+=c?`<i>${!pelna&&nr.has(p)?`<small>${nr.get(p)}</small>`:''}${pelna?c:''}</i>`:'<span></span>'}return o+'</div>'};
+ const opisy=(d,t)=>{const l=wst.filter(w=>w.dx===d).sort((a,z)=>a.nr-z.nr);return l.length?`<div><b>${t}</b>${l.map(w=>`<div>${w.nr}. ${esc(w.o||'...')}</div>`).join('')}</div>`:''};
+ const r=Math.min(22,Math.floor((b.szer==='pol'?340:560)/W));
+ return{html:siatka(r,false)+`<div class="hasla">${opisy(1,'Poziomo')}${opisy(0,'Pionowo')}</div>`+(b.odp?`<div class="odp">${siatka(8,true)}<p>Rozwiązanie</p></div>`:''),brak};
+}
+function wykreslanka(b){
+ const N=b.szer==='pol'?12:14,r=los(b.id*977+13+b.ziarno*101),g=Array(N*N).fill(''),brak=[],ok=[];
+ const sl=linie(b.tresc).map(slowo).filter(s=>s.length>1).slice(0,14);
+ for(const s of [...sl].sort((a,z)=>z.length-a.length)){let jest=false;
+  for(let t=0;t<400&&!jest;t++){const [dx,dy]=[[1,0],[0,1],[1,1]][r()*3|0];if(s.length>N)break;const x=r()*(N-dx*(s.length-1))|0,y=r()*(N-dy*(s.length-1))|0;
+   if([...s].every((c,i)=>{const p=g[(y+dy*i)*N+x+dx*i];return !p||p===c})){[...s].forEach((c,i)=>g[(y+dy*i)*N+x+dx*i]=c);jest=true}}
+  (jest?ok:brak).push(s)}
+ const abc='AAAĄBCDEEEĘFGHIIIJKLŁMMNNOOOÓPRRSSŚTTUWWYZZŻ';
+ return{html:`<div class="kratka litery" style="grid-template-columns:repeat(${N},20px);grid-auto-rows:20px">${g.map(c=>`<i>${c||abc[r()*abc.length|0]}</i>`).join('')}</div><p style="text-align:center">${sl.filter(s=>ok.includes(s)).join(', ')}</p>`,brak};
+}
+const tasuj=(t,r)=>{for(let i=t.length-1;i>0;i--){const j=r()*(i+1)|0;[t[i],t[j]]=[t[j],t[i]]}return t};
+function bingo(b){
+ const l=linie(b.tresc);if(l.length<16)return`<p style="text-align:center">Potrzeba 16 haseł, jest ${l.length}.</p>`;
+ return`<div class="bingo">${tasuj([...l],los(b.id*389+5+b.ziarno*97)).slice(0,16).map(x=>`<span>${esc(x)}</span>`).join('')}</div><p style="text-align:center">Cztery w rzędzie wygrywają.</p>`;
+}
+function sudoku(b){
+ const r=los(b.id*613+11+b.ziarno*89),t=()=>tasuj([0,1,2],r),os=()=>t().flatMap(g=>t().map(i=>g*3+i)),W=os(),K=os(),C=tasuj([1,2,3,4,5,6,7,8,9],r);
+ const g=W.flatMap(w=>K.map(k=>C[(3*(w%3)+(w/3|0)+k)%9]));
+ const ile=()=>{let naj=-1,op;for(let i=0;i<81;i++){if(g[i])continue;const z=new Set();for(let j=0;j<9;j++)z.add(g[(i/9|0)*9+j]).add(g[j*9+i%9]).add(g[((i/27|0)*3+(j/3|0))*9+(i%9/3|0)*3+j%3]);const o=[1,2,3,4,5,6,7,8,9].filter(x=>!z.has(x));if(naj<0||o.length<op.length){naj=i;op=o}}
+  if(naj<0)return 1;let n=0;for(const x of op){g[naj]=x;n+=ile();if(n>1)break}g[naj]=0;return n};
+ let puste=0;for(const i of tasuj([...Array(81).keys()],r)){if(puste>=42)break;const v=g[i];g[i]=0;if(ile()>1)g[i]=v;else puste++}
+ return`<div class="sudoku">${g.map(v=>`<span>${v||''}</span>`).join('')}</div>`;
+}
+function labirynt(b){
+ const W=b.szer==='pol'?13:24,H=13,r=los(b.id*281+3+b.ziarno*83),otw=new Set(),byl=new Set([0]),stos=[0];
+ while(stos.length){const c=stos[stos.length-1],x=c%W,y=c/W|0,s=[x>0&&c-1,x<W-1&&c+1,y>0&&c-W,y<H-1&&c+W].filter(n=>n!==false&&!byl.has(n));
+  if(!s.length){stos.pop();continue}const n=s[r()*s.length|0];otw.add(Math.min(c,n)+'-'+Math.max(c,n));byl.add(n);stos.push(n)}
+ const a=18;let d=`M${a} 0H${W*a}V${(H)*a}M0 0V${H*a}H${(W-1)*a}`;
+ for(let c=0;c<W*H;c++){const x=c%W,y=c/W|0;if(x<W-1&&!otw.has(c+'-'+(c+1)))d+=`M${(x+1)*a} ${y*a}v${a}`;if(y<H-1&&!otw.has(c+'-'+(c+W)))d+=`M${x*a} ${(y+1)*a}h${a}`}
+ return`<svg viewBox="-2 -2 ${W*a+4} ${H*a+4}" style="display:block;margin:4px auto;width:100%;max-width:${W*a}px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="${d}"/></svg>`;
+}
+const odpow=(b,t)=>b.odp&&t?`<div class="odp"><p>${esc(t)}</p></div>`:'';
+function szyfr(b){
+ const l=linie(b.tresc),tekst=(l[0]||'').toLocaleUpperCase('pl'),r=los(b.id*271+3+b.ziarno*53);
+ const abc=[...'AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ'],num=tasuj(abc.map((_,i)=>i+1),r),nr=new Map(abc.map((c,i)=>[c,num[i]]));
+ const uniq=[...new Set([...tekst].filter(c=>nr.has(c)))],jawne=new Set(tasuj([...uniq],r).slice(0,Math.max(2,Math.ceil(uniq.length*.3))));
+ if(!uniq.length)return'<p style="text-align:center">Wpiszcie hasło w pierwszym wierszu.</p>';
+ const slowa=tekst.split(/\s+/).filter(Boolean).map(w=>`<span class="sz">${[...w].map(c=>nr.has(c)?`<span><small>${nr.get(c)}</small><i>${jawne.has(c)?c:''}</i></span>`:`<span><small></small><i>${esc(c)}</i></span>`).join('')}</span>`).join('');
+ const klucz=[...jawne].sort((a,z)=>nr.get(a)-nr.get(z)).map(c=>`${nr.get(c)} = ${c}`).join(', ');
+ return`<div class="szyfr">${slowa}</div><p style="text-align:center">Odsłonięte litery: ${esc(klucz)}.</p>${l[1]?`<p style="text-align:center">${esc(l.slice(1).join(' '))}</p>`:''}${odpow(b,'Hasło: '+tekst)}`;
+}
+const para=(x,sep='=')=>{const i=x.lastIndexOf(sep);return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]};
+function zgadnij(b){
+ const l=linie(b.tresc).map(x=>para(x));
+ return l.map((x,i)=>`<div class="zad"><span>${i+1}. ${esc(x[0])}</span><i></i></div>`).join('')+odpow(b,l.map((x,i)=>`${i+1}. ${x[1]}`).join('   '));
+}
+function dopasuj(b){
+ const l=linie(b.tresc).map(x=>para(x)),n=l.length,idx=tasuj([...Array(n).keys()],los(b.id*443+9+b.ziarno*71));
+ const lit=i=>String.fromCharCode(65+i);
+ return`<div class="dop"><div>${l.map((x,i)=>`<div><span class="pole"></span> ${i+1}. ${esc(x[0])}</div>`).join('')}</div><div>${idx.map((k,i)=>`<div>${lit(i)}. ${esc(l[k][1])}</div>`).join('')}</div></div>`+odpow(b,l.map((x,i)=>`${i+1}${lit(idx.indexOf(i))}`).join('  '));
+}
+function pf(b){
+ const l=linie(b.tresc).map(x=>para(x));
+ return l.map((x,i)=>`<div class="zad"><span>${i+1}. ${esc(x[0])}</span><b class="pf"><u>P</u><u>F</u></b></div>`).join('')+odpow(b,l.map((x,i)=>`${i+1}${/^p/i.test(x[1])?'P':'F'}`).join('  '));
+}
+function test(b){
+ const q=linie(b.tresc).map(x=>x.split('|').map(y=>y.trim())).filter(x=>x.length>=3),n=q.length;
+ const a=Math.floor(n/3),c=Math.floor(2*n/3);
+ const rg=(x,y)=>x>y?'':x===y?`${x}`:`${x}–${y}`;
+ const prog=n>=4?[[rg(0,a),'Gość z listy rezerwowej'],[rg(a+1,c),'Znajomy z imprez'],[rg(c+1,n-1),'Przyjaciel domu'],[`${n}`,'Świadek roku']].filter(x=>x[0]):[];
+ return q.map((x,i)=>`<div class="tq"><b>${i+1}. ${esc(x[0])}</b><div>${x.slice(1,x.length>4?4:x.length).map((o,j)=>`<span>${String.fromCharCode(65+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')+`<div class="pyt"><span>Wasz wynik</span><b>…… / ${n}</b></div>`+prog.map(x=>`<div class="pyt"><span>${x[0]} pkt</span><b>${x[1]}</b></div>`).join('')+odpow(b,q.map((x,i)=>`${i+1}${(x[4]||'').toUpperCase()}`).join('  '));
+}
+function qrSvg(t){
+ try{const q=qrcode(0,'M');q.addData(t.replace(/[^\x00-\x7f]/g,c=>encodeURIComponent(c)),'Byte');q.make();const n=q.getModuleCount();let d='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+2} ${y+2}h1v1h-1z`;
+  return`<svg viewBox="0 0 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="Kod QR"><rect width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+ catch{return'<p>Adres jest za długi na kod QR.</p>'}
+}
+function qrBlok(b){
+ return`<div class="qrs">${linie(b.tresc).map(x=>{const [e,...u]=x.split(';'),url=u.join(';').trim();return url?`<div>${qrSvg(url)}${esc(e.trim())}</div>`:''}).join('')}</div>`;
+}
+function osobyBlok(b){
+ return`<div class="osoby">${linie(b.tresc).map(x=>{const [im,ro,...op]=x.split(';'),ini=[...(im||'').trim()].slice(0,2).join('').toLocaleUpperCase('pl');return`<div><span class="av">${esc(ini)}</span><b>${esc((im||'').trim())}</b><i>${esc((ro||'').trim())}</i><p>${ef(op.join(';').trim())}</p></div>`}).join('')}</div>`;
+}
+function spiewBlok(b){
+ return`<div class="spiew">${String(b.tresc||'').split('\n').map(x=>/^#\s*/.test(x)?`<h5>${esc(x.replace(/^#\s*/,''))}</h5>`:x.trim()?`<p>${ef(x)}</p>`:'<p class="odst"></p>').join('')}</div>`;
+}
+function kolko(b){
+ const n=b.szer==='pol'?4:10;
+ return`<div class="kolka">${Array(n).fill('<div class="kk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>').join('')}</div><p style="text-align:center">${ef(b.tresc)}</p>`;
+}
+function rozsyp(b){
+ const r=los(b.id*521+17+b.ziarno*67),l=linie(b.tresc).map(x=>{const [h,...o]=x.split(';');return{s:slowo(h),o:o.join(';').trim()}}).filter(x=>x.s.length>1);
+ const m=l.map(x=>{let a=[...x.s];for(let i=0;i<8;i++){a=tasuj([...x.s],r);if(a.join('')!==x.s||new Set(a).size<2)break}return a.join(' ')});
+ return l.map((x,i)=>`<div class="zad"><span>${i+1}. <b>${esc(m[i])}</b>${x.o?' ('+esc(x.o)+')':''}</span><i></i></div>`).join('')+odpow(b,l.map((x,i)=>`${i+1}. ${x.s}`).join('   '));
+}
+function trzez(b){
+ const l=linie(b.tresc);
+ return l.map(x=>`<div class="zad"><span><u class="cb"></u>${ef(x)}</span></div>`).join('')+`<div class="pyt"><span>Zaliczone zadania</span><b>…… / ${l.length}</b></div>`;
+}
+function blok(b){
+ const l=linie(b.tresc);let h='',brak=[];
+ if(b.typ==='art'||b.typ==='ogl')h=`<div class="tekst"><p>${ef(b.tresc)}</p></div>`;
+ if(b.typ==='foto')h=(b.img?`<img src="${b.img}" alt="" style="height:${b.wys}px">`:`<div style="height:${b.wys}px"><div class="foto-brak">Tu pojawi się zdjęcie</div></div>`)+`<p class="podpis" style="text-align:center">${ef(b.tresc)}</p>`;
+ if(b.typ==='wywiad')h=l.map((x,i)=>i%2?`<p style="margin-bottom:6px">${ef(x)}</p>`:`<p><b>${ef(x)}</b></p>`).join('');
+ if(b.typ==='plan')h=l.map(x=>{const m=x.match(/^(\S+)\s+(.*)$/)||['',x,''];return`<div class="linia-p"><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>`}).join('');
+ if(b.typ==='kto')h=l.map(x=>{const [q,...a]=x.split('=');return`<div class="pyt"><span>${esc(q.trim())}</span><b>${esc(a.join('=').trim())}</b></div>`}).join('');
+ if(b.typ==='os')h=`<div class="os">${l.map(x=>{const [d,...o]=x.split(';');return o.length?`<div><b>${esc(d.trim())}</b><span>${esc(o.join(';').trim())}</span></div>`:`<div><b></b><span>${esc(x)}</span></div>`}).join('')}</div>`;
+ if(b.typ==='info')h=l.map(x=>{const i=x.indexOf(':');return`<div class="pyt"><span>${esc(i<0?x:x.slice(0,i).trim())}</span><b>${esc(i<0?'':x.slice(i+1).trim())}</b></div>`}).join('');
+ if(b.typ==='zycz')h=`<p style="text-align:center">${ef(b.tresc)}</p><div class="linie-wpis"><i></i><i></i><i></i><i></i><i></i></div>`;
+ if(b.typ==='kron')h=`<div class="tekst"><p>${ef(b.tresc)}</p></div>`;
+ if(b.typ==='qr')h=qrBlok(b);
+ if(b.typ==='dojazd')h=l.map(x=>{const i=x.indexOf(':');return`<div class="pyt"><span style="white-space:nowrap">${ef(i<0?x:x.slice(0,i).trim())}</span><b>${ef(i<0?'':x.slice(i+1).trim())}</b></div>`}).join('');
+ if(b.typ==='osoby')h=osobyBlok(b);
+ if(b.typ==='spiew')h=spiewBlok(b);
+ if(b.typ==='kolko')h=kolko(b);
+ if(b.typ==='rozsyp')h=rozsyp(b);
+ if(b.typ==='trzez')h=trzez(b);
+ if(b.typ==='szyfr')h=szyfr(b);
+ if(b.typ==='przys'||b.typ==='piosenka')h=zgadnij(b);
+ if(b.typ==='dop')h=dopasuj(b);
+ if(b.typ==='pf')h=pf(b);
+ if(b.typ==='test')h=test(b);
+ if(b.typ==='menu')h=`<p style="text-align:center">${ef(l.join('\n'))}</p>`;
+ if(b.typ==='licz')h=`<div class="liczby">${l.map(x=>{const [n,...o]=x.split(';');return`<div><big>${esc(n)}</big>${esc(o.join(';').trim())}</div>`}).join('')}</div>`;
+ if(b.typ==='pogoda')h=l.map(x=>{const [z,...w]=x.split(':');return`<p><b>${esc(z)}:</b> ${ef(w.join(':').trim())}</p>`}).join('');
+ if(b.typ==='bingo')h=bingo(b);
+ if(b.typ==='sudoku'||b.typ==='labirynt')h=(b.typ==='sudoku'?sudoku(b):labirynt(b))+`<p style="text-align:center">${esc(b.tresc)}</p>`;
+ if(b.typ==='horo')h=`<div class="hasla">${l.map(x=>{const [z,...w]=x.split(':');return`<div><b>${esc(z)}:</b> ${esc(w.join(':').trim())}</div>`}).join('')}</div>`;
+ if(b.typ==='krzyz')({html:h,brak}=krzyzowka(b));
+ if(b.typ==='wykr')({html:h,brak}=wykreslanka(b));
+ return{html:`<div class="r ${b.szer==='pol'?'':'pelna'}" data-b="${b.id}">${b.tytul?`<h4>${esc(b.tytul)}</h4>`:''}${h}</div>`,brak};
+}
+const dataTxt=()=>{const v=$('#data').value;return v?new Date(v+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):''};
+function tytulStyl(){
+ const f=FT[S.tf]||FT[''],fam=f[1]==='var(--nag)'?(S.cn?FT[S.cn][1]:"'Gloock',Georgia,serif"):f[1];
+ let txt=S.tytul||'';if(S.tw==='wers')txt=txt.toLocaleUpperCase('pl');if(S.to==='gwiazdki')txt=`✦ ${txt} ✦`;
+ const c=tytulStyl.c||(tytulStyl.c=document.createElement('canvas').getContext('2d'));
+ c.font=`${f[2]} 100px ${fam}`;let w=c.measureText(txt).width+txt.length*S.tl;if(S.tw==='kap')w*=1.15;
+ const dost=S.to==='ramka'?665:710,sig=[S.tf,S.tw,S.to,S.tl,S.tytul,S.cn].join('|');if(sig!==tytulStyl.s){tytulStyl.s=sig;tytulStyl.k=1}
+ const rozm=Math.max(14,Math.min(120,dost/Math.max(w,1)*100))*S.ts/100*(tytulStyl.k||1);
+ const z=tytulStyl.z||(tytulStyl.z=new Set()),k=fam+f[2];
+ if(!z.has(k)){z.add(k);try{document.fonts.load(`${f[2]} 40px ${fam}`,txt||'A').then(()=>{tytulStyl.k=1;rysuj()},()=>{})}catch{}}
+ return{txt,css:`font-family:${f[1]==='var(--nag)'?'var(--nag)':f[1]};font-weight:${f[2]};font-size:${rozm.toFixed(1)}px;letter-spacing:${S.tl/100}em;text-align:${S.ta};${S.tw==='kap'?'font-variant:small-caps;':''}${KOL[S.tk][1]?'color:'+KOL[S.tk][1]+';':''}`};
+}
+function strony(){
+ const brak=[],tyt=tytulStyl(),stylS=(S.cn?`--nag:${FT[S.cn][1]};`:'')+(S.ct?`font-family:${CT[S.ct][1]};`:'');
+ const html=[...Array(S.ile).keys()].map(n=>{
+  const tresc=S.bloki.filter(b=>b.str===n).map(b=>{const r=blok(b);if(r.brak.length)brak.push(`Nie zmieściły się w siatce: ${r.brak.join(', ')}.`);return r.html}).join('');
+    const gora=n?`<div class="zywa"><span>${esc(S.tytul)}</span><span>strona ${n+1}</span></div>`:`<div class="winieta ${S.to}" style="${tyt.css}">${esc(tyt.txt)}</div><div class="listwa"><span>${esc(S.l1)}</span><span>${dataTxt()}</span><span>${esc(S.l3)}</span></div><div class="naglowek">${esc(S.i1)} i ${esc(S.i2)} mówią „tak”</div>`;
+  return`<div class="strona ${S.styl}${S.bw?' bw':''}" lang="pl" style="${stylS}">${gora}<div class="tresc"><div class="siatka">${tresc}</div></div>${n===S.ile-1?'<div class="stopka">Dziękujemy, że jesteście z nami</div>':''}</div>`});
+ return{html,brak};
+}
+function rysuj(){
+ const a=$('#g-arkusze'),{html,brak}=strony();
+ a.innerHTML=html.join('');
+ const w0=a.querySelector('.winieta');
+ if(w0&&!rysuj.p&&w0.scrollWidth>w0.clientWidth+1){tytulStyl.k=(tytulStyl.k||1)*w0.clientWidth/w0.scrollWidth*.995;rysuj.p=1;try{rysuj()}finally{rysuj.p=0}return}
+ const z=Math.min(1,a.clientWidth/794)||1;
+ a.querySelectorAll('.strona').forEach((s,i)=>{
+  const t=s.querySelector('.tresc'),g=t.firstElementChild;
+  const miesci=k=>{g.style.zoom=k;return g.getBoundingClientRect().height<=t.getBoundingClientRect().height+1&&g.scrollWidth<=g.clientWidth+1};
+  if(t.clientHeight){
+   let k=1;
+   if(S.auto){let od=.75,dno=1.4;for(let n=0;n<7;n++){const m=(od+dno)/2;miesci(m)?od=m:dno=m}k=od}
+   if(!miesci(k))brak.unshift(`Strona ${i+1}: treść się nie mieści. Skróćcie tekst, zmniejszcie zdjęcie albo przenieście rubrykę.`);
+  }
+  s.style.zoom=z});
+ $('#g-info').className=brak.length?'uwaga':'maly';
+ $('#g-info').textContent=brak.length?brak.join(' '):'Plik do druku otwórzcie w przeglądarce i kliknijcie „Drukuj”. Możecie też zapisać go tam jako PDF.';
+ try{localStorage.setItem(KLUCZ,JSON.stringify(S))}catch{}
+}
+function panel(otwarta){
+ $('#g-str').innerHTML=[...Array(S.ile).keys()].map(k=>k+1).map(n=>`<button type="button" data-s="${n-1}" aria-pressed="${S.strona===n-1}">Strona ${n}</button>`).join('');
+ $('#g-rubryki').innerHTML=S.bloki.filter(b=>b.str===S.strona).map(b=>`<details class="rubryka" data-id="${b.id}" ${b.id===otwarta?'open':''}><summary>${esc(TYPY[b.typ][0])}${b.tytul&&b.tytul!==TYPY[b.typ][0]?': '+esc(b.tytul):''}</summary><div class="w-sr">
+ <label>Nagłówek<input data-p="tytul" value="${esc(b.tytul)}"></label>
+ <label>${TYPY[b.typ][2]}<textarea data-p="tresc" rows="${b.typ==='foto'?2:6}">${esc(b.tresc)}</textarea></label>
+ ${b.typ==='foto'?`<label>Zdjęcie<input type="file" data-p="img" accept="image/*"></label><label>Wysokość zdjęcia<input type="range" data-p="wys" min="120" max="700" value="${b.wys}"></label>`:''}
+ ${['krzyz','szyfr','przys','piosenka','dop','pf','test','rozsyp'].includes(b.typ)?`<label class="ch"><input type="checkbox" data-p="odp" ${b.odp?'checked':''}>Dodaj rozwiązanie do góry nogami</label>`:''}
+ <div class="male">${['krzyz','wykr','bingo','sudoku','labirynt','rozsyp'].includes(b.typ)?'<button type="button" data-a="los">Ułóż inaczej</button>':''}${['art','ogl','kron','wywiad','zycz','menu','pogoda','osoby','spiew','foto','dojazd','trzez'].includes(b.typ)?'<button type="button" data-a="b" title="Pogrubij zaznaczony tekst"><b>B</b></button><button type="button" data-a="i" title="Pochyl zaznaczony tekst"><i>I</i></button>':''}<button type="button" data-a="gora">Wyżej</button><button type="button" data-a="dol">Niżej</button><button type="button" data-a="szer">${b.szer==='pol'?'Na całą szerokość':'Na pół strony'}</button>
+ <select data-p="str" aria-label="Przenieś na stronę">${[...Array(S.ile).keys()].map(n=>`<option value="${n}" ${n===b.str?'selected':''}>Strona ${n+1}</option>`).join('')}</select><button type="button" data-a="usun">Usuń</button></div></div></details>`).join('')||'<p class="maly">Ta strona jest pusta. Dodajcie rubrykę poniżej.</p>';
+}
+function pola(){$('#g-auto').checked=S.auto;$('#g-bw').checked=S.bw;['i1','i2','tytul','styl','format','ile',...NAP].forEach(k=>$('#g-'+k).value=S[k])}
+const znajdz=el=>S.bloki.find(b=>b.id===+el.closest('[data-id]').dataset.id);
+['i1','i2','tytul','styl','format'].forEach(k=>$('#g-'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='i1'||k==='i2'){$('#'+k).value=S[k];teksty()}rysuj()}));
+['i1','i2'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;pola();rysuj()}));
+$('#data').addEventListener('input',rysuj);
+NAP.forEach(k=>$('#g-'+k).addEventListener('input',e=>{S[k]=(k==='ts'||k==='tl')?+e.target.value:e.target.value;rysuj()}));
+$('#g-ile').addEventListener('change',e=>{S.ile=+e.target.value;S.bloki.forEach(b=>{if(b.str>=S.ile)b.str=S.ile-1});S.strona=Math.min(S.strona,S.ile-1);panel();rysuj()});
+$('#g-str').onclick=e=>{if(e.target.dataset.s){S.strona=+e.target.dataset.s;panel()}};
+$('#g-rubryki').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p||p==='img'||p==='str')return;const b=znajdz(e.target);b[p]=p==='odp'?e.target.checked:p==='wys'?+e.target.value:e.target.value;rysuj()});
+$('#g-rubryki').addEventListener('change',async e=>{
+ const p=e.target.dataset.p;
+ if(p==='str'){znajdz(e.target).str=+e.target.value;panel();rysuj()}
+ if(p==='img'&&e.target.files[0]){const b=znajdz(e.target);try{const i=await createImageBitmap(e.target.files[0]),k=Math.min(1,1800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);b.img=c.toDataURL('image/jpeg',.88);rysuj()}catch{$('#g-info').textContent='Nie udało się otworzyć zdjęcia. Wybierzcie plik JPG lub PNG.'}}
+});
+$('#g-rubryki').addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;const b=znajdz(e.target),i=S.bloki.indexOf(b);
+ if(a==='b'||a==='i'){const ta=e.target.closest('.w-sr').querySelector('textarea'),m=a==='b'?'**':'*',x=ta.selectionStart,y=ta.selectionEnd;if(x===y){$('#g-info').textContent='Zaznaczcie najpierw fragment tekstu w polu rubryki.';return}ta.value=ta.value.slice(0,x)+m+ta.value.slice(x,y)+m+ta.value.slice(y);b.tresc=ta.value;ta.setSelectionRange(x,y+2*m.length);ta.focus();rysuj();return}
+ if(a==='los')b.ziarno++;
+ if(a==='usun')S.bloki.splice(i,1);
+ if(a==='szer')b.szer=b.szer==='pol'?'pelna':'pol';
+ if(a==='gora'||a==='dol'){const k=a==='gora'?-1:1;let j=i+k;while(S.bloki[j]&&S.bloki[j].str!==b.str)j+=k;if(S.bloki[j])[S.bloki[i],S.bloki[j]]=[S.bloki[j],S.bloki[i]]}
+ panel(b.id);rysuj();
+});
+$('#g-arkusze').onclick=e=>{const el=e.target.closest('[data-b]');if(!el)return;const b=S.bloki.find(x=>x.id===+el.dataset.b);S.strona=b.str;panel(b.id);const d=document.querySelector(`#g-rubryki [data-id="${b.id}"]`);d.scrollIntoView({block:'center',behavior:'smooth'});d.querySelector('input,textarea').focus({preventScroll:true})};
+$('#g-auto').onchange=e=>{S.auto=e.target.checked;rysuj()};
+$('#g-bw').onchange=e=>{S.bw=e.target.checked;rysuj()};
+$('#g-dodaj').innerHTML='<option value="">Wybierz rubrykę</option>'+Object.entries(TYPY).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('#g-dodaj').onchange=e=>{if(!e.target.value)return;const b=nowa(e.target.value,S.strona);S.bloki.push(b);e.target.value='';panel(b.id);rysuj()};
+
+let pewny=0;
+$('#g-generuj').onclick=e=>{
+ const btn=e.target;
+ if(!pewny){btn.textContent='Kliknij ponownie, aby zastąpić rubryki';pewny=setTimeout(()=>{pewny=0;btn.textContent='Złóż gazetkę'},4000);return}
+ clearTimeout(pewny);pewny=0;btn.textContent='Złóż gazetkę';
+ const q={};all('[data-q]').forEach(i=>q[i.dataset.q]=i.value.trim());
+ const zdj=S.bloki.filter(b=>b.typ==='foto'&&b.img).map(b=>b.img),para=`${S.i1} i ${S.i2}`;
+ const zd=x=>x&&(/[.!?…]$/.test(x)?x:x+'.');
+ const nb=[];const d=(typ,str,szer,extra)=>nb.push(nowa(typ,str,szer,extra));
+ d('foto',0,'pelna',{wys:430,tresc:para,img:zdj[0]||''});
+ d('art',0,'pelna',{tresc:[`Redakcja potwierdza: ${para} biorą ślub.`,q.gdzie&&`Miejsce, w którym wszystko się zaczęło: ${zd(q.gdzie)}`,zd(q.historia)].filter(Boolean).join('\n\n')});
+ const wyw=[['Pierwsza randka?',q.randka],['Co Was w sobie rozśmiesza?',q.smiech],['Wasza piosenka?',q.piosenka],['Wymarzony kierunek?',q.podroz]].filter(x=>x[1]);
+ if(wyw.length)d('wywiad',1,'pelna',{tytul:'Młodzi odpowiadają',tresc:wyw.map(x=>x[0]+'\n'+x[1].replace(/\n/g,' ')).join('\n')});
+ if(q.zareczyny)d('art',1,'pelna',{tytul:'Zaręczyny',tresc:q.zareczyny});
+ const slub=$('#data').value,dni=q.odkiedy&&slub?Math.round((new Date(slub)-new Date(q.odkiedy))/864e5):0;
+ if(dni>0)d('licz',1,'pelna',{tresc:`${dni}; dni razem w dniu ślubu\n${Math.floor(dni/7)}; wspólnych weekendów\n${Math.max(1,Math.floor(dni/30.44))}; miesięcy we dwoje`});
+ d('kto',1,'pol',{tresc:`Dłużej się szykuje = ${S.i1}\nLepiej gotuje = ${S.i2}\nPierwsze zasypia = Oboje\nGubi klucze = ${S.i1}`});
+ d('foto',1,'pol',{wys:220,tresc:'Z domowego archiwum',img:zdj[1]||''});
+ const hasla=[[q.danie,'Ulubione danie Młodych'],[q.podroz,'Tam chcą pojechać'],[q.pupil,'Czworonożny domownik'],['OBRĄCZKI','Dziś trafią na palce'],['TOAST','Wznosi go świadek'],['WELON','Biały i długi'],['TANIEC','Pierwszy należy do Młodych'],['BUKIET','Poleci przez salę']].filter(x=>x[0]&&slowo(x[0]).length>1);
+ d('krzyz',2,'pelna',{odp:true,tresc:hasla.map(x=>slowo(x[0])+'; '+x[1]).join('\n')});
+ d('bingo',2,'pelna');d('horo',3,'pelna');d('pogoda',3,'pol');d('plan',3,'pol');d('labirynt',3,'pelna');
+ if(S.ile===8){
+  const r0=q.odkiedy?q.odkiedy.slice(0,4):'Kiedyś',r1=slub?slub.slice(0,4):'Dziś';
+  d('os',4,'pelna',{tresc:`${r0}; Pierwsze spotkanie\nPotem; Pierwsze wspólne wakacje\n${q.zareczyny?'Potem; Zaręczyny\n':''}${r1}; Ślub`});
+  d('dojazd',4,'pol');d('menu',4,'pol');d('zycz',4,'pelna');
+  d('wykr',5,'pol');d('sudoku',5,'pol');d('kron',5,'pelna');
+  d('foto',6,'pelna',{wys:420,tresc:'Z domowego archiwum',img:zdj[2]||''});d('licz',6,'pelna',{tresc:'1; wielki dzień\n2; obrączki\n100; życzeń na tym stole'});
+  d('ogl',7,'pelna');d('zycz',7,'pelna',{tytul:'Podpisy gości',tresc:'Miejsce na podpisy i krótkie życzenia.'});
+ }
+ S.bloki=nb;S.strona=0;$('#g-ankieta').open=false;panel();rysuj();
+ $('#g-arkusze').scrollIntoView({behavior:'smooth'});
+};
+let pobieranie=null;
+if(window.claude?.use)window.claude.use('downloads').then(d=>pobieranie=d);
+async function zapisz(filename,data,typ){
+ try{
+  if(pobieranie)await pobieranie.save({filename,data});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:typ}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ }catch(e){$('#g-info').className='uwaga';$('#g-info').textContent=e.code==='declined'?'Pobieranie anulowane.':'Nie udało się pobrać pliku. Otwórzcie stronę w przeglądarce na komputerze i spróbujcie ponownie.'}
+}
+const FONTY=`<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400&family=Playfair+Display:wght@900&family=Abril+Fatface&family=Old+Standard+TT:wght@400;700&family=UnifrakturMaguntia&family=Bodoni+Moda:wght@800&family=Alfa+Slab+One&family=Bebas+Neue&family=Oswald:wght@600&family=Yeseva+One&family=Lobster&family=Pacifico&family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">`;
+$('#g-druk').onclick=()=>{
+ rysuj();
+ const a3=S.format==='A3';
+ const doc=`<!DOCTYPE html><html lang="pl"><meta charset="utf-8"><title>${esc(S.tytul)}</title><link href="https://fonts.googleapis.com/css2?family=Gloock&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;600&family=Playfair+Display:wght@900&family=Abril+Fatface&family=Old+Standard+TT:wght@400;700&family=UnifrakturMaguntia&family=Bodoni+Moda:wght@800&family=Alfa+Slab+One&family=Bebas+Neue&family=Oswald:wght@600&family=Yeseva+One&family=Lobster&family=Pacifico&family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet"><style>${$('#gzcss').textContent}
+@page{size:${S.format};margin:0}body{margin:0;background:#777;-webkit-print-color-adjust:exact;print-color-adjust:exact}.strona{margin:16px auto;zoom:${a3?1.414:1};break-after:page}
+button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 20px;cursor:pointer}@media print{body{background:none}button{display:none}.strona{margin:0}}</style><body><button onclick="print()">Drukuj</button>${[...$('#g-arkusze').children].map(x=>{const c=x.cloneNode(true);c.style.zoom='';return c.outerHTML}).join('')}</body></html>`;
+ zapisz('gazetka-weselna.html',doc,'text/html');
+};
+(()=>{
+ const box=$('#g-szab');let uz=-1,zegar=0;
+ const rys=()=>box.innerHTML=SZAB.map((t,i)=>`<button type="button" data-i="${i}" ${uz===i?'data-uz':''}><b>${esc(uz===i?'Kliknij ponownie, aby zastąpić rubryki':t.n)}</b><span>${esc(t.o)}</span></button>`).join('');
+ rys();
+ box.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;const i=+bt.dataset.i;
+  if(uz!==i){uz=i;clearTimeout(zegar);zegar=setTimeout(()=>{uz=-1;rys()},4000);rys();return}
+  clearTimeout(zegar);uz=-1;
+  const t=SZAB[i],zdj=S.bloki.filter(b=>b.typ==='foto'&&b.img).map(b=>b.img);
+  S.tytul=t.tytul;S.styl=t.styl;S.ile=t.ile;Object.assign(S,NAPDOM,t.nap);S.bloki=t.b();S.strona=0;
+  S.bloki.filter(b=>b.typ==='foto').forEach((b,k)=>{if(zdj[k])b.img=zdj[k]});
+  pola();panel();rysuj();rys();$('#g-arkusze').scrollIntoView({behavior:'smooth'});
+ };
+})();
+$('#g-bro').onclick=()=>{
+ rysuj();
+ const st=[...$('#g-arkusze').children].map(x=>{const c=x.cloneNode(true);c.style.zoom='';return c.outerHTML}),n=st.length,ark=[];
+ for(let k=0;k<n/4;k++){ark.push([st[n-1-2*k],st[2*k]]);ark.push([st[2*k+1],st[n-2-2*k]])}
+ const doc=`<!DOCTYPE html><html lang="pl"><meta charset="utf-8"><title>${esc(S.tytul)}, broszura</title>${FONTY}<style>${$('#gzcss').textContent}
+@page{size:A3 landscape;margin:0}body{margin:0;background:#777;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ark{width:1588px;height:1122px;display:flex;position:relative;margin:16px auto;background:#fff;break-after:page;overflow:hidden}.ark .strona{flex:none}.ark::before,.ark::after{content:"";position:absolute;left:794px;width:0;height:10px;border-left:1px solid #000}.ark::before{top:0}.ark::after{bottom:0}
+button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 20px;cursor:pointer}p.wsk{position:fixed;top:64px;right:12px;width:260px;margin:0;background:#fff;padding:10px;font:14px/1.4 system-ui}@media print{body{background:none}button,p.wsk{display:none}.ark{margin:0}}</style><body><button onclick="print()">Drukuj</button><p class="wsk">Drukuj na A3, poziomo, dwustronnie, z odwracaniem względem krótszej krawędzi. Złóż arkusze na pół po kreskach u góry i na dole.</p>${ark.map(a=>`<div class="ark">${a.join('')}</div>`).join('')}</body></html>`;
+ zapisz('gazetka-broszura-A3.html',doc,'text/html');
+};
+$('#g-zapisz').onclick=()=>zapisz('gazetka-projekt.json',JSON.stringify(S),'application/json');
+$('#g-wczytaj').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!poprawny(p))throw 0;przyjmij(p);pola();$('#i1').value=S.i1;$('#i2').value=S.i2;teksty();panel();rysuj()}catch{$('#g-info').className='uwaga';$('#g-info').textContent='To nie jest projekt gazetki. Wybierzcie plik zapisany przyciskiem „Zapisz projekt”.'}e.target.value=''};
+
+pola();$('#i1').value=S.i1;$('#i2').value=S.i2;teksty();panel();
+const pokaz=()=>{if(location.hash==='#gazetka'){rysuj();document.fonts.ready.then(rysuj)}};
+addEventListener('hashchange',pokaz);addEventListener('resize',pokaz);setTimeout(pokaz);
+})();
+</script>
+<script>
+(()=>{
+ const sel=document.querySelector('#motyw'),M=['','retro','granat','roz'];
+ const ust=v=>{v=M.includes(v)?v:'';if(v)document.body.dataset.motyw=v;else delete document.body.dataset.motyw;sel.value=v;try{localStorage.setItem('motyw',v)}catch{}};
+ let v='';try{v=localStorage.getItem('motyw')||''}catch{}
+ ust(v);sel.addEventListener('change',e=>ust(e.target.value));
+})();
+</script>
+</body>
+</html>
