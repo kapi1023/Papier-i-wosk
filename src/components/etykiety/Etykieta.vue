@@ -26,6 +26,6 @@ useDopasuj(() => el.value?.querySelectorAll('.im').forEach(dopasujZmniejsz), () 
     <span class="im">{{ napis ?? napisyEt[0] }}</span>
     <span v-if="E.imiona" class="pod">{{ opis.a }} &amp; {{ opis.b }}</span>
     <span v-if="E.data" class="pod">{{ opis.dk }}</span>
-    <span v-if="E.dopisek" class="pod dop">{{ E.dopisek }}</span>
+    <span v-if="E.dopisek" class="pod ety-dop">{{ E.dopisek }}</span>
   </div>
 </template>

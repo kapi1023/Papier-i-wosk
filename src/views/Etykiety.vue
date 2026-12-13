@@ -101,10 +101,7 @@ function doWyceny() {
         <label class="ch"><input type="checkbox" v-model="E.data">Data ślubu</label>
         <label>Ile etykiet<input type="number" min="0" v-model="E.ilosc" :placeholder="'automatycznie: ' + iloscEt"></label>
         <Ozdobniki :w="E.wyglad" :e="k" />
-        <details class="wiecej">
-          <summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary>
-          <Wyglad :w="E.wyglad" :bez-tla="E.folia === 'prz'" />
-        </details>
+        <Wyglad :w="E.wyglad" :bez-tla="E.folia === 'prz'" />
       </div>
     </div>
 
@@ -118,10 +115,7 @@ function doWyceny() {
         <label>Napis nad inicjałami<input v-model="D.tresci.nak" maxlength="30"></label>
         <label>Ile naklejek<input type="number" min="0" v-model="D.ilosci.nak" :placeholder="'automatycznie: ' + ilosci.nak"></label>
         <Ozdobniki :w="D.wyglad.nak" :e="EL.nak" />
-        <details class="wiecej">
-          <summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary>
-          <Wyglad :w="D.wyglad.nak" />
-        </details>
+        <Wyglad :w="D.wyglad.nak" />
       </div>
     </div>
 

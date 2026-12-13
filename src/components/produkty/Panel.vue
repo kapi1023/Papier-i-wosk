@@ -14,5 +14,5 @@ const ustaw = k => Object.assign(p.w, wygladDom(k), { skala: p.w.skala })
     <button v-for="(_, s) in PRESETY" :key="s" type="button" class="styl" :aria-pressed="w.preset === s" @click="ustaw(s)"><i :style="{ background: STYLE[s][1] }"></i>{{ STYLE[s][0] }}</button>
   </fieldset>
   <Ozdobniki :w="w" :e="r" />
-  <details class="wiecej"><summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary><Wyglad :w="w" /></details>
+  <Wyglad :w="w" />
 </template>

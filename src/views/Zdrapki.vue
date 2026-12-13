@@ -108,7 +108,7 @@ function doWyceny() { zabawyDoWyceny(); router.push('/wycena') }
           <button v-for="(p, s) in PRESETY" :key="s" type="button" class="styl" :aria-pressed="Z.wyglad.zdr.preset === s" @click="ustawPreset('zdr', s)"><i :style="{ background: STYLE[s][1] }"></i>{{ STYLE[s][0] }}</button>
         </fieldset>
         <Ozdobniki :w="Z.wyglad.zdr" :e="ROZ.zdr" />
-        <details class="wiecej"><summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary><Wyglad :w="Z.wyglad.zdr" /></details>
+        <Wyglad :w="Z.wyglad.zdr" />
       </div>
     </div>
 
@@ -141,7 +141,7 @@ function doWyceny() { zabawyDoWyceny(); router.push('/wycena') }
           <button v-for="(p, s) in PRESETY" :key="s" type="button" class="styl" :aria-pressed="Z.wyglad.qui.preset === s" @click="ustawPreset('qui', s)"><i :style="{ background: STYLE[s][1] }"></i>{{ STYLE[s][0] }}</button>
         </fieldset>
         <Ozdobniki :w="Z.wyglad.qui" :e="ROZ.qui" />
-        <details class="wiecej"><summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary><Wyglad :w="Z.wyglad.qui" /></details>
+        <Wyglad :w="Z.wyglad.qui" />
       </div>
     </div>
 

@@ -15,6 +15,8 @@ import Poradnik from './views/poradnik/Poradnik.vue'
 import KiedyZaproszenia from './views/poradnik/KiedyZaproszenia.vue'
 import OdmianaNazwisk from './views/poradnik/OdmianaNazwisk.vue'
 import IleWodki from './views/poradnik/IleWodki.vue'
+import Porada from './views/poradnik/Porada.vue'
+import { PORADY } from './data/porady.js'
 import ONas from './views/ONas.vue'
 import Pytania from './views/Pytania.vue'
 import Kontakt from './views/Kontakt.vue'
@@ -44,6 +46,7 @@ export const router = createRouter({
     r('/poradnik/kiedy-zaproszenia', KiedyZaproszenia, 'Kiedy wręczyć zaproszenia'),
     r('/poradnik/odmiana-nazwisk', OdmianaNazwisk, 'Odmiana nazwisk'),
     r('/poradnik/ile-wodki', IleWodki, 'Ile alkoholu na wesele'),
+    ...PORADY.map(p => r('/poradnik/' + p.s, Porada, p.t)),
     r('/o-nas', ONas, 'O nas'),
     r('/pytania', Pytania, 'Pytania'),
     r('/kontakt', Kontakt, 'Kontakt'),

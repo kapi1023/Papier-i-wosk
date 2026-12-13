@@ -180,10 +180,7 @@ async function wczytajPlik(e) {
             <p class="maly">Puste pole: jedna naklejka na gościa.</p>
           </template>
           <Ozdobniki :w="D.wyglad[typ]" :e="EL[typ]" :wszystkim="() => TYPY_EL.forEach(t => { D.wyglad[t].oz = D.wyglad[typ].oz })" />
-          <details class="wiecej">
-            <summary>Więcej opcji wyglądu: czcionki, kolory, wielkość</summary>
-            <Wyglad :w="D.wyglad[typ]" :wszystkim="() => wygladDlaWszystkich(typ)" />
-          </details>
+          <Wyglad :w="D.wyglad[typ]" :wszystkim="() => wygladDlaWszystkich(typ)" />
         </div>
       </div>
       <div class="nawig">
@@ -261,7 +258,7 @@ async function wczytajPlik(e) {
 .przegl button{width:36px;height:36px;border-radius:50%;border:1px solid #aab4ae;background:var(--bialy);cursor:pointer;font-size:1.3rem;line-height:1}
 .wiecej{border:1px solid var(--linia);border-radius:4px;padding:0 14px;max-width:none;margin-top:8px}
 .wiecej summary{font-weight:700;padding:12px 0}
-.wiecej>.panel{padding-bottom:14px}
+.wiecej>.panel,.wiecej[open]{padding-bottom:14px}
 .lnk{background:none;border:0;padding:0;color:var(--lak);text-decoration:underline;cursor:pointer;font:inherit;display:inline}
 .uwaga .lnk{font-weight:700}
 .k3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}

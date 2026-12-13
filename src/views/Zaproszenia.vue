@@ -26,7 +26,10 @@ button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 2
 <body><button onclick="print()">Drukuj</button><div class="a5 s-${stan.styl}">${k.outerHTML}</div></body></html>`
   pobierz(`zaproszenie-${opis.value.a}-${opis.value.b}.html`.toLowerCase().replace(/\s+/g, '-'), html, 'text/html')
 }
-const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v } }
+const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v }, get ka() { return stan.ka || undefined } }
+// Kolor z wybranego stylu, gdy nie ustawiono własnego (dla <input type=color>)
+const STYL_KOL = { euk: ['#1f3a30', '#6f8f7d'], sto: ['#33210f', '#5f4325'], min: ['#141414', '#141414'], noc: ['#f1e6c8', '#c9a655'] }
+const kolory = computed(() => ({ '--ki': stan.ki || null, '--ka': stan.ka || null }))
 useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 </script>
 
@@ -51,11 +54,16 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
       <fieldset class="style-w"><legend>Styl kompletu</legend>
         <button v-for="([n, c], k) in STYLE" :key="k" type="button" class="styl" :aria-pressed="stan.styl === k" @click="stan.styl = k"><i :style="{ background: c }"></i>{{ n }}</button>
       </fieldset>
+      <fieldset class="kolory zap-kol"><legend>Kolory</legend>
+        <label>Tekst<input type="color" :value="stan.ki || STYL_KOL[stan.styl][0]" @input="stan.ki = $event.target.value"></label>
+        <label>Ozdoby i wstążka<input type="color" :value="stan.ka || STYL_KOL[stan.styl][1]" @input="stan.ka = $event.target.value"></label>
+        <button v-if="stan.ki || stan.ka" type="button" class="lnk" @click="stan.ki = stan.ka = ''">Kolory ze stylu</button>
+      </fieldset>
       <div :class="'s-' + stan.styl"><Ozdobniki :w="wybOz" :e="KARTKA" ze-stylu /></div>
     </div>
     <div :class="'s-' + stan.styl">
       <div class="mata">
-        <div ref="kartka" class="kartka zapr">
+        <div ref="kartka" class="kartka zapr" :style="kolory">
           <svg class="orn" :viewBox="stan.oz === 'styl' ? '0 0 500 720' : `0 0 ${KARTKA.w} ${KARTKA.h}`" aria-hidden="true" v-html="orn"></svg>
           <p>Z radością zapraszamy na nasz ślub</p>
           <p class="im"><span ref="fit">{{ opis.a }} i {{ opis.b }}</span></p>
@@ -88,6 +96,8 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
 .prezenty button span{font-size:1.3rem}
 .prezenty button[aria-pressed=true]{border-color:var(--tusz);box-shadow:inset 0 0 0 1px var(--tusz);font-weight:700}
 .wl{display:block;margin-top:10px}
+.zap-kol{border:0;padding:0;margin:20px 0 0;align-items:flex-end;flex-wrap:wrap}
+.zap-kol legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
 .style-w{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:20px 0 0}
 .style-w legend{font-weight:700;font-size:.9rem;margin-bottom:6px;padding:0}
 .styl{border:1px solid #aab4ae;background:var(--bialy);border-radius:3px;padding:7px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
