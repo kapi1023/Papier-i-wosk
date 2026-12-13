@@ -5,7 +5,7 @@ const INFO = [['/o-nas', 'O pracowni'], ['/jak-zamowic', 'Jak zamówić'], ['/py
 
 <template>
   <footer><div class="w">
-    <span class="marka"><i></i>Pracownia Lakowa</span>
+    <span class="marka"><i></i>Papier i Wosk</span>
     <span>
       <template v-for="(u, n) in LINKI" :key="n">
         <a v-if="u" :href="u" target="_blank" rel="noopener" class="sp">{{ n }}</a>

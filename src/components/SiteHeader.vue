@@ -15,7 +15,7 @@ watch(motyw, v => {
 
 <template>
   <header><div class="w">
-    <RouterLink to="/" class="marka"><i></i>Pracownia Lakowa</RouterLink>
+    <RouterLink to="/" class="marka"><i></i>Papier i Wosk</RouterLink>
     <label class="motyw">Wygląd
       <select v-model="motyw" aria-label="Wygląd strony">
         <option v-for="[v, n] in MOTYWY" :key="v" :value="v">{{ n }}</option>

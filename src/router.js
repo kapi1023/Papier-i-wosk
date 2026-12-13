@@ -47,4 +47,4 @@ export const router = createRouter({
   scrollBehavior: () => ({ top: 0 })
 })
 
-router.afterEach(to => { document.title = to.meta.t ? to.meta.t + ' | Pracownia Lakowa' : 'Pracownia Lakowa' })
+router.afterEach(to => { document.title = to.meta.t ? to.meta.t + ' | Papier i Wosk' : 'Papier i Wosk' })

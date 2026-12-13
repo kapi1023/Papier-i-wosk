@@ -28,8 +28,22 @@ export const opis = computed(() => {
   }
 })
 
-export const nazwiska = computed(() => stan.lista.split(/\r?\n/)
-  .map(l => l.split(/[;,\t]/).map(c => c.replace(/"/g, '').trim()).filter(Boolean).join(' ')).filter(Boolean))
+// Wiersz listy: „Anna Nowak” albo „Anna Nowak; 4” (ostatnia kolumna liczbowa = numer stołu)
+function wiersz(l) {
+  const k = l.split(/[;,\t]/).map(c => c.replace(/"/g, '').trim()).filter(Boolean)
+  const stol = k.length > 1 && /^\d{1,3}$/.test(k.at(-1)) ? +k.pop() : null
+  return { imie: k.join(' '), stol: stol || null }
+}
+// w: numer wiersza w stan.lista (potrzebny, by przepisać stół z planu sali)
+export const goscie = computed(() => stan.lista.split(/\r?\n/).map((l, w) => ({ ...wiersz(l), w })).filter(g => g.imie))
+export const nazwiska = computed(() => goscie.value.map(g => g.imie))
+
+export function ustawStol(w, nr) {
+  const L = stan.lista.split(/\r?\n/), g = wiersz(L[w] || '')
+  if (!g.imie) return
+  L[w] = nr ? `${g.imie}; ${nr}` : g.imie
+  stan.lista = L.join('\n')
+}
 
 function ilosci() {
   const g = Math.max(1, +stan.goscie || 1), n = nazwiska.value.length
@@ -59,7 +73,7 @@ export const rachunek = computed(() => {
 })
 
 export function trescZamowienia() {
-  const { wiersze, suma } = rachunek.value, n = nazwiska.value
+  const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)
   return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
     `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst}`, `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`,
     `Lak: ${stan.oLak ? stan.lak : 'nie'}, kalka: ${stan.oKalka ? 'tak' : 'nie'}, wstążka: ${stan.oWst ? 'tak' : 'nie'}`, '',

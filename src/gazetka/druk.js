@@ -2,18 +2,11 @@
 import gzcss from './gazetka.css?raw'
 import { esc } from './rubryki.js'
 import { WZOR_STRONA } from '../data/wzor.js'
+import { FONTY } from '../data/pobierz.js'
 
-const FONTY = '<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;600&family=Playfair+Display:wght@900&family=Abril+Fatface&family=Old+Standard+TT:wght@400;700&family=UnifrakturMaguntia&family=Bodoni+Moda:wght@800&family=Alfa+Slab+One&family=Bebas+Neue&family=Oswald:wght@600&family=Yeseva+One&family=Lobster&family=Pacifico&family=Amatic+SC:wght@700&family=Caveat:wght@700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">'
 const PRZYCISK = 'button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 20px;cursor:pointer}'
 
 const strony = el => [...el.children].map(x => { const c = x.cloneNode(true); c.style.zoom = ''; return c.outerHTML })
-
-export function pobierz(filename, data, typ) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([data], { type: typ })); a.download = filename
-  document.body.append(a); a.click(); a.remove()
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
-}
 
 export function plikDoDruku(el, S) {
   const a3 = S.format === 'A3'

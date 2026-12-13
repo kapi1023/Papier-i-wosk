@@ -4,7 +4,8 @@ import { stan, opis } from '../store.js'
 import { S, wczytaj } from '../gazetka/stan.js'
 import { TYPY, FT, CN, CT, OZ, KOL, NAPDOM, SZAB, nowa } from '../gazetka/dane.js'
 import { blok, esc, slowo } from '../gazetka/rubryki.js'
-import { pobierz, plikDoDruku, broszura } from '../gazetka/druk.js'
+import { plikDoDruku, broszura } from '../gazetka/druk.js'
+import { pobierz } from '../data/pobierz.js'
 import '../gazetka/gazetka.css'
 
 const INFO = 'Plik do druku otwórzcie w przeglądarce i kliknijcie „Drukuj”. Możecie też zapisać go tam jako PDF.'
@@ -252,8 +253,8 @@ async function wczytajPlik(e) {
 .panel{display:grid;gap:12px}
 .panel input,.panel select,.panel textarea{font-weight:400}
 .rzad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.zakladki{display:flex;gap:4px;border-bottom:2px solid var(--tusz)}
-.zakladki button{flex:1;border:0;background:none;padding:8px;cursor:pointer;border-radius:3px 3px 0 0}
+.zakladki{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:4px;border-bottom:2px solid var(--tusz)}
+.zakladki button{white-space:nowrap;border:0;background:none;padding:8px;cursor:pointer;border-radius:3px 3px 0 0}
 .zakladki button[aria-pressed=true]{background:var(--tusz);color:#fff;font-weight:700}
 .rubryka{background:var(--bialy);border:1px solid var(--linia);border-radius:3px;padding:0 12px;max-width:none}
 .rubryka summary{padding:10px 0}
@@ -266,6 +267,6 @@ async function wczytajPlik(e) {
 .arkusze .r{cursor:pointer}.arkusze .r:hover{outline:2px dashed var(--lak);outline-offset:4px}
 .ankieta{background:var(--bialy);border:2px solid var(--mata);border-radius:3px;padding:0 14px;max-width:none}
 .ankieta>div{display:grid;gap:10px;padding-bottom:14px}
-.kg>.panel{min-width:0}.zakladki{flex-wrap:wrap}
+.kg>.panel{min-width:0}
 @media(max-width:900px){.kg{grid-template-columns:minmax(0,1fr)}}
 </style>

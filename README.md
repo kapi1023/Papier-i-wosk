@@ -1,4 +1,4 @@
-# Pracownia Lakowa
+# Papier i Wosk
 
 Strona pracowni papeterii ślubnej. Vue 3 + Vite + vue-router (tryb hash, żeby działało na GitHub Pages).
 
@@ -15,6 +15,7 @@ npm run build    # wynik w dist/
 - `src/views/` – podstrony (`poradnik/` to artykuły poradnika)
 - `src/components/` – nagłówek, stopka, formularz kopiujący treść
 - `src/gazetka/` – kreator gazetki: dane rubryk, generatory (krzyżówka, sudoku…), eksport do druku
+- `src/dodatki/` + `src/components/dodatki/` – kreator dodatków na salę: elementy, wygląd, plan stołów, arkusze A4
 - `src/styles/` – style wspólne i motywy kolorystyczne
 - `legacy/original.html` – pierwotna wersja jednoplikowa (do wglądu)
 

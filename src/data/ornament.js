@@ -1,5 +1,5 @@
 // Ozdobnik SVG zaproszenia dla danego stylu (viewBox 500×720)
-const lisc = (x, y, r, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .78}" transform="rotate(${r} ${x} ${y})" fill="var(--ka)" opacity="${.55 + (rx % 5) / 14}"/>`
+export const lisc = (x, y, r, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx * .78}" transform="rotate(${r} ${x} ${y})" fill="var(--ka)" opacity="${.55 + (rx % 5) / 14}"/>`
 
 export function ornament(styl) {
   let h = ''
