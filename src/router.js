@@ -18,6 +18,7 @@ import OdmianaNazwisk from './views/poradnik/OdmianaNazwisk.vue'
 import IleWodki from './views/poradnik/IleWodki.vue'
 import Porada from './views/poradnik/Porada.vue'
 import { PORADY } from './data/porady.js'
+import { wczytajFonty } from './data/pobierz.js'
 import ONas from './views/ONas.vue'
 import Pytania from './views/Pytania.vue'
 import Kontakt from './views/Kontakt.vue'
@@ -25,22 +26,22 @@ import Regulamin from './views/Regulamin.vue'
 import Prywatnosc from './views/Prywatnosc.vue'
 import Zwroty from './views/Zwroty.vue'
 
-const r = (path, component, t) => ({ path, component, meta: { t } })
+const r = (path, component, t, k) => ({ path, component, meta: { t, k } })
 
 // Hash history: GitHub Pages nie obsługuje przepisywania adresów, więc linki mają postać #/zaproszenia
 export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     r('/', Start, ''),
-    r('/zacznij', Zacznij, 'Zacznijcie projekt'),
-    r('/zaproszenia', Zaproszenia, 'Zaproszenia'),
-    r('/dodatki', Dodatki, 'Dodatki na salę'),
-    r('/gazetka', Gazetka, 'Kreator gazetki'),
-    r('/zdrapki', Zdrapki, 'Zdrapki i quizy'),
-    r('/etykiety', Etykiety, 'Etykiety i naklejki'),
-    r('/save-the-date', SaveTheDate, 'Save the date'),
-    r('/tabliczki', Tabliczki, 'Tabliczki na salę'),
-    r('/lak', Lak, 'Lak i pieczęcie'),
+    r('/zacznij', Zacznij, 'Zacznijcie projekt', true),
+    r('/zaproszenia', Zaproszenia, 'Zaproszenia', true),
+    r('/dodatki', Dodatki, 'Dodatki na salę', true),
+    r('/gazetka', Gazetka, 'Kreator gazetki', true),
+    r('/zdrapki', Zdrapki, 'Zdrapki i quizy', true),
+    r('/etykiety', Etykiety, 'Etykiety i naklejki', true),
+    r('/save-the-date', SaveTheDate, 'Save the date', true),
+    r('/tabliczki', Tabliczki, 'Tabliczki na salę', true),
+    r('/lak', Lak, 'Lak i pieczęcie', true),
     r('/cennik', Cennik, 'Cennik'),
     r('/wycena', Wycena, 'Wycena'),
     r('/jak-zamowic', JakZamowic, 'Jak zamówić'),
@@ -60,4 +61,8 @@ export const router = createRouter({
   scrollBehavior: () => ({ top: 0 })
 })
 
-router.afterEach(to => { document.title = to.meta.t ? to.meta.t + ' | Papier i Wosk' : 'Papier i Wosk' })
+// meta.k: strona kreatora (pełne czcionki, pasek kompletu)
+router.afterEach(to => {
+  if (to.meta.k) wczytajFonty()
+  document.title = to.meta.t ? to.meta.t + ' | Papier i Wosk' : 'Papier i Wosk'
+})

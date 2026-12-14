@@ -9,7 +9,7 @@ import { PRESETY, FIM, FTX } from '../dodatki/dane.js'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
 import kompletCss from '../styles/komplet.css?raw'
 import { wzorNa } from '../data/wzor.js'
-import { FONTY, pobierz } from '../data/pobierz.js'
+import { FONTY, doDruku } from '../data/pobierz.js'
 import { useDopasuj } from '../data/useDopasuj.js'
 
 const fit = ref(null)
@@ -25,7 +25,7 @@ function pobierzZaproszenie() {
 .a5{position:relative;width:148mm}.a5 .zapr{width:148mm;box-shadow:none}${wzorNa('.a5')}
 button{position:fixed;top:12px;right:12px;font:700 16px system-ui;padding:12px 20px;cursor:pointer}@media print{body{background:none;display:block}button{display:none}}</style>
 <body><button onclick="print()">Drukuj</button><div class="a5 s-${stan.styl}">${k.outerHTML}</div></body></html>`
-  pobierz(`zaproszenie-${opis.value.a}-${opis.value.b}.html`.toLowerCase().replace(/\s+/g, '-'), html, 'text/html')
+  doDruku(`zaproszenie-${opis.value.a}-${opis.value.b}.html`.toLowerCase().replace(/\s+/g, '-'), html)
 }
 const wybOz = { get oz() { return stan.oz }, set oz(v) { stan.oz = v }, get ka() { return stan.ka || undefined }, get kb() { return stan.kb || undefined } }
 // Kolor z wybranego stylu, gdy nie ustawiono własnego (dla <input type=color>)
@@ -80,7 +80,7 @@ useDopasuj(() => dopasujSpan(fit.value), () => [stan.i1, stan.i2, stan.styl])
       </div>
       <div class="pod-mata">
         <RouterLink class="btn" to="/wycena">Policz zamówienie</RouterLink>
-        <button class="btn o" type="button" @click="pobierzZaproszenie">Pobierz zaproszenie (A5)</button>
+        <button class="btn o" type="button" @click="pobierzZaproszenie">Zaproszenie A5: PDF / druk</button>
         <button class="btn o" type="button" :aria-pressed="stan.probka" @click="stan.probka = !stan.probka">{{ stan.probka ? 'Próbka dodana (kliknij, by usunąć)' : 'Dodaj próbkę tego wzoru' }}</button>
       </div>
       <p class="maly">Podgląd poglądowy. Przed drukiem dostajecie projekt w PDF do akceptacji.</p>

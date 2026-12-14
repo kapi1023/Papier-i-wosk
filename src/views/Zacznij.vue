@@ -1,27 +1,49 @@
 <script setup>
 // Kreator startowy: dane Pary, jeden styl na cały komplet, wybór produktów, potem lista kreatorów do odwiedzenia
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import Blat from '../components/Blat.vue'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
-import { wygladDom, PRESETY, FIM, FTX } from '../dodatki/dane.js'
+import { wygladDom, przyjmijWyglad, PRESETY, FIM, FTX } from '../dodatki/dane.js'
 import { stan, policz } from '../store.js'
 import { STYLE, POZ, zl } from '../data/config.js'
 import { PRODUKTY_START, czyWlaczone, zastosujStyl, ustawProdukty } from '../data/komplet.js'
 
 const KROKI = ['Para Młoda', 'Styl', 'Co zamawiacie', 'Gotowe']
 const OPISY_STYLI = { euk: 'Zielone gałązki, biały papier, delikatne pismo.', sto: 'Kraftowy papier, polne trawy, rustykalnie.', min: 'Biel, czerń i prosta czcionka. Nowocześnie.', noc: 'Granat ze złotem, elegancko i wieczorowo.' }
-const krok = ref(0)
-const styl = ref(stan.styl)
-// Wygląd stylu do edycji; startuje z tego, co jest teraz w zaproszeniu
-const w = reactive({ ...wygladDom(stan.styl), ...Object.fromEntries(['kb', 'ki', 'ka', 'kf', 'kt'].filter(k => stan[k]).map(k => [k, stan[k]])), oz: stan.oz })
+const WSZYSTKIE = PRODUKTY_START.flatMap(([, l]) => l.map(x => x[0]))
+
+// Szkic kreatora (styl, jego edycja, wybrane rzeczy) zapisany w przeglądarce, żeby powrót i odświeżenie niczego nie gubiły
+const KLUCZ = 'zacznij-v1'
+function wczytajSzkic() {
+  try {
+    const p = JSON.parse(localStorage.getItem(KLUCZ))
+    if (!p || !STYLE[p.styl]) return null
+    return { styl: p.styl, w: przyjmijWyglad(p.w, { ...wygladDom(p.styl), oz: 'styl' }), wyb: (Array.isArray(p.wyb) ? p.wyb : []).filter(id => WSZYSTKIE.includes(id)), zrobione: !!p.zrobione }
+  } catch { return null }
+}
+const sz = wczytajSzkic()
+const styl = ref(sz?.styl || stan.styl)
+// Wygląd stylu do edycji; bez szkicu startuje z tego, co jest teraz w zaproszeniu
+const w = reactive(sz?.w || { ...wygladDom(stan.styl), ...Object.fromEntries(['kb', 'ki', 'ka', 'kf', 'kt'].filter(k => stan[k]).map(k => [k, stan[k]])), oz: stan.oz })
+// Bez szkicu zaznaczone to, co już jest w wycenie
+const wyb = reactive(new Set(sz?.wyb || WSZYSTKIE.filter(id => id === 'std' ? stan.poz.std.on || stan.poz.mag.on : stan.poz[id].on)))
+// Czy aktualne wybory zostały już zastosowane („Gotowe”); każda zmiana wymaga ponownego zastosowania
+const zrobione = ref(!!sz?.zrobione)
+const zapisz = () => { try { localStorage.setItem(KLUCZ, JSON.stringify({ styl: styl.value, w, wyb: [...wyb], zrobione: zrobione.value })) } catch {} }
+watch([styl, () => ({ ...w }), () => [...wyb]], () => { zrobione.value = false; zapisz() })
+watch(zrobione, zapisz)
+
+// Krok w adresie (?krok=2): przycisk „wstecz” przeglądarki cofa o krok
+const route = useRoute(), router = useRouter()
+const krok = computed(() => { const k = Math.min(3, Math.max(0, (+route.query.krok || 1) - 1)); return k === 3 && !zrobione.value ? 2 : k })
+const idz = k => router.push({ query: k ? { krok: k + 1 } : {} })
 const edycja = ref(false)
 // oz 'styl' = duży ozdobnik stylu, jak domyślnie w zaproszeniu
 const zmieniony = computed(() => w.oz !== 'styl' || ['kb', 'ki', 'ka', 'kf', 'kt'].some(k => w[k] !== PRESETY[styl.value][k]))
 const oryginal = k => Object.assign(w, wygladDom(k), { oz: 'styl' })
 const wybierz = k => { if (k !== styl.value) { styl.value = k; oryginal(k) } }
 const KARTKA = { w: 100, h: 144 }
-// Na start zaznaczone to, co już jest w wycenie
-const wyb = reactive(new Set(PRODUKTY_START.flatMap(([, l]) => l.map(x => x[0])).filter(id => id === 'std' ? stan.poz.std.on || stan.poz.mag.on : stan.poz[id].on)))
 const przelacz = id => wyb.has(id) ? wyb.delete(id) : wyb.add(id)
 const ILE = Object.fromEntries(POZ.map(p => [p[0], p[5]]))
 const g = computed(() => Math.max(1, +stan.goscie || 1))
@@ -33,8 +55,7 @@ const plan = computed(() => {
   PRODUKTY_START.forEach(([, l]) => l.forEach(([id, n, to]) => { if (wyb.has(id)) m.set(to, [...(m.get(to) || []), n]) }))
   return [...m]
 })
-function gotowe() { zastosujStyl(styl.value, { ...w }); ustawProdukty(wyb); krok.value = 3; scrollTo({ top: 0 }) }
-const idz = k => { krok.value = k; scrollTo({ top: 0 }) }
+function gotowe() { zastosujStyl(styl.value, { ...w }); ustawProdukty(wyb); zrobione.value = true; idz(3) }
 </script>
 
 <template>
@@ -42,9 +63,10 @@ const idz = k => { krok.value = k; scrollTo({ top: 0 }) }
     <h1>Zacznijcie projekt</h1>
     <ol class="z-kroki">
       <li v-for="(n, i) in KROKI" :key="n" :class="{ akt: krok === i, zrob: krok > i }">
-        <button type="button" :disabled="i === 3 && krok < 3" :aria-current="krok === i ? 'step' : null" @click="i < 3 && idz(i)"><b>{{ i + 1 }}</b>{{ n }}</button>
+        <button type="button" :disabled="i === 3 && !zrobione" :aria-current="krok === i ? 'step' : null" @click="idz(i)"><b>{{ i + 1 }}</b>{{ n }}</button>
       </li>
     </ol>
+    <p class="maly z-zapis">Wybory zapisują się same. Możecie wrócić tu w każdej chwili, także przyciskiem „wstecz”.</p>
 
     <div v-if="krok === 0" class="z-krok">
       <p>Wpiszcie imiona i datę. Zobaczycie je od razu na wszystkich projektach, w każdym kreatorze.</p>
@@ -114,6 +136,7 @@ const idz = k => { krok.value = k; scrollTo({ top: 0 }) }
 
 <style>
 #zacznij{padding-top:40px}
+.z-zapis{margin:-16px 0 24px}
 .z-kroki{list-style:none;padding:0;margin:20px 0 28px;display:flex;flex-wrap:wrap;gap:8px}
 .z-kroki button{display:flex;align-items:center;gap:8px;border:1px solid var(--linia);background:var(--bialy);border-radius:40px;padding:6px 16px 6px 6px;font:inherit;cursor:pointer;color:var(--tusz)}
 .z-kroki button:disabled{cursor:default;opacity:.6}

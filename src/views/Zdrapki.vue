@@ -7,7 +7,7 @@ import { PRESETY, wygladDom } from '../dodatki/dane.js'
 import { D } from '../dodatki/stan.js'
 import { Z, ROZ, NAGRODY, przykladowe, ilosc, tresciZdrapek, zabawyDoWyceny } from '../zabawy/stan.js'
 import { naArkusz, plikArkuszy } from '../dodatki/druk.js'
-import { pobierz } from '../data/pobierz.js'
+import { doDruku } from '../data/pobierz.js'
 import Zdrapka from '../components/zabawy/Zdrapka.vue'
 import KartaQuiz from '../components/zabawy/KartaQuiz.vue'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
@@ -46,7 +46,7 @@ const arkusze = computed(() => {
 })
 function pobierzArkusze() {
   if (!arkusze.value.length) { info.value = 'Nie ma czego drukować. Zaznaczcie „W zamówieniu” przy zdrapkach albo quizie.'; uwaga.value = true; return }
-  pobierz('zdrapki-i-quiz.html', plikArkuszy(ark.value, 'Zdrapki i quiz'), 'text/html')
+  doDruku('zdrapki-i-quiz.html', plikArkuszy(ark.value, 'Zdrapki i quiz'))
   info.value = 'Pobrano plik. Otwórzcie go w przeglądarce, kliknijcie „Drukuj” i ustawcie skalę 100%.'; uwaga.value = false
 }
 function doWyceny() { zabawyDoWyceny(); router.push('/wycena') }
@@ -152,7 +152,7 @@ function doWyceny() { zabawyDoWyceny(); router.push('/wycena') }
     </div>
     <div class="akcje" style="margin-top:16px">
       <button class="btn" type="button" @click="doWyceny">Przenieś do wyceny</button>
-      <button class="btn o" type="button" @click="pobierzArkusze">Pobierz arkusze A4</button>
+      <button class="btn o" type="button" @click="pobierzArkusze">Arkusze A4: PDF / druk</button>
     </div>
     <p :class="uwaga ? 'uwaga' : 'maly'" aria-live="polite">{{ info || 'Arkusze mają znak „WZÓR”.' }}</p>
     <div ref="ark" class="arkusze-pod">

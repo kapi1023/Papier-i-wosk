@@ -8,7 +8,7 @@ import { D, ilosci, ustawPreset } from '../dodatki/stan.js'
 import { EL, PRESETY } from '../dodatki/dane.js'
 import { STYLE } from '../data/config.js'
 import { naArkusz, plikArkuszy } from '../dodatki/druk.js'
-import { pobierz } from '../data/pobierz.js'
+import { doDruku } from '../data/pobierz.js'
 import Etykieta from '../components/etykiety/Etykieta.vue'
 import Element from '../components/dodatki/Element.vue'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
@@ -36,7 +36,7 @@ const arkusze = computed(() => {
 })
 function pobierzArkusze() {
   if (!arkusze.value.length) { info.value = 'Nie ma czego drukować. Zaznaczcie etykiety albo naklejki i ustawcie ilość większą od zera.'; uwaga.value = true; return }
-  pobierz('etykiety-i-naklejki.html', plikArkuszy(ark.value, 'Etykiety i naklejki'), 'text/html')
+  doDruku('etykiety-i-naklejki.html', plikArkuszy(ark.value, 'Etykiety i naklejki'))
   info.value = 'Pobrano plik. Otwórzcie go w przeglądarce, kliknijcie „Drukuj” i ustawcie skalę 100%.'; uwaga.value = false
 }
 function doWyceny() {
@@ -126,7 +126,7 @@ function doWyceny() {
     </div>
     <div class="akcje" style="margin-top:16px">
       <button class="btn" type="button" @click="doWyceny">Przenieś do wyceny</button>
-      <button class="btn o" type="button" @click="pobierzArkusze">Pobierz arkusze A4</button>
+      <button class="btn o" type="button" @click="pobierzArkusze">Arkusze A4: PDF / druk</button>
     </div>
     <p :class="uwaga ? 'uwaga' : 'maly'" aria-live="polite">{{ info || 'Arkusze mają znak „WZÓR”. Gotowe naklejki drukujemy na folii.' }}</p>
     <div ref="ark" class="arkusze-pod">

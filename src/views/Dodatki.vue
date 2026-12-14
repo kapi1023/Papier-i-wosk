@@ -7,7 +7,7 @@ import { D, ilosci, przyStole, przeniesDoWyceny, projekt, wczytaj, ustawPreset, 
 import { EL, TYPY_EL, PRESETY } from '../dodatki/dane.js'
 import { STYLE } from '../data/config.js'
 import { naArkusz, plikArkuszy, plikPlanu } from '../dodatki/druk.js'
-import { pobierz } from '../data/pobierz.js'
+import { pobierz, doDruku } from '../data/pobierz.js'
 import Element from '../components/dodatki/Element.vue'
 import Wyglad from '../components/dodatki/Wyglad.vue'
 import Ozdobniki from '../components/dodatki/Ozdobniki.vue'
@@ -61,12 +61,12 @@ const ileArkuszy = t => Math.ceil(ilosci.value[t] / naArkusz(t))
 
 function pobierzArkusze() {
   if (!arkusze.value.length) return kom('Nie ma czego drukować. Zaznaczcie elementy w zestawie i dodajcie gości lub stoły.', true)
-  pobierz('dodatki-na-sale.html', plikArkuszy(ark.value), 'text/html')
+  doDruku('dodatki-na-sale.html', plikArkuszy(ark.value))
   kom('Pobrano plik. Otwórzcie go w przeglądarce, kliknijcie „Drukuj” i ustawcie skalę 100%.')
 }
 function pobierzPlan() {
   const st = D.stoly.map(s => ({ nr: s.nr, miejsc: s.miejsc, goscie: przyStole(s.nr).map(g => g.imie) }))
-  pobierz('plan-stolow.html', plikPlanu(plan.value.svg, st, goscie.value.filter(g => !g.stol).map(g => g.imie)), 'text/html')
+  doDruku('plan-stolow.html', plikPlanu(plan.value.svg, st, goscie.value.filter(g => !g.stol).map(g => g.imie)))
 }
 function doWyceny() { przeniesDoWyceny(); router.push('/wycena') }
 const zapisz = () => pobierz('dodatki-projekt.json', projekt(), 'application/json')
@@ -205,8 +205,8 @@ async function wczytajPlik(e) {
           </table>
           <div class="akcje" style="margin-top:20px">
             <button class="btn" type="button" @click="doWyceny">Przenieś do wyceny</button>
-            <button class="btn o" type="button" @click="pobierzArkusze">Pobierz arkusze A4</button>
-            <button v-if="D.stoly.length" class="btn o" type="button" @click="pobierzPlan">Pobierz plan stołów</button>
+            <button class="btn o" type="button" @click="pobierzArkusze">Arkusze A4: PDF / druk</button>
+            <button v-if="D.stoly.length" class="btn o" type="button" @click="pobierzPlan">Plan stołów: PDF / druk</button>
           </div>
           <p class="maly">Wycena policzy cenę i przygotuje treść zamówienia z Waszymi ustawieniami. Arkusze i plan mają znak „WZÓR”.</p>
           <p :class="uwaga ? 'uwaga' : 'maly'" aria-live="polite">{{ info }}</p>

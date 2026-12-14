@@ -127,3 +127,8 @@ export function dopasujZmniejsz(e) {
   let px = parseFloat(getComputedStyle(e).fontSize)
   while (e.scrollWidth > e.clientWidth && px > 9) e.style.fontSize = --px + 'px'
 }
+
+// Czy para zaczęła własny projekt (inne imiona niż przykładowe albo lista gości) — wtedy Start proponuje powrót
+export const zaczety = computed(() => stan.i1 !== WZOR_STANU.i1 || stan.i2 !== WZOR_STANU.i2 || !!stan.lista.trim())
+// Ile rzeczy jest w wycenie
+export const ileRzeczy = computed(() => POZ.filter(([id]) => stan.poz[id].on && +stan.poz[id].q > 0).length)

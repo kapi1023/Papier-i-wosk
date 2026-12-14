@@ -5,7 +5,7 @@ import { S, wczytaj } from '../gazetka/stan.js'
 import { TYPY, FT, CN, CT, OZ, KOL, NAPDOM, SZAB, nowa } from '../gazetka/dane.js'
 import { blok, esc, slowo } from '../gazetka/rubryki.js'
 import { plikDoDruku, broszura } from '../gazetka/druk.js'
-import { pobierz } from '../data/pobierz.js'
+import { pobierz, doDruku } from '../data/pobierz.js'
 import '../gazetka/gazetka.css'
 
 const INFO = 'Plik do druku otwórzcie w przeglądarce i kliknijcie „Drukuj”. Możecie też zapisać go tam jako PDF.'
@@ -149,8 +149,8 @@ function generuj() {
 }
 
 // ===== pliki =====
-function druk() { rysuj(); pobierz('gazetka-weselna.html', plikDoDruku(ark.value, S), 'text/html') }
-function bro() { rysuj(); pobierz('gazetka-broszura-A3.html', broszura(ark.value, S), 'text/html') }
+function druk() { rysuj(); doDruku('gazetka-weselna.html', plikDoDruku(ark.value, S)) }
+function bro() { rysuj(); doDruku('gazetka-broszura-A3.html', broszura(ark.value, S)) }
 const zapisz = () => pobierz('gazetka-projekt.json', JSON.stringify(S), 'application/json')
 async function wczytajPlik(e) {
  const f = e.target.files[0]; if (!f) return
@@ -233,7 +233,7 @@ async function wczytajPlik(e) {
       <p v-if="!S.bloki.some(b => b.str === S.strona)" class="maly">Ta strona jest pusta. Dodajcie rubrykę poniżej.</p>
     </div>
     <label>Dodaj rubrykę do tej strony<select @change="dodaj"><option value="">Wybierz rubrykę</option><option v-for="(v, k) in TYPY" :key="k" :value="k">{{ v[0] }}</option></select></label>
-    <div class="akcje"><button class="btn" type="button" @click="druk">Pobierz plik do druku</button><button class="btn o" type="button" @click="bro">Broszura A3 do złożenia</button><button class="btn o" type="button" @click="zapisz">Zapisz projekt</button></div>
+    <div class="akcje"><button class="btn" type="button" @click="druk">Plik do druku: PDF / druk</button><button class="btn o" type="button" @click="bro">Broszura A3 do złożenia</button><button class="btn o" type="button" @click="zapisz">Zapisz projekt</button></div>
     <label>Wczytaj zapisany projekt<input type="file" accept=".json" @change="wczytajPlik"></label>
     <p :class="info.uwaga ? 'uwaga' : 'maly'" aria-live="polite">{{ info.txt }}</p>
   </div>
