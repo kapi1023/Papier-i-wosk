@@ -28,7 +28,7 @@ export const POZ = [
   ['lzs', 'Zestaw laku w pudełku (prezent)', 159, 0, 0, () => 1]]
 
 // Wykończenie zaproszeń (zł/szt.) i dopłaty
-export const CENY = { pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
+export const CENY = { nadrukKoperty: .8, pilne: .25, malyNaklad: 40, progNakladu: 20, probka: 12 }
 
 // Gotowe zestawy w cenniku: pozycje z POZ i domyślne wykończenie
 export const ZESTAWY = [
@@ -64,6 +64,20 @@ export const TEKSTY = {
 export const IKONY_TEKSTOW = { 'Wino zamiast kwiatów': '🍷', 'Książka zamiast kwiatów': '📚', 'Datek na schronisko': '🐾', 'Koperta': '✉️', 'Los na loterię': '🎟️', 'Bez dopisku': '✖️' }
 export const WLASNY = 'Własny tekst'
 
+// Kształty zaproszeń: nazwa, szerokość i wysokość w mm, opis; e: proporcje do rysowania ozdobników
+// Koperty do zaproszeń: nazwa, opis, dopłata zł/szt. (ceny przykładowe)
+export const KOPERTY = {
+  styl: { n: 'W kolorze stylu', o: 'Dobrana do kolorów zaproszenia', c: 0 },
+  biala: { n: 'Biała perłowa', o: 'Delikatny połysk, elegancka', c: .5 },
+  kraft: { n: 'Kraftowa', o: 'Szary papier ekologiczny, rustykalnie', c: .4 },
+  kalka: { n: 'Z kalki', o: 'Półprzezroczysta, widać przez nią zaproszenie', c: 1.2 },
+  wysciolka: { n: 'Z wyściółką', o: 'W środku papier we wzór w kolorach stylu', c: 1.5 }
+}
+export const FORMATY_ZAP = {
+  pion: { n: 'Pionowe', w: 148, h: 213, o: 'Klasyczne, jak A5', e: { w: 100, h: 144 } },
+  kwadrat: { n: 'Kwadratowe', w: 148, h: 148, o: 'Nowocześnie, w kopercie kwadratowej', e: { w: 100, h: 100 } },
+  poziom: { n: 'Poziome', w: 210, h: 99, o: 'Jak bilet albo paszport, w kopercie DL', e: { w: 150, h: 71 } }
+}
 export const STYLE = { euk: ['Eukaliptus', '#6f8f7d'], sto: ['Stodoła', '#c9a97e'], min: ['Czysta forma', '#141414'], noc: ['Złota noc', '#17233f'] }
 export const LAKI = { Bordo: '#842a3b', 'Butelkowa zieleń': '#1d4a3c', 'Stare złoto': '#a07f2e', Granat: '#22335c', Szałwia: '#7f977f', 'Pudrowy róż': '#cf9a9c', Miedź: '#a2613d', 'Perłowa biel': '#e6e0d4', Czerń: '#1e1e1e' }
 export const ZAD = ['Zatańcz z kimś, kogo dziś poznałeś', 'Wznieś toast za teściów', 'Zrób zdjęcie z Panem Młodym', 'Opowiedz Parze Młodej jedną dobrą radę', 'Wygrywasz kieliszek przy stole wiejskim', 'Zaproś babcię na parkiet']

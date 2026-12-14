@@ -2,12 +2,12 @@ import { OZ } from './dodatki/ozdobniki.js'
 import { FIM, FTX } from './dodatki/dane.js'
 // Wspólny stan: imiona, data i styl przenoszą się między podstronami.
 import { reactive, computed, watch } from 'vue'
-import { POZ, TEKSTY, STYLE, PAPIERY, CENY, zl, WLASNY } from './data/config.js'
+import { POZ, TEKSTY, STYLE, PAPIERY, CENY, zl, WLASNY, FORMATY_ZAP, KOPERTY } from './data/config.js'
 
 export const stan = reactive({
   i1: 'Zuzanna', i2: 'Aleksander', data: '2027-06-12', godz: '16:00',
   miejsce: 'w kościele św. Anny w Łodzi', sala: 'Dwór pod Lipami', tekst: Object.keys(TEKSTY)[0], tekstWl: '', oz: 'styl', ki: '', ka: '', kb: '', kf: '', kt: '',
-  styl: 'euk', probka: false,
+  styl: 'euk', format: 'pion', koperta: 'styl', nadruk: false, probka: false,
   goscie: 100, lista: '', papier: '0', oEks: false,
   // q: ilość w polu, r: wpisana ręcznie (nie nadpisujemy jej z liczby gości)
   poz: Object.fromEntries(POZ.map(p => [p[0], { on: !!p[3], q: '', r: false }]))
@@ -15,7 +15,7 @@ export const stan = reactive({
 
 // Zapamiętywanie w przeglądarce. Przyjmujemy tylko znane pola o dobrym typie i wartości z list.
 const WZOR_STANU = JSON.parse(JSON.stringify(stan))
-const DOZWOLONE = { styl: STYLE, tekst: { ...TEKSTY, [WLASNY]: 1 }, oz: { ...OZ, styl: 1 }, papier: Object.fromEntries(PAPIERY.map(p => [p[0], 1])) }
+const DOZWOLONE = { styl: STYLE, format: FORMATY_ZAP, koperta: KOPERTY, tekst: { ...TEKSTY, [WLASNY]: 1 }, oz: { ...OZ, styl: 1 }, papier: Object.fromEntries(PAPIERY.map(p => [p[0], 1])) }
 export function przyjmijStan(p) {
   if (!p || typeof p !== 'object') return null
   const w = {}
@@ -85,11 +85,13 @@ watch([() => stan.goscie, () => stan.lista], ilosci, { immediate: true })
 // Cena zamówienia z dowolnego zestawu ustawień (stan wyceny albo zestaw z cennika)
 export function policz(c) {
   const dop = +c.papier
+  // koperta i nadruk na kopercie doliczane do każdego zaproszenia (zestawy z cennika ich nie mają: 0)
+  const kop = (KOPERTY[c.koperta]?.c || 0) + (c.nadruk ? CENY.nadrukKoperty : 0)
   const wiersze = [], kwoty = {}
   let suma = 0
   POZ.forEach(([id, nazwa, cena, , pap]) => {
     const s = c.poz[id], q = Math.max(0, Math.floor(+s.q || 0))
-    const w = s.on ? q * (cena + (pap ? dop : 0)) : 0
+    const w = s.on ? q * (cena + (pap ? dop : 0) + (id === 'zap' ? kop : 0)) : 0
     kwoty[id] = w
     if (s.on && q) {
       wiersze.push([`${nazwa}, ${q} szt.`, w]); suma += w
@@ -105,7 +107,7 @@ export const rachunek = computed(() => policz(stan))
 export function trescZamowienia() {
   const { wiersze, suma } = rachunek.value, n = goscie.value.map(g => g.stol ? `${g.imie} (stół ${g.stol})` : g.imie)
   return [`Para: ${stan.i1} i ${stan.i2}`, `Ślub: ${opis.value.kiedy}`, `Ceremonia: ${stan.miejsce}`, `Przyjęcie: ${stan.sala}`,
-    `Styl: ${STYLE[stan.styl][0]}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka || stan.kb ? [`Kolory: tło ${stan.kb || 'ze stylu'}, tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), ...(stan.kf || stan.kt ? [`Czcionki: imiona ${stan.kf ? FIM[stan.kf][0] : 'ze stylu'}, tekst ${stan.kt ? FTX[stan.kt][0] : 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`, '',
+    `Styl: ${STYLE[stan.styl][0]}`, `Kształt zaproszenia: ${FORMATY_ZAP[stan.format].n.toLowerCase()}, ${FORMATY_ZAP[stan.format].w}×${FORMATY_ZAP[stan.format].h} mm`, `Koperta: ${KOPERTY[stan.koperta].n.toLowerCase()}${stan.nadruk ? ', z nadrukiem imion gości' : ''}`, `Tekst o prezentach: ${stan.tekst === WLASNY ? `własny: ${stan.tekstWl.replace(/\n/g, ' / ')}` : stan.tekst}`, `Ozdobnik: ${stan.oz === 'styl' ? 'ze stylu' : OZ[stan.oz]}`, ...(stan.ki || stan.ka || stan.kb ? [`Kolory: tło ${stan.kb || 'ze stylu'}, tekst ${stan.ki || 'ze stylu'}, ozdoby ${stan.ka || 'ze stylu'}`] : []), ...(stan.kf || stan.kt ? [`Czcionki: imiona ${stan.kf ? FIM[stan.kf][0] : 'ze stylu'}, tekst ${stan.kt ? FTX[stan.kt][0] : 'ze stylu'}`] : []), `Papier: ${PAPIERY.find(p => p[0] === stan.papier)[1]}`, '',
     ...wiersze.map(([a, b]) => `${a}: ${zl(b)}`), `Razem (orientacyjnie): ${zl(suma)}`,
     ...(n.length ? ['', 'Lista gości:', ...n] : [])].join('\n')
 }

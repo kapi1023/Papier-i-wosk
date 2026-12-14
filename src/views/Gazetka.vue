@@ -252,7 +252,7 @@ async function wczytajPlik(e) {
 .kg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}
 .panel{display:grid;gap:12px}
 .panel input,.panel select,.panel textarea{font-weight:400}
-.rzad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rzad{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 .zakladki{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:4px;border-bottom:2px solid var(--tusz)}
 .zakladki button{white-space:nowrap;border:0;background:none;padding:8px;cursor:pointer;border-radius:3px 3px 0 0}
 .zakladki button[aria-pressed=true]{background:var(--tusz);color:#fff;font-weight:700}
